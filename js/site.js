@@ -1,30 +1,83 @@
 /* ioline site script. No build step: Cloudflare Pages serves this file as is. */
 
 /* ---------------------------------------------------------------------------
-   DONATIONS — paste your two Stripe Payment Links here.
-   In Stripe: Payment Links > New > "Customers choose what to pay",
-   one link with a suggested $2 (per plugin) and one with a suggested $15 (suite).
-   While a link is empty, the buttons that use it stay hidden.
+   DONATIONS
+   venmo:  Venmo username, without the @. Links open Venmo with the amount
+           and a note ("ioline: voxline") filled in.
+   plugin / suite: Stripe Payment Links for card payments. In Stripe:
+           Payment Links > New > "Customers choose what to pay", one link with
+           a suggested $2 (per plugin) and one with a suggested $15 (suite).
+   Leave any of these empty to turn that method off. With one method set,
+   "Chip in" goes straight to it; with both, it asks which.
 --------------------------------------------------------------------------- */
 const DONATE = {
+  venmo: "invot",
   plugin: "",   // e.g. "https://donate.stripe.com/xxxxxxxx"   suggested $2
   suite: "",    // e.g. "https://donate.stripe.com/yyyyyyyy"   suggested $15
 };
 
 (() => {
   const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", glitchline: "glitchline", suite: "the whole suite" };
+  const amountFor = (key) => (key === "suite" ? 15 : 2);
 
-  /* Each donation is tagged with the plugin it came from, so the Stripe
-     dashboard shows which one people are paying for. */
-  function donateUrl(key) {
+  /* Every way to pay for one plugin (or the suite). Each payment is tagged
+     with what it was for: the Venmo note, and Stripe's client_reference_id. */
+  function methods(key) {
+    const out = [];
+    if (DONATE.venmo) {
+      const u = new URL("https://venmo.com/" + encodeURIComponent(DONATE.venmo.replace(/^@/, "")));
+      u.searchParams.set("txn", "pay");
+      u.searchParams.set("amount", String(amountFor(key)));
+      u.searchParams.set("note", "ioline: " + (key === "suite" ? "whole suite" : key));
+      out.push({ id: "venmo", url: u.toString() });
+    }
     const base = key === "suite" ? DONATE.suite : DONATE.plugin;
-    if (!base) return "";
-    try {
-      const u = new URL(base);
-      u.searchParams.set("client_reference_id", key);
-      return u.toString();
-    } catch { return ""; }
+    if (base) {
+      try {
+        const u = new URL(base);
+        u.searchParams.set("client_reference_id", key);
+        out.push({ id: "card", url: u.toString() });
+      } catch { /* not a URL: leave card off */ }
+    }
+    return out;
   }
+
+  /* Point a "Chip in" link at the only method, or at the chooser when there are two. */
+  const pay = document.getElementById("pay");
+  function wireDonate(a, key) {
+    const m = methods(key);
+    if (!m.length) { a.hidden = true; return false; }
+    a.hidden = false;
+    a.dataset.donate = key;
+    if (m.length === 1) {
+      a.href = m[0].url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.href = "#pay";
+      a.removeAttribute("target");
+    }
+    return true;
+  }
+  function openPay(key) {
+    const m = Object.fromEntries(methods(key).map((x) => [x.id, x.url]));
+    pay.querySelector(".pay-amount").textContent = "$" + amountFor(key);
+    pay.querySelector(".pay-for").textContent = "for " + NAMES[key];
+    pay.querySelector(".pay-venmo-amount").textContent = "$" + amountFor(key);
+    pay.querySelector(".pay-handle").textContent = "@" + DONATE.venmo.replace(/^@/, "");
+    for (const id of ["venmo", "card"]) {
+      const opt = pay.querySelector(`[data-method="${id}"]`);
+      opt.hidden = !m[id];
+      if (m[id]) opt.href = m[id];
+    }
+    pay.showModal();
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-donate]");
+    if (a && a.getAttribute("href") === "#pay") { e.preventDefault(); openPay(a.dataset.donate); return; }
+    if (e.target.closest("[data-method]")) setTimeout(() => pay.close(), 0);
+  });
+  pay.addEventListener("click", (e) => { if (e.target === pay) pay.close(); });
 
   /* ---------- knobs: the arc, body and pointer from the plugins ---------- */
   const ARC = "M20.3 79.7 A42 42 0 1 1 79.7 79.7";
@@ -134,15 +187,20 @@ const DONATE = {
     });
   });
 
+  const toPlugins = (behavior) => document.getElementById("plugins").scrollIntoView({ block: "start", behavior });
   function fromHash() {
     const id = location.hash.slice(1);
-    if (select(id, { push: false })) {
-      document.getElementById("plugins").scrollIntoView({ block: "start" });
-      return true;
-    }
+    if (select(id, { push: false })) { toPlugins(still ? "auto" : "smooth"); return true; }
     return false;
   }
-  if (!fromHash()) select("voxline", { push: false });
+  // A link straight to a plugin (ioline…/#humline) opens it and jumps to the chain.
+  // The jump waits for load and skips smooth scrolling, which page load would cut short.
+  if (select(location.hash.slice(1), { push: false })) {
+    const jump = () => toPlugins("instant");
+    if (document.readyState === "complete") jump(); else window.addEventListener("load", jump, { once: true });
+  } else {
+    select("voxline", { push: false });
+  }
   window.addEventListener("hashchange", fromHash);
 
   /* ---------- screenshot thumbnails ---------- */
@@ -159,27 +217,20 @@ const DONATE = {
     });
   });
 
-  /* ---------- donate buttons appear once a link is configured ---------- */
-  document.querySelectorAll("[data-donate]").forEach((a) => {
-    const url = donateUrl(a.dataset.donate);
-    if (!url) return;
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.hidden = false;
-  });
+  /* ---------- donate buttons appear once a method is configured ---------- */
+  document.querySelectorAll("a[data-donate]").forEach((a) => wireDonate(a, a.dataset.donate));
+  const hasCard = Boolean(DONATE.plugin || DONATE.suite);
+  document.querySelectorAll('[data-when="card"]').forEach((el) => (el.hidden = !hasCard));
 
   /* ---------- after a download: a gentle nudge, never a gate ---------- */
   const toast = document.querySelector(".toast");
   let toastTimer;
   function showToast(key) {
-    const url = donateUrl(key);
-    if (!url) return;
+    if (!wireDonate(toast.querySelector(".donate"), key)) return;
     const color = getComputedStyle(document.getElementById(key) || document.body).getPropertyValue("--c");
     toast.style.setProperty("--c", color || "var(--teal)");
     toast.querySelector(".toast-msg").textContent =
       `Downloading ${NAMES[key]}. If it earns a spot in your sessions, a $2 donation keeps the next one coming.`;
-    toast.querySelector(".donate").href = url;
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (toast.hidden = true), 14000);

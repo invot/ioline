@@ -8,25 +8,27 @@ Plain HTML, CSS and JS, with no build step. Cloudflare Pages serves the reposito
 - **Build command:** none
 - **Build output directory:** `/`
 
-## Turning on donations
+## Donations
 
-Donations go through Stripe Payment Links. Cards, Apple Pay and Google Pay work from any country, with
-no account needed to donate. Stripe charges 2.9% + 30¢ per payment, and nobody else takes a cut.
+Donation settings live in the `DONATE` block at the top of [`js/site.js`](js/site.js). Leave a value
+empty to turn that method off. With one method set, "Chip in" goes straight to it. With both, a small
+dialog asks which to use.
+
+### Venmo (on)
+
+`venmo: "invot"`. Each button opens `venmo.com/invot?txn=pay` with the amount ($2, or $15 for the
+suite) and a note such as `ioline: voxline` already filled in. Venmo only works for US accounts.
+
+### Stripe, for cards (off until you add links)
+
+Cards, Apple Pay and Google Pay work from any country, with no account needed to donate. Stripe
+charges 2.9% + 30¢ per payment, and nobody else takes a cut.
 
 1. In the Stripe Dashboard, go to **Payment Links > New** and choose **Customers choose what to pay**.
    - Link 1: "Support an ioline plugin", preset amount **$2**, minimum $1.
    - Link 2: "Support the ioline suite", preset amount **$15**, minimum $1.
-2. Paste both URLs at the top of [`js/site.js`](js/site.js):
-
-   ```js
-   const DONATE = {
-     plugin: "https://donate.stripe.com/...",  // suggested $2
-     suite:  "https://donate.stripe.com/...",  // suggested $15
-   };
-   ```
-
-3. Push. The "Chip in" buttons and the note after each download appear once a link is set. Until then
-   they stay hidden, and the site still shows the suggested amounts.
+2. Paste both URLs into `DONATE.plugin` and `DONATE.suite` in [`js/site.js`](js/site.js), then push.
+   The card option, and the lines of copy that mention it, appear once a link is set.
 
 Each plugin's button adds `?client_reference_id=<plugin>` to the link, so every payment in the Stripe
 Dashboard shows which plugin it was for.

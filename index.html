@@ -416,48 +416,87 @@
       </div>
       <div class="card panel">
         <p class="label"><span class="dot" style="--c:var(--purple)"></span>Then decide</p>
-        <p>If a plugin earns its place, $2 is the suggestion. Pay more, pay less: checkout lets you set the amount.</p>
+        <p>If a plugin earns its place, $2 is the suggestion. Pay more, pay less: you can change the amount before you send it.</p>
       </div>
       <div class="card panel">
-        <p class="label"><span class="dot" style="--c:var(--amber)"></span>Any card, anywhere</p>
-        <p>Donations go through Stripe: cards, Apple Pay and Google Pay, from any country.</p>
+        <p class="label"><span class="dot" style="--c:var(--amber)"></span>Pay with Venmo</p>
+        <p>Venmo opens with the amount and a note already filled in, so it takes a few seconds.<span data-when="card" hidden>
+          No Venmo? Card, Apple Pay and Google Pay work from any country through Stripe.</span></p>
       </div>
     </section>
 
     <!-- ===== FAQ ===== -->
     <section class="faq panel" id="faq" aria-labelledby="faq-title">
-      <p class="label"><span class="dot" style="--c:var(--pink)"></span><span id="faq-title">Questions</span></p>
+      <p class="label"><span class="dot" style="--c:var(--pink)"></span><span id="faq-title">Frequently asked questions</span></p>
       <details>
-        <summary>Is it actually free?</summary>
-        <p>Yes. Every download is the full plugin with nothing switched off and no time limit. Donations are optional
-          and don't unlock anything.</p>
+        <summary>Are the plugins genuinely free?</summary>
+        <p>Yes. Every ioline plugin is available at no cost, in full, with no features withheld, no time limit and no
+          watermark on your audio. You do not need to create an account or provide an email address to download one.</p>
+        <p>The suggested donations of $2 per plugin and $15 for the full suite are exactly that: suggestions. They are
+          entirely optional and do not unlock anything, so the version you download for free is the same version a
+          donor receives.</p>
       </details>
       <details>
-        <summary>What do I need to run them?</summary>
-        <p>A 64-bit Windows PC. Each plugin comes as a VST3 for your DAW and as a standalone app. There are no Mac
-          builds yet.</p>
+        <summary>What are the system requirements?</summary>
+        <p>The plugins run on 64-bit Windows 10 and Windows 11. Each one is provided both as a VST3 plugin, for use
+          inside a digital audio workstation such as Ableton Live, Reaper, FL Studio, Cubase or Studio One, and as a
+          standalone application that runs on its own without a host.</p>
+        <p>macOS and Linux builds are not currently available.</p>
       </details>
       <details>
-        <summary>Installer or .zip?</summary>
-        <p>The installer puts the standalone app in Program Files and the VST3 in
-          <code>C:\Program Files\Common Files\VST3</code>, where most DAWs already look. The .zip is the VST3 on its
-          own, if you'd rather put it somewhere yourself.</p>
+        <summary>Should I download the installer or the .zip file?</summary>
+        <p>For most people, the installer is the better choice. It places the standalone application in your Program
+          Files folder and copies the VST3 plugin to <code>C:\Program Files\Common Files\VST3</code>, which is the
+          location most audio software scans automatically. After installing, rescan your plugins in your DAW if the
+          new plugin does not appear straight away.</p>
+        <p>The .zip file contains the VST3 plugin on its own. It is intended for those who keep their plugins in a
+          custom folder or who would prefer not to run an installer.</p>
       </details>
       <details>
-        <summary>Windows warned me about the installer.</summary>
-        <p>The installers aren't code-signed yet, so SmartScreen may say it doesn't recognise the app. Choose
-          <b>More info</b>, then <b>Run anyway</b>. Every build is made by GitHub Actions straight from the source on GitHub.</p>
+        <summary>Why does Windows warn me when I run the installer?</summary>
+        <p>The installers are not yet code-signed, so Windows SmartScreen may report that it does not recognise the
+          application. To continue, select <b>More info</b> and then <b>Run anyway</b>.</p>
+        <p>Every release is built automatically by GitHub Actions directly from the source code on GitHub, so what you
+          download corresponds exactly to the published code.</p>
       </details>
       <details>
-        <summary>Is the source available?</summary>
-        <p>Yes, under the AGPL-3.0: <a href="https://github.com/invot/voxline">voxline</a>,
+        <summary>How do I make a donation, and how much should I give?</summary>
+        <p>Select <b>Chip in</b> next to any plugin, or in the suite section for a single donation that covers the
+          whole collection. Venmo will open with the suggested amount and a short note already filled in; you are
+          welcome to change the amount to whatever feels right before sending.<span data-when="card" hidden> If you
+          do not use Venmo, you may pay by card, Apple Pay or Google Pay through Stripe instead, from any country.</span></p>
+        <p>A per-plugin donation of $2 is the suggestion for anyone who finds a plugin useful. The $15 suite donation
+          is intended for those who would like to support the project as a whole, including plugins that have not yet
+          been released.</p>
+      </details>
+      <details>
+        <summary>What do donations support?</summary>
+        <p>Donations fund the time it takes to design, build and test each plugin, and to keep the existing ones
+          maintained as hosts and versions of Windows change. They are the reason the next plugin can be made available
+          for free as well.</p>
+      </details>
+      <details>
+        <summary>Does sightline record or upload my camera?</summary>
+        <p>No. sightline analyses the position of your hands entirely on your own computer. The camera image is never
+          recorded, stored or sent anywhere, and the plugin works without an internet connection.</p>
+      </details>
+      <details>
+        <summary>When will breathline and glitchline be available?</summary>
+        <p>breathline is currently in testing, and glitchline is at an earlier stage of development. Neither has a
+          release date yet. Both will be free, in the same way as the rest of the suite, and a suite donation made
+          today already includes them.</p>
+      </details>
+      <details>
+        <summary>Is the source code available?</summary>
+        <p>Yes. The source code for <a href="https://github.com/invot/voxline">voxline</a>,
           <a href="https://github.com/invot/humline">humline</a> and
-          <a href="https://github.com/invot/sightline">sightline</a> are on GitHub.</p>
+          <a href="https://github.com/invot/sightline">sightline</a> is published on GitHub under the GNU Affero
+          General Public License, version 3.</p>
       </details>
       <details>
-        <summary>Where does a donation go?</summary>
-        <p>To the time it takes to build and test the next plugin. Stripe keeps its card fee (about 2.9% + 30¢) and
-          the rest arrives.</p>
+        <summary>How do I report a problem or suggest a feature?</summary>
+        <p>Please open an issue on the GitHub repository for the plugin in question. It is most helpful to include your
+          version of Windows, the host you are using, and the steps that lead to the problem.</p>
       </details>
     </section>
 
@@ -473,6 +512,28 @@
   </footer>
 
 </div>
+
+<dialog class="pay" id="pay" aria-labelledby="pay-title">
+  <header class="pay-head">
+    <svg class="brand-mark"><use href="#mark-ioline"/></svg>
+    <div>
+      <h2 id="pay-title">Chip in <span class="pay-amount">$2</span></h2>
+      <p class="pay-for">for voxline</p>
+    </div>
+    <form method="dialog"><button class="pay-close" aria-label="Close">×</button></form>
+  </header>
+  <div class="pay-options">
+    <a class="pay-opt" data-method="venmo" href="#" target="_blank" rel="noopener">
+      <span class="dot" style="--c:var(--teal)"></span>
+      <span><b>Venmo</b><small><span class="pay-handle">@invot</span> · opens with <span class="pay-venmo-amount">$2</span> filled in</small></span>
+    </a>
+    <a class="pay-opt" data-method="card" href="#" target="_blank" rel="noopener">
+      <span class="dot" style="--c:var(--purple)"></span>
+      <span><b>Card, Apple Pay or Google Pay</b><small>through Stripe · any country · choose the amount at checkout</small></span>
+    </a>
+  </div>
+  <p class="pay-note">Either way, you can change the amount before you pay.</p>
+</dialog>
 
 <div class="toast" role="status" aria-live="polite" hidden>
   <p><span class="dot"></span><span class="toast-msg"></span></p>
