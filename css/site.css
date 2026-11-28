@@ -332,7 +332,7 @@ h1 span { color: var(--suite); }
   border-top: 1px solid var(--stroke);
 }
 .plugin-downloads h3 { margin: 0 0 8px; font-size: .875rem; color: var(--dim); }
-.plugin-downloads .actions, .suite-downloads { display: grid; gap: 8px; }
+.plugin-downloads .actions, .suite-downloads .actions { display: grid; gap: 8px; }
 .plugin-downloads .download-btn:hover { border-color: var(--c); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -406,7 +406,7 @@ h1 span { color: var(--suite); }
   --c: var(--suite);
   margin-top: var(--section-space);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: clamp(20px, 3vw, 40px);
   padding: clamp(22px, 3.4vw, 40px);
   scroll-margin-top: 16px;
@@ -417,7 +417,13 @@ h1 span { color: var(--suite); }
 .suite-heading .label { margin: 0 0 4px; font-size: 16px; }
 .suite-mark { width: 76px; height: 76px; flex: none; }
 .suite-format { color: var(--dim); font-size: 14px; }
-.suite-downloads { margin: 26px 0 16px; }
+.suite-downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 16px;
+  margin: 26px 0 16px;
+}
+.suite-downloads h3 { margin: 0 0 8px; font-size: .875rem; color: var(--dim); }
 .suite-main > p.suite-note { font-size: 14px; line-height: 1.7; color: var(--dim); }
 .suite h2 { margin: 0 0 16px; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; }
 .suite-main > p:not(.label) { margin: 0 0 24px; color: #c4c4ca; max-width: 460px; }
