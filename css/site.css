@@ -24,7 +24,7 @@
 --page-width: 1280px;
 --section-space: clamp(64px, 8vw, 104px);
 --header-height: 80px;
-  --font: "Gowun Dodum", "Segoe UI", system-ui, sans-serif;
+  --font: "Encode Sans Expanded", "Segoe UI", system-ui, sans-serif;
   --headline: "Saira Semi Condensed", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }
@@ -176,7 +176,7 @@ h1 span { color: var(--suite); }
 .signal-bottom b { display: inline-block; width: 5px; height: 5px; background: var(--suite); border-radius: 50%; margin-right: 7px; }
 .signal-art { display: block; width: 100%; margin: 12px 0; overflow: visible; }
 .signal-grid { stroke: var(--stroke); stroke-opacity: .45; stroke-dasharray: 2 6; }
-.signal-ghost { stroke: var(--purple); stroke-width: 1.5; stroke-opacity: .28; animation: signal-ghost 9s ease-in-out infinite; }
+.signal-ghost { stroke: var(--sightline); stroke-width: 1.5; stroke-opacity: .28; animation: signal-ghost 9s ease-in-out infinite; }
 .signal-wave {
   stroke: url(#signal-fade); stroke-width: 2.5;
   stroke-dasharray: 1; stroke-dashoffset: 1;
@@ -225,6 +225,7 @@ h1 span { color: var(--suite); }
   border-radius: var(--radius);
   color: var(--text);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
   text-align: left;
   transition: background .2s, border-color .2s, transform .2s;
@@ -290,7 +291,7 @@ h1 span { color: var(--suite); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 42px; padding: 0 18px;
-  font: 400 14px var(--font); letter-spacing: .02em;
+  font: 600 14px var(--font); letter-spacing: .02em;
   color: var(--text); text-decoration: none;
   background: var(--panel-hi);
   border: 1px solid var(--stroke);

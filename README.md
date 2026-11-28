@@ -51,7 +51,7 @@ teal for breathline, blue for timeline and red for glitchline. Plugin colour tok
 live in `css/site.css`; approved standalone SVGs live in `img/icons/` and the inline
 symbols in `index.html` use the same geometry. The ioline suite uses the io mark
 with a line through it (`img/suite.svg`, shared with the favicon). Headlines use
-Saira Semi Condensed; body text uses Gowun Dodum, loaded from Google Fonts with
+Saira Semi Condensed; body text uses Encode Sans Expanded, loaded from Google Fonts with
 local fallback fonts. All plugins are in beta and still
 in the testing phase; this status appears above the selector, beside plugin
 downloads, in the suite download heading, and in the FAQ.
