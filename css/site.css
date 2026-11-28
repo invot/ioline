@@ -256,8 +256,10 @@ h1 span { color: var(--suite); }
   gap: 0 12px;
   width: 100%;
   padding: 12px 14px;
-  background: transparent;
-  border: 1px solid transparent;
+  /* Every plugin tile is a card tinted with its own accent, so the rail reads as
+     eight differently coloured cards rather than one flat list. */
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 13%, var(--panel)), var(--panel) 65%);
+  border: 1px solid color-mix(in srgb, var(--c) 18%, var(--stroke));
   border-radius: 12px;
   color: var(--text);
   font: inherit;
@@ -265,9 +267,9 @@ h1 span { color: var(--suite); }
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
 }
-.tile:hover { background: #1b2124; border-color: var(--stroke); }
+.tile:hover { background: linear-gradient(155deg, color-mix(in srgb, var(--c) 22%, var(--panel-soft)), var(--panel-soft) 65%); border-color: color-mix(in srgb, var(--c) 38%, var(--stroke)); }
 .tile[aria-selected="true"] {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 10%, var(--panel)), var(--panel));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 26%, var(--panel)), var(--panel) 72%);
   border-color: color-mix(in srgb, var(--c) 50%, var(--stroke));
   box-shadow: inset 3px 0 0 var(--c);
 }
@@ -287,7 +289,7 @@ h1 span { color: var(--suite); }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding: clamp(20px, 2.4vw, 32px);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 7%, var(--panel)), var(--panel) 45%);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 13%, var(--panel)), var(--panel) 55%);
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
   outline: none;
@@ -423,7 +425,9 @@ h1 span { color: var(--suite); }
   gap: 16px;
   margin: 26px 0 16px;
 }
-.suite-downloads h3 { margin: 0 0 8px; font-size: .875rem; color: var(--dim); }
+.suite-downloads h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; font-size: .875rem; color: var(--dim); }
+.platform-logo { width: 15px; height: 15px; flex: none; color: #d4d4d9; }
+.suite-platform-note { font-size: .75rem; color: var(--dim); }
 .suite-main > p.suite-note { font-size: 14px; line-height: 1.7; color: var(--dim); }
 .suite h2 { margin: 0 0 16px; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; }
 .suite-main > p:not(.label) { margin: 0 0 24px; color: #c4c4ca; max-width: 460px; }
@@ -435,7 +439,7 @@ h1 span { color: var(--suite); }
   --c: var(--voxline);
   display: flex; flex-direction: column;
   padding: 15px 15px 16px;
-  background: color-mix(in srgb, var(--c) 18%, var(--panel-soft));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, var(--panel-soft)), color-mix(in srgb, var(--c) 8%, var(--panel-soft)) 70%);
   border: 1px solid color-mix(in srgb, var(--c) 34%, var(--stroke));
   border-radius: 12px;
 }
@@ -588,11 +592,11 @@ h1 span { color: var(--suite); }
     gap: 0 13px;
     padding: 13px 15px;
     margin-bottom: 10px;
-    background: var(--panel);
-    border-color: var(--stroke);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--c) 13%, var(--panel)), var(--panel) 65%);
+    border-color: color-mix(in srgb, var(--c) 18%, var(--stroke));
     border-radius: 12px;
   }
-  .tile:hover { background: var(--panel-soft); border-color: var(--stroke); }
+  .tile:hover { background: linear-gradient(155deg, color-mix(in srgb, var(--c) 22%, var(--panel-soft)), var(--panel-soft) 65%); border-color: color-mix(in srgb, var(--c) 38%, var(--stroke)); }
   .tile-mark { width: 32px; height: 32px; }
   .tile-name { font-size: 15px; }
   .tile-description { font-size: 13px; }
