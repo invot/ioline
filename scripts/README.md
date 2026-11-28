@@ -1,9 +1,9 @@
 # ioline bundle
 
 Includes **voxline, humline, sightline, breathline, timeline, glitchline,
-pitchline and verline** as VST3 plugins. All plugins are **beta and still in the testing phase**. Standalone
-applications are not bundled. glitchline has a Windows build only, so the macOS
-package leaves it out.
+pitchline and verline**. All plugins are **beta and still in the testing phase**.
+Windows packages contain VST3 plugins; macOS packages contain Audio Unit and VST3
+plugins. Standalone applications are not bundled.
 
 ## Windows
 
@@ -46,13 +46,17 @@ The **Build ioline suite** workflow never runs on a push. Start it by hand from
 **Publish the downloads** checked for a real release (uncheck it for a review-only
 build). A publishing run replaces the website's downloads in the release itself,
 using the rolling release tag `latest`, which is moved to the newest commit each
-run so no version tags pile up. It uploads no workflow artifacts, which keeps a
-full artifact quota from breaking the release; a review-only run saves the
-packages as workflow artifacts instead, kept for seven days. The website's two
-stable asset links therefore always resolve:
+run so no version tags pile up. The Windows job creates that release and uploads
+its packages; a macOS job then builds the macOS packages on `macos-latest` and
+adds them to it. Publishing runs upload no workflow artifacts, which keeps a full
+artifact quota from breaking the release; a review-only run saves the packages as
+workflow artifacts instead, kept for seven days. The website's four stable asset
+links therefore always resolve:
 
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-Windows.exe`
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-VST3-Windows.zip`
+- `https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-macOS.pkg`
+- `https://github.com/invot/ioline/releases/latest/download/ioline-suite-AU-VST3-macOS.zip`
 
 The site buttons require a published release with those exact filenames. A beta
 notice is included in the release title, installer and ZIP; the workflow marks
@@ -95,85 +99,81 @@ does not sign the Windows installer.
 
 ## macOS
 
-VST3 is a plugin format, not a platform-independent executable. **Windows VST3
-files cannot become Mac plugins by repackaging them.** Compile each plugin for
-macOS first, ideally as a universal binary with Apple Silicon (`arm64`) and Intel
-(`x86_64`) support. Single-architecture builds work only in compatible hosts.
+Downloads two packages for all eight plugins: an installer and a combined ZIP.
+Each plugin goes in as an Audio Unit (`.component`) and a VST3 (`.vst3`); the
+standalone `.app` in the plugins' archives is left out, as on Windows.
 
-Anything marked `"macos": false` in `plugins.json` is skipped: glitchline is
-Windows-only, so the package holds the other seven.
-
-### Building the plugins for macOS
-
-voxline, timeline and verline carry a `build-macos.sh` script; the steps below come
-from their READMEs. Both need macOS 11 or newer, the Xcode command-line tools
-(`xcode-select --install`) and CMake 3.22 or later.
-
-voxline builds universal (Apple Silicon and Intel) VST3 and standalone bundles:
+The default build downloads the `macosArchive` URL of every entry in `plugins.json`,
+extracts it, and checks each bundle's `Contents/Info.plist` and Mach-O executable.
+It needs macOS 11 or newer with the Xcode command-line tools
+(`xcode-select --install`) for `pkgbuild` and `productbuild`:
 
 ```bash
-git clone https://github.com/invot/voxline
-cd voxline
-git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
-bash build-macos.sh          # VST3 and standalone
-bash build-macos.sh tests    # headless DSP checks
+python3 scripts/build-macos-bundle.py --version 0.1.0-beta
 ```
 
-timeline builds for the local architecture:
+`--version` also accepts `0.1.0`: Apple's package identifiers need the numeric part,
+so the suffix is used in the filenames only and defaults to `beta`. Output in
+`artifacts/`:
+
+```text
+ioline-bundle-0.1.0-beta-macOS.pkg
+ioline-bundle-0.1.0-beta-macOS.pkg.sha256
+ioline-bundle-0.1.0-beta-macOS.pkg.manifest.json
+ioline-suite-Setup-macOS.pkg                identical copy, stable download name
+ioline-suite-Setup-macOS.pkg.sha256
+ioline-suite-AU-VST3-macOS.zip              combined ZIP for manual installation
+ioline-suite-AU-VST3-macOS.zip.sha256
+```
+
+The installer needs administrator permission. It copies the VST3 bundles to
+`/Library/Audio/Plug-Ins/VST3/ioline` and the AU components to
+`/Library/Audio/Plug-Ins/Components`; the components are not nested because Audio
+Unit hosts only scan the top level of that folder. A beta notice is shown in the
+installer and saved in `/Library/Application Support/ioline bundle/README.txt`.
+
+The ZIP installs without an installer: `ioline/VST3/*.vst3` goes in
+`~/Library/Audio/Plug-Ins/VST3` and `ioline/Components/*.component` in
+`~/Library/Audio/Plug-Ins/Components`, with `INSTALL.txt` and
+`bundle-manifest.json` alongside. Use `/Library/Audio/Plug-Ins/` instead to install
+for every user. To uninstall either package, delete those bundles.
+
+Use `--zip-only` to build just the combined ZIP without Apple's tools; it works on
+any platform. `--prepare-only` validates and stages without packaging. To package
+your own builds instead of the published archives:
 
 ```bash
-git clone https://github.com/invot/timeline
-cd timeline
-git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
-bash build-macos.sh
+python3 scripts/build-macos-bundle.py /path/to/mac-builds --version 0.1.0-beta
 ```
 
-Outputs land under `build-macos/Voxline_artefacts/Release/` and
-`build/macos/Timeline_artefacts/Release/`. Copy the complete `.vst3` bundles into
-`~/Library/Audio/Plug-Ins/VST3/`, then pass their containing folder to the
-packaging script below. The full instructions are in
-[timeline's macOS section](https://github.com/invot/timeline#macos) and
-[voxline's macOS section](https://github.com/invot/voxline#macos).
-
-Once the macOS `.vst3` bundles exist, use Python 3 and Apple's `pkgbuild` and
-`productbuild` tools on a Mac:
-
-```bash
-python3 scripts/build-macos-bundle.py /path/to/mac-builds --version 0.1.0
-```
-
-Output: `artifacts/ioline-bundle-0.1.0-beta-macOS.pkg`, a SHA-256 file, and a
-manifest. Plugins install into `/Library/Audio/Plug-Ins/VST3/ioline`; a beta notice
-is displayed in the installer and saved in `/Library/Application Support/ioline bundle`.
-The package needs administrator permission. It does not include an uninstaller;
-remove its seven `.vst3` bundles from that folder to uninstall. Remove separately
-installed copies first to avoid duplicates.
-
-Use `--prepare-only` to validate and stage without Apple's packaging tools. It
-checks bundle metadata and Mach-O headers, not functionality or architecture
-compatibility.
+The folder must hold exactly one `<plugin>.vst3` and one `<plugin>.component` per
+plugin, directly or in subfolders. Builds are staged into an isolated
+`.bundle-build/macos-*` directory with a manifest recording sources and SHA-256
+hashes; rolling `latest` URLs can change, so use local versioned builds for a
+reproducible package.
 
 For public distribution, sign each plugin with a **Developer ID Application**
 certificate before packaging. Then sign the installer with a **Developer ID
 Installer** certificate:
 
 ```bash
-python3 scripts/build-macos-bundle.py /path/to/signed-mac-builds --version 0.1.0 \
+python3 scripts/build-macos-bundle.py /path/to/signed-mac-builds --version 0.1.0-beta \
   --installer-identity "Developer ID Installer: Your Name (TEAMID)"
 ```
 
 That option verifies staged plugin signatures before packaging. Installer signing
 does not sign the plugins inside. After signing, notarize and staple with a
-previously configured Keychain profile:
+previously configured Keychain profile, then regenerate the checksums and the
+stable-name copy:
 
 ```bash
 xcrun notarytool submit artifacts/ioline-bundle-0.1.0-beta-macOS.pkg \
   --keychain-profile ioline-notary --wait
 xcrun stapler staple artifacts/ioline-bundle-0.1.0-beta-macOS.pkg
 shasum -a 256 artifacts/ioline-bundle-0.1.0-beta-macOS.pkg > artifacts/ioline-bundle-0.1.0-beta-macOS.pkg.sha256
+cp artifacts/ioline-bundle-0.1.0-beta-macOS.pkg artifacts/ioline-suite-Setup-macOS.pkg
+shasum -a 256 artifacts/ioline-suite-Setup-macOS.pkg > artifacts/ioline-suite-Setup-macOS.pkg.sha256
 ```
 
-Regenerate the checksum after stapling because stapling changes the package.
-Test the package and all plugins on a Mac before publishing. The website links to
-the per-plugin macOS build steps. Add a bundle download link after an actual
-installer has been built, tested and uploaded to a release.
+Regenerate the checksum after stapling because stapling changes the package. Test
+both packages and all eight plugins on a Mac before publishing.

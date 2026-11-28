@@ -96,10 +96,13 @@ def build_zip(directory, archive):
     # ZipInfo.from_file keeps the executable bit, which the bundles need.
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as bundle_zip:
         for path in sorted(directory.rglob("*")):
-            if not path.is_file() or path.is_symlink():
+            if not path.is_file():
                 continue
             info = zipfile.ZipInfo.from_file(path, path.relative_to(directory).as_posix())
             info.compress_type = zipfile.ZIP_DEFLATED
+            if "/Contents/MacOS/" in f"/{info.filename}":
+                # Windows builds cannot record the executable bit, but macOS needs it.
+                info.external_attr = (0o100755 << 16) | (info.external_attr & 0xFFFF)
             with path.open("rb") as stream, bundle_zip.open(info, "w") as member:
                 shutil.copyfileobj(stream, member)
 
@@ -260,14 +263,14 @@ def main():
         "--install-location", "/", component)
     resources = work / "resources"
     resources.mkdir()
-    skipped_note = f" {', '.join(skipped)} has no macOS build and is not included." if skipped else ""
+    skipped_html = f" {', '.join(skipped)} has no macOS build and is not included." if skipped else ""
     (resources / "welcome.html").write_text(
         "<!doctype html><html lang='en'><meta charset='utf-8'><title>ioline suite</title>"
         "<body><h1>ioline suite</h1><h2>Beta / in testing</h2>"
         f"<p>All {len(names)} plugins are in beta and still in the testing phase.</p>"
         f"<p>Includes {', '.join(names)} as Audio Unit and VST3 plugins. "
         "Standalone applications are not included."
-        f"{skipped_note}</p>"
+        f"{skipped_html}</p>"
         "<p>Close your DAW before installing, then rescan plugins.</p></body></html>", encoding="utf-8")
     distribution = work / "distribution.xml"
     distribution.write_text(
