@@ -1,6 +1,7 @@
-ioline suite - all six Windows x64 VST3 plugins
+ioline suite - all seven Windows x64 VST3 plugins
 
-Includes voxline, humline, sightline, breathline, timeline and glitchline.
+Includes voxline, humline, sightline, breathline, timeline, glitchline and
+pitchline.
 All plugins are beta. Standalone applications are not included.
 
 INSTALL

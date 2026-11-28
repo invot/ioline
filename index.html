@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline - Free, open-source audio plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor and de-esser), timeline (a drawn time curve) and glitchline (distortion and digital damage).">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor and de-esser), timeline (a drawn time curve), glitchline (distortion and digital damage) and pitchline (a drawn pitch curve and clip tuning).">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline - Free, open-source audio plugins">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-stage-motion">
-  <script src="js/site.js?v=20261128-stage-motion" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=20261128-pitchline">
+  <script src="js/site.js?v=20261128-pitchline" defer></script>
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <symbol id="mark-breathline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 15h15.4a3.7 3.7 0 1 0-3.5-2.5"/><path transform="translate(1 -2.5)" d="M13.1 20.3a3.05 3.05 0 1 1-1.6 2.7"/></g></symbol>
     <symbol id="mark-timeline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M5.5 15h19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="15" r="1.9"/><circle cx="15" cy="15" r="1.9"/><circle cx="22" cy="15" r="1.9"/></g></symbol>
     <symbol id="mark-glitchline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M5.7 17.7H9.6V8.7H13.8V21.9H18.3V12.9H24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mark-pitchline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12.4 7.5 11.6 22.5M18.4 7.5l-.8 15"/><path d="M7 12.4 23 11.4M7 18.6 23 17.6"/></g></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 6.2A3 3 0 0 1 8 5a3 3 0 0 1 6 1.2C14 10 8 13.5 8 13.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </defs>
@@ -131,6 +132,11 @@
           <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-glitchline"/></svg>
           <span class="tile-description">Add distortion, bitcrushing and digital damage.</span>
+        </button>
+        <button class="tile" role="tab" id="tab-pitchline" aria-controls="pitchline" aria-selected="false" data-plugin="pitchline" style="--c:var(--pitchline)">
+          <span class="tile-head"><span class="tile-name">PITCHLINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-pitchline"/></svg>
+          <span class="tile-description">Draw pitch changes or tune a whole audio clip.</span>
         </button>
       </div>
 
@@ -450,6 +456,60 @@
           <figcaption>The four circuits, with the live output trace</figcaption>
         </figure>
       </article>
+
+      <!-- ===== pitchline ===== -->
+      <article class="stage" id="pitchline" role="tabpanel" aria-labelledby="tab-pitchline" tabindex="-1" style="--c:var(--pitchline)">
+        <div class="stage-text">
+          <header class="stage-head">
+            <svg class="stage-mark"><use href="#mark-pitchline"/></svg>
+            <h2>pitchline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">pitch shift + clip tuning <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+          </header>
+          <p class="stage-lede"><b>Shape</b> draws pitch changes over live audio. <b>Clip</b> detects the pitch of an imported
+            vocal and tunes it, or transposes a whole recording at once. Two views, one page: play the curve, or fix a take
+            note by note.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>Shape</h3>
+              <ul><li>Draw the bipolar curve, or load Flat, Lift, Glide, Octave step or Vibrato</li><li>Host sync, free-running Hertz or MIDI restart; One shot holds the last point</li></ul>
+            </div>
+            <div class="group">
+              <h3>Clip</h3>
+              <ul><li>Import WAV, AIFF, FLAC or Ogg up to three minutes</li><li>Detected pitch in grey, correction in white; drag, split or mute notes</li><li>Export a new 24-bit WAV at the source sample rate</li></ul>
+            </div>
+            <div class="group">
+              <h3>Tuning</h3>
+              <ul><li>Chromatic, major or minor, in the key you choose</li><li>Center, Variance and Edge rounding shape the correction</li></ul>
+            </div>
+            <div class="group">
+              <h3>Shift</h3>
+              <ul><li>Polyphonic shift for chords and full mixes, up to two octaves</li><li>Spectral or Grain, with formant controls and ±24 semitones</li></ul>
+            </div>
+          </div>
+          <aside class="mac-alert" aria-label="macOS support">
+            <span class="mac-badge">macOS · experimental</span>
+            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
+              The steps are in the <a href="https://github.com/invot/pitchline#macos">pitchline readme → macOS</a>.</p>
+          </aside>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/pitchline" aria-label="pitchline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="pitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame"><img src="img/pitchline-shape.webp?v=20261128" width="1172" height="724" alt="pitchline's Shape view: a drawn lift curve across the cycle, with host sync, pitch controls and the mode buttons." loading="lazy"></div>
+          <figcaption>Shape: a drawn lift curve</figcaption>
+          <div class="thumbs" role="group" aria-label="More pitchline screenshots">
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/pitchline-shape.webp?v=20261128" data-cap="Shape: a drawn lift curve, with host sync and pitch controls" data-alt="pitchline's Shape view with a drawn lift curve."><img src="img/pitchline-shape.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-clip.webp?v=20261128" data-cap="Clip: detected pitch, correction and the note regions" data-alt="pitchline's Clip view with detected and corrected vocal pitch traces."><img src="img/pitchline-clip.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-polyphonic.webp?v=20261128" data-cap="Polyphonic shift: a whole clip down five semitones" data-alt="pitchline's polyphonic shift view with a clip waveform and a five semitone transposition."><img src="img/pitchline-polyphonic.webp?v=20261128" alt="" loading="lazy"></button>
+          </div>
+        </figure>
+      </article>
     </section>
 
     <!-- ===== The suite ===== -->
@@ -457,11 +517,11 @@
       <div class="suite-main">
         <div class="suite-heading">
           <img class="suite-mark" src="img/suite.svg" alt="" width="76" height="76">
-          <div><p class="label">ioline suite</p><span class="suite-format">Six plugins · Windows x64 · VST3</span></div>
+          <div><p class="label">ioline suite</p><span class="suite-format">Seven plugins · Windows x64 · VST3</span></div>
         </div>
         <h2 id="suite-title">Every line.<br>One download.</h2>
-        <p>Get voxline, humline, sightline, breathline, timeline and glitchline together.
-          One installer puts all six VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
+        <p>Get voxline, humline, sightline, breathline, timeline, glitchline and pitchline together.
+          One installer puts all seven VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
         <div class="actions suite-downloads">
           <a class="btn primary suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
           <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-VST3-Windows.zip" data-download="suite">All VST3 plugins (.zip)</a>
@@ -469,7 +529,7 @@
         <p class="suite-note">Free · Beta / in testing · VST3 only, no standalone apps.<br>Close your DAW before installing, then rescan plugins.</p>
         <div class="suite-support">
           <a class="btn suite-btn" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $10</a>
-          <span>One optional donation backs all six.</span>
+          <span>One optional donation backs all seven.</span>
         </div>
       </div>
       <div class="suite-list">
@@ -523,6 +583,14 @@
               <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
             </span>
           </li>
+          <li class="row" style="--c:var(--pitchline)">
+            <svg class="row-mark"><use href="#mark-pitchline"/></svg>
+            <span class="row-name">pitchline<small>Draw pitch changes or tune a whole audio clip.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline" aria-label="pitchline VST3 zip">VST3</a>
+            </span>
+          </li>
         </ul>
       </div>
     </section>
@@ -532,14 +600,14 @@
       <div class="future-main">
         <p class="label"><span class="dot" style="--c:var(--timeline)"></span>What’s next</p>
         <h2 id="next-title">More lines.<br>More platforms.</h2>
-        <p>The suite is still young. The plan is straightforward: keep the six plugins sharp, then widen where
+        <p>The suite is still young. The plan is straightforward: keep the seven plugins sharp, then widen where
           they run and what they can do.</p>
         <ul class="future-list">
           <li style="--c:var(--voxline)"><b>macOS compatibility</b>Native builds for Apple silicon and Intel Macs, so the
             whole collection installs the way it does on Windows. Until then, macOS support is experimental: every
             plugin can be <a href="#macos">built from source on a Mac</a> today.</li>
           <li style="--c:var(--humline)"><b>More plugins</b>New lines are in the works. Each one follows the same idea as
-            the six above: one page, one job, and the one knob that matters.</li>
+            the seven above: one page, one job, and the one knob that matters.</li>
           <li style="--c:var(--breathline)"><b>Same terms</b>New platforms and new plugins will ship free and open source,
             with donations optional, exactly like the ones you can download today.</li>
         </ul>
@@ -572,8 +640,9 @@
           <a href="https://github.com/invot/humline#macos">humline</a>,
           <a href="https://github.com/invot/sightline#macos">sightline</a>,
           <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a> and
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a>. The timeline walkthrough below shows how
+          <a href="https://github.com/invot/timeline#macos">timeline</a>,
+          <a href="https://github.com/invot/glitchline#macos">glitchline</a> and
+          <a href="https://github.com/invot/pitchline#macos">pitchline</a>. The timeline walkthrough below shows how
           one of them goes.</p>
         <p class="build-note">The walkthrough needs macOS 11 or newer, the Xcode command-line tools and CMake 3.22 or
           later; each plugin's README lists its own requirements.</p>
@@ -626,15 +695,16 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/humline#macos">humline</a>,
           <a href="https://github.com/invot/sightline#macos">sightline</a>,
           <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a> and
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a> — and the note under each plugin's
+          <a href="https://github.com/invot/timeline#macos">timeline</a>,
+          <a href="https://github.com/invot/glitchline#macos">glitchline</a> and
+          <a href="https://github.com/invot/pitchline#macos">pitchline</a> — and the note under each plugin's
           features links straight to it. This page also has <a href="#macos">a walkthrough</a>. Linux builds are not
           available.</p>
       </details>
       <details>
         <summary>Should I download the installer or the .zip file?</summary>
-        <p>For all six at once, use <a href="#suite">ioline suite</a>. Its Windows installer installs only VST3 plugins,
-          without standalone apps. The suite ZIP contains all six plugins and installation instructions.
+        <p>For all seven at once, use <a href="#suite">ioline suite</a>. Its Windows installer installs only VST3 plugins,
+          without standalone apps. The suite ZIP contains all seven plugins and installation instructions.
           Remove separately installed copies first to avoid duplicates in your DAW.</p>
         <p>For most people, the installer is the better choice. It places the standalone application in your Program
           Files folder and copies the VST3 plugin to <code>C:\Program Files\Common Files\VST3</code>, which is the
@@ -684,8 +754,9 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/sightline">sightline</a> and
           <a href="https://github.com/invot/breathline">breathline</a> is published on GitHub under the GNU Affero
           General Public License, version 3. The source code for
-          <a href="https://github.com/invot/timeline">timeline</a> and
-          <a href="https://github.com/invot/glitchline">glitchline</a> is published on GitHub as well.</p>
+          <a href="https://github.com/invot/timeline">timeline</a>,
+          <a href="https://github.com/invot/glitchline">glitchline</a> and
+          <a href="https://github.com/invot/pitchline">pitchline</a> is published on GitHub as well.</p>
       </details>
       <details>
         <summary>Where do I ask for a new feature?</summary>
@@ -694,8 +765,9 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/humline">humline</a>,
           <a href="https://github.com/invot/sightline">sightline</a>,
           <a href="https://github.com/invot/breathline">breathline</a>,
-          <a href="https://github.com/invot/timeline">timeline</a> or
-          <a href="https://github.com/invot/glitchline">glitchline</a>. If it covers several plugins, open an issue on
+          <a href="https://github.com/invot/timeline">timeline</a>,
+          <a href="https://github.com/invot/glitchline">glitchline</a> or
+          <a href="https://github.com/invot/pitchline">pitchline</a>. If it covers several plugins, open an issue on
           any one of them.</p>
         <p>Describe what you are trying to do and how you work around it today. Knowing the problem is more useful than
           a preferred implementation.</p>

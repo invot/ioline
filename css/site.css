@@ -15,6 +15,7 @@
   --breathline: #12d6c5;
   --timeline: #6cb6ff;
   --glitchline: #ff5c5c;
+  --pitchline: #ff79c6;
   --yellow: #f3e3a6;
   --amber: #e9b06a;
 
@@ -212,7 +213,7 @@ h1 span { color: var(--suite); }
 
 /* ---------- the chain of tiles ---------- */
 .chain-wrap { scroll-margin-top: 16px; }
-.chain { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.chain { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
 
 .tile {
   --c: var(--voxline);
@@ -553,9 +554,9 @@ h1 span { color: var(--suite); }
   .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
-/* Six tiles stop fitting in one row below this: wrap into a 3 x 2 grid. */
-@media (max-width: 1100px) {
-  .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Seven tiles stop fitting in one row below this: wrap into a 4 x 2 grid. */
+@media (max-width: 1160px) {
+  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .build { grid-template-columns: minmax(0, 1fr); }

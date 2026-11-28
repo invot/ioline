@@ -6,7 +6,7 @@ about it. The bundled ioline suite release, though, is hosted right here on this
 
 ![Screenshot of the ioline website](img/site-screenshot.png)
 
-The site covers six plugins, and each one lives in its own repository:
+The site covers seven plugins, and each one lives in its own repository:
 
 - [voxline](https://github.com/invot/voxline)
 - [humline](https://github.com/invot/humline)
@@ -14,6 +14,7 @@ The site covers six plugins, and each one lives in its own repository:
 - [breathline](https://github.com/invot/breathline)
 - [timeline](https://github.com/invot/timeline)
 - [glitchline](https://github.com/invot/glitchline)
+- [pitchline](https://github.com/invot/pitchline)
 
 Plain HTML, CSS and JS, with no build step. Cloudflare Pages serves the repository root as is:
 
@@ -22,7 +23,7 @@ Plain HTML, CSS and JS, with no build step. Cloudflare Pages serves the reposito
 
 ## Bundle installers
 
-See [scripts/README.md](scripts/README.md) to build a combined ZIP of all six
+See [scripts/README.md](scripts/README.md) to build a combined ZIP of all seven
 Windows VST3 plugins, a single Windows suite installer, and a macOS `.pkg` from
 locally compiled macOS builds. `build-bundle.ps1 -ZipOnly` needs only PowerShell;
 the default build also creates the installer using Inno Setup 6.3+.
@@ -73,7 +74,7 @@ Nothing in this repository signs a package for you.
 
 ### Windows: `.exe` installer and combined ZIP
 
-Windows VST3 bundles are published for all six plugins, so this is the shortest
+Windows VST3 bundles are published for all seven plugins, so this is the shortest
 path and the only one that needs no compiler.
 
 1. Install [Inno Setup 6.3 or newer](https://jrsoftware.org/isdl.php) (the `ISCC.exe`
@@ -162,7 +163,7 @@ dependencies (these are the Debian/Ubuntu package names):
    `freetype-devel`, `libcurl-devel`, `webkit2gtk4.1-devel`, and so on).
 
 2. Build each plugin you want to include. glitchline is Windows-only; the other
-   five build the same way — clone, put JUCE 8.0.6 in the ignored `.tools` folder
+   six build the same way — clone, put JUCE 8.0.6 in the ignored `.tools` folder
    the projects already look for, then configure and build:
 
    ```bash
@@ -174,7 +175,7 @@ dependencies (these are the Debian/Ubuntu package names):
    find build-linux -name '*.vst3' -maxdepth 5
    ```
 
-   Repeat for `voxline`, `humline`, `sightline` and `breathline`. If configure
+   Repeat for `voxline`, `humline`, `sightline`, `breathline` and `pitchline`. If configure
    cannot find JUCE, pass the variable that project documents (`-DVX_JUCE_DIR=…`
    for voxline, `TIMELINE_JUCE_DIR` for timeline, and likewise for the rest).
    A Linux VST3 bundle is a directory named `<plugin>.vst3` whose module lives at
@@ -185,7 +186,7 @@ dependencies (these are the Debian/Ubuntu package names):
 
    ```bash
    mkdir -p staging/ioline
-   for p in voxline humline sightline breathline timeline; do
+   for p in voxline humline sightline breathline timeline pitchline; do
      cp -a /path/to/$p.vst3 staging/ioline/
    done
 
@@ -232,7 +233,7 @@ dependencies (these are the Debian/Ubuntu package names):
      'Priority: optional' \
      'Depends: libc6, libstdc++6, libasound2, libfreetype6, libx11-6, libxext6, libxinerama1, libxrandr2, libxcursor1, libcurl4' \
      'Description: ioline suite - beta VST3 plugins' \
-     ' voxline, humline, sightline, breathline and timeline as VST3 plugins.' \
+     ' voxline, humline, sightline, breathline, timeline and pitchline as VST3 plugins.' \
      ' All plugins are beta and still in the testing phase.' \
      > deb/DEBIAN/control
 
@@ -255,10 +256,10 @@ dependencies (these are the Debian/Ubuntu package names):
 You need a Mac with macOS 11 or newer and the Xcode command-line tools
 (`xcode-select --install`); `pkgbuild` and `productbuild` are part of them. The
 plugins themselves also need to be compiled on the Mac first — Windows builds
-cannot be repackaged. glitchline has no macOS build, so the package holds five
+cannot be repackaged. glitchline has no macOS build, so the package holds six
 plugins.
 
-1. Build the plugins. voxline and timeline ship `build-macos.sh`; follow each
+1. Build the plugins. voxline, timeline and pitchline ship `build-macos.sh`; follow each
    repository's macOS section to get a `.vst3` per plugin.
 
    ```bash
@@ -317,7 +318,7 @@ plugins.
    The keychain profile comes from `xcrun notarytool store-credentials`. Confirm the
    result with `pkgutil --check-signature` and `spctl -a -vv -t install` on the
    `.pkg`, then install it on a clean Mac, load the plugins in a DAW and remove
-   them by deleting the five bundles from
+   them by deleting the six bundles from
    `/Library/Audio/Plug-Ins/VST3/ioline`.
 
 ### Common checks before you publish anything

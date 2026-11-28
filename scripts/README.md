@@ -1,7 +1,7 @@
 # ioline bundle
 
-Includes **voxline, humline, sightline, breathline, timeline and glitchline** as
-VST3 plugins. All plugins are **beta and still in the testing phase**. Standalone
+Includes **voxline, humline, sightline, breathline, timeline, glitchline and
+pitchline** as VST3 plugins. All plugins are **beta and still in the testing phase**. Standalone
 applications are not bundled. glitchline has a Windows build only, so the macOS
 package leaves it out.
 
@@ -14,7 +14,7 @@ repository root, run in PowerShell:
 .\scripts\build-bundle.ps1 -Version 0.1.0-beta
 ```
 
-This downloads the six Windows VST3 ZIPs listed in `plugins.json`, extracts and
+This downloads the seven Windows VST3 ZIPs listed in `plugins.json`, extracts and
 validates their Windows modules, and builds both the combined ZIP and installer:
 
 ```text
@@ -28,7 +28,7 @@ artifacts/ioline-suite-Setup-Windows.exe.sha256
 ```
 
 The suite installer is an identical copy with a stable download filename. The
-combined ZIP contains all six plugins in an `ioline` folder, installation
+combined ZIP contains all seven plugins in an `ioline` folder, installation
 instructions, the beta notice, and a manifest with source URLs and file hashes.
 Copy its `ioline` folder to `C:\Program Files\Common Files\VST3`, keeping each
 `.vst3` directory intact. Both downloads contain VST3 plugins only.
@@ -101,7 +101,7 @@ macOS first, ideally as a universal binary with Apple Silicon (`arm64`) and Inte
 (`x86_64`) support. Single-architecture builds work only in compatible hosts.
 
 Anything marked `"macos": false` in `plugins.json` is skipped: glitchline is
-Windows-only, so the package holds the other five.
+Windows-only, so the package holds the other six.
 
 ### Building the plugins for macOS
 
@@ -146,7 +146,7 @@ Output: `artifacts/ioline-bundle-0.1.0-beta-macOS.pkg`, a SHA-256 file, and a
 manifest. Plugins install into `/Library/Audio/Plug-Ins/VST3/ioline`; a beta notice
 is displayed in the installer and saved in `/Library/Application Support/ioline bundle`.
 The package needs administrator permission. It does not include an uninstaller;
-remove its five `.vst3` bundles from that folder to uninstall. Remove separately
+remove its six `.vst3` bundles from that folder to uninstall. Remove separately
 installed copies first to avoid duplicates.
 
 Use `--prepare-only` to validate and stage without Apple's packaging tools. It

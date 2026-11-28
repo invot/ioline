@@ -2,7 +2,7 @@
 # them as the single rolling release "latest" that the website links to.
 #
 # Nothing runs on a push: start this by hand from Actions -> Build ioline suite
-# -> Run workflow, because every run downloads the six plugins' newest builds and
+# -> Run workflow, because every run downloads the seven plugins' newest builds and
 # publishes an unsigned installer. The release sits on one tag, also called
 # "latest", which is moved to the newest commit each run, so no version tags
 # pile up.
@@ -57,7 +57,7 @@ jobs:
           }
           if (-not $compiler) { throw 'Inno Setup compiler not found.' }
           "INNO_COMPILER=$($compiler.FullName)" >> $env:GITHUB_ENV
-      - name: Build all six plugins into ZIP and installer
+      - name: Build all seven plugins into ZIP and installer
         shell: pwsh
         run: ./scripts/build-bundle.ps1 -Version $env:SUITE_VERSION -CompilerPath $env:INNO_COMPILER
       # Review-only builds keep the packages as workflow artifacts. A publishing
