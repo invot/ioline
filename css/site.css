@@ -26,6 +26,7 @@
 --header-height: 80px;
   --font: "Encode Sans Expanded", "Segoe UI", system-ui, sans-serif;
   --headline: "Saira Semi Condensed", "Arial Narrow", sans-serif;
+  --header-font: "Barlow Condensed", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }
 
@@ -136,12 +137,13 @@ padding: 0 var(--gutter);
 .brand:hover { color: var(--text); }
 .brand-mark { width: 36px; height: 36px; flex: none; }
 .button-suite-mark { width: 24px; height: 24px; flex: none; }
-.brand-name { font-family: var(--headline); font-size: 30px; font-weight: 600; letter-spacing: -.04em; }
+.brand-name { font-family: var(--header-font); font-size: 30px; font-weight: 600; letter-spacing: -.04em; }
 .brand-beta { align-self: center; padding: 3px 6px; border: 1px solid #57614f; border-radius: 4px; font-size: 9px; letter-spacing: .09em; color: var(--yellow); }
 .nav { display: flex; gap: 6px; margin-left: auto; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px;
-  font-size: 14px; font-weight: 400; letter-spacing: .01em;
+  font-family: var(--header-font);
+  font-size: 16px; font-weight: 500; letter-spacing: .015em;
   color: var(--dim); text-decoration: none;
   padding: 10px 14px; border-radius: var(--radius-sm);
   border: 1px solid transparent; background: transparent;
