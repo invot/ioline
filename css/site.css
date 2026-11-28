@@ -19,14 +19,6 @@
   --verline: #ff6fae;
   --yellow: #f3e3a6;
   --amber: #e9b06a;
-  /* The suite rainbow for buttons: the six app hues, lightened and pulled to full
-     saturation, one wide band each and in spectrum order. The stops sit inside the part
-     of the gradient the drift never uncovers, so red is always at one end and violet at
-     the other. pitchline's silver and verline's pink stay out. */
-  --rainbow: linear-gradient(45deg,
-    #ff6b6b 0%, #ff6b6b 7.4%, #ffa64d 24.7%, #6ce88c 42.1%,
-    #2fe0c8 59.5%, #66aaff 76.9%, #b78bff 92.6%, #b78bff 100%);
-
   --radius: 16px;
   --radius-sm: 6px;
 --gutter: clamp(20px, 4vw, 40px);
@@ -185,7 +177,18 @@ h1 span { color: var(--suite); }
 .platform-note { margin: 16px 0 0; max-width: 510px; color: var(--dim); font-size: 14px; line-height: 1.75; text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px; }
 .hero-actions > span { font-size: 13px; color: var(--dim); }
-.hero-actions .btn { min-height: 48px; gap: 10px; }
+.hero-actions .btn { min-height: 48px; gap: 10px; border-radius: 8px; font-size: 15px; letter-spacing: .005em; }
+/* The primary CTA is the one thing on the page we want clicked, so it gets a little more
+   size and weight than the buttons below it, and the secondary sits quietly beside it. */
+.hero-actions .btn.primary { min-height: 52px; padding: 0 26px; }
+/* One label, never two flex items: a bare text node plus a span would pick up the
+   button's flex gap in the middle of the sentence. */
+.hero-actions .btn { white-space: nowrap; }
+/* The suite mark now leads the CTA, so it takes the text's icon size rather than the
+   36px header logo size. Its dark tile reads as a chip against the mint fill. */
+.hero-actions .btn.primary .brand-mark { width: 20px; height: 20px; }
+.hero-actions .btn.ghost { border-color: #3b4548; color: #dde3e4; padding-inline: 20px; }
+.hero-actions .btn.ghost:hover { background: var(--panel-soft); border-color: #4a565a; }
 /* The hero tunnel: the canvas of rings streaming at the viewer, with a scrim
    over its centre and a masked blur over its outer edge. The blur band is a
    backdrop-filter clipped by a radial mask, and the canvas mask fades the
@@ -357,24 +360,19 @@ h1 span { color: var(--suite); }
 .btn.download-btn { justify-content: space-between; column-gap: 12px; padding: 8px 12px; }
 .download-detail { font-size: .8125rem; line-height: 1.3; text-align: right; }
 .download-btn:not(.primary) .download-detail { color: var(--dim); }
-.btn.primary { background: var(--c, var(--suite)); border-color: transparent; color: #141416; }
-.btn.primary:hover { filter: brightness(1.08); color: #141416; }
-.btn.primary { box-shadow: inset 0 1px 0 #fff3, 0 3px 8px #0002; }
-/* Suite buttons wear the rainbow: the whole spectrum, red to violet, sits across the
-   button in one wide band per app. The gradient is just over the button's size, so the
-   slow drift carries every colour a little without any of them leaving the frame. */
-.btn.rainbow {
-  background: var(--rainbow);
-  background-repeat: no-repeat;
-  background-size: 108% 108%;
-  background-position: 0% 50%;
-  animation: rainbow-drift 34s ease-in-out infinite alternate;
+/* Accent buttons: one solid accent colour, lit by a soft sheen along the top edge so the
+   fill reads as a button instead of a flat block of colour. Plugin cards pass their own
+   --c; anything about the suite falls back to mint. */
+.btn.primary {
+  --accent: var(--c, var(--suite));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 84%, #fff) 0%, var(--accent) 64%);
+  border-color: color-mix(in srgb, var(--accent) 62%, #000);
+  color: #0f1314;
+  box-shadow: inset 0 1px 0 #ffffff4d, 0 1px 1px #0006, 0 10px 24px -16px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-@keyframes rainbow-drift {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
-@media (prefers-reduced-motion: reduce) { .btn.rainbow { animation: none; } }
+.btn.primary:hover { filter: brightness(1.07); color: #0f1314; }
+/* The trailing detail on a filled download button is a label, not a second headline. */
+.download-btn.primary .download-detail { color: #0f1314a8; }
 .btn.is-disabled { opacity: .45; cursor: default; }
 .btn.is-disabled:hover { filter: none; }
 .btn.ghost { background: transparent; }
