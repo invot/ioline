@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-rainbow45c">
-  <script src="js/site.js?v=20261128-pitchline" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=20261128-viewer">
+  <script src="js/site.js?v=20261128-viewer" defer></script>
 </head>
 <body>
 
@@ -114,51 +114,69 @@
     <!-- The chain: one tile per plugin. Picking a tile opens it below, like a voxline stage. -->
     <section class="chain-wrap" id="plugins" aria-label="Plugins">
       <div class="section-heading"><h2>ioline plugins</h2></div>
+      <div class="viewer">
       <div class="chain" role="tablist" aria-label="Pick a plugin">
-        <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="true" data-plugin="breathline" style="--c:var(--breathline)">
-          <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="true" data-plugin="breathline" style="--c:var(--breathline); --o:1">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-breathline"/></svg>
-          <span class="tile-description">Reduce breaths and soften harsh sibilance.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Reduce breaths and soften harsh sibilance.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--glitchline)">
-          <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--glitchline); --o:3">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-glitchline"/></svg>
-          <span class="tile-description">Add distortion, bitcrushing and digital damage.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Add distortion, bitcrushing and digital damage.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-humline" aria-controls="humline" aria-selected="false" data-plugin="humline" style="--c:var(--humline)">
-          <span class="tile-head"><span class="tile-name">HUMLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-humline" aria-controls="humline" aria-selected="false" data-plugin="humline" style="--c:var(--humline); --o:5">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-humline"/></svg>
-          <span class="tile-description">Turn singing and beatboxing into MIDI.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">HUMLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Turn singing and beatboxing into MIDI.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-pitchline" aria-controls="pitchline" aria-selected="false" data-plugin="pitchline" style="--c:var(--pitchline)">
-          <span class="tile-head"><span class="tile-name">PITCHLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-pitchline" aria-controls="pitchline" aria-selected="false" data-plugin="pitchline" style="--c:var(--pitchline); --o:7">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-pitchline"/></svg>
-          <span class="tile-description">Draw pitch changes or tune a whole audio clip.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">PITCHLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Draw pitch changes or tune a whole audio clip.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-sightline" aria-controls="sightline" aria-selected="false" data-plugin="sightline" style="--c:var(--sightline)">
-          <span class="tile-head"><span class="tile-name">SIGHTLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-sightline" aria-controls="sightline" aria-selected="false" data-plugin="sightline" style="--c:var(--sightline); --o:9">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-sightline"/></svg>
-          <span class="tile-description">Play MIDI with hand gestures and a webcam.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">SIGHTLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Play MIDI with hand gestures and a webcam.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--timeline)">
-          <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--timeline); --o:11">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
-          <span class="tile-description">Warp audio timing with a curve you draw.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Warp audio timing with a curve you draw.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-verline" aria-controls="verline" aria-selected="false" data-plugin="verline" style="--c:var(--verline)">
-          <span class="tile-head"><span class="tile-name">VERLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-verline" aria-controls="verline" aria-selected="false" data-plugin="verline" style="--c:var(--verline); --o:13">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-verline"/></svg>
-          <span class="tile-description">Play audio backwards as a reversed echo.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">VERLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Play audio backwards as a reversed echo.</span>
+          </span>
         </button>
-        <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="false" data-plugin="voxline" style="--c:var(--voxline)">
-          <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
+        <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="false" data-plugin="voxline" style="--c:var(--voxline); --o:15">
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-voxline"/></svg>
-          <span class="tile-description">Shape your vocals with a complete effects chain.</span>
+          <span class="tile-body">
+            <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
+            <span class="tile-description">Shape your vocals with a complete effects chain.</span>
+          </span>
         </button>
       </div>
 
+      <div class="stages">
       <!-- ===== breathline ===== -->
-      <article class="stage" id="breathline" role="tabpanel" aria-labelledby="tab-breathline" tabindex="-1" style="--c:var(--breathline)">
+      <article class="stage" id="breathline" role="tabpanel" aria-labelledby="tab-breathline" tabindex="-1" style="--c:var(--breathline); --o:2">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-breathline"/></svg>
@@ -212,7 +230,7 @@
       </article>
 
       <!-- ===== glitchline ===== -->
-      <article class="stage" id="glitchline" role="tabpanel" aria-labelledby="tab-glitchline" tabindex="-1" style="--c:var(--glitchline)">
+      <article class="stage" id="glitchline" role="tabpanel" aria-labelledby="tab-glitchline" tabindex="-1" style="--c:var(--glitchline); --o:4">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-glitchline"/></svg>
@@ -261,7 +279,7 @@
       </article>
 
       <!-- ===== humline ===== -->
-      <article class="stage" id="humline" role="tabpanel" aria-labelledby="tab-humline" tabindex="-1" style="--c:var(--humline)">
+      <article class="stage" id="humline" role="tabpanel" aria-labelledby="tab-humline" tabindex="-1" style="--c:var(--humline); --o:6">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-humline"/></svg>
@@ -316,7 +334,7 @@
       </article>
 
       <!-- ===== pitchline ===== -->
-      <article class="stage" id="pitchline" role="tabpanel" aria-labelledby="tab-pitchline" tabindex="-1" style="--c:var(--pitchline)">
+      <article class="stage" id="pitchline" role="tabpanel" aria-labelledby="tab-pitchline" tabindex="-1" style="--c:var(--pitchline); --o:8">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-pitchline"/></svg>
@@ -369,7 +387,7 @@
         </figure>
       </article>
       <!-- ===== sightline ===== -->
-      <article class="stage" id="sightline" role="tabpanel" aria-labelledby="tab-sightline" tabindex="-1" style="--c:var(--sightline)">
+      <article class="stage" id="sightline" role="tabpanel" aria-labelledby="tab-sightline" tabindex="-1" style="--c:var(--sightline); --o:10">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-sightline"/></svg>
@@ -424,7 +442,7 @@
       </article>
 
       <!-- ===== timeline ===== -->
-      <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--timeline)">
+      <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--timeline); --o:12">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-timeline"/></svg>
@@ -473,7 +491,7 @@
       </article>
 
       <!-- ===== verline ===== -->
-      <article class="stage" id="verline" role="tabpanel" aria-labelledby="tab-verline" tabindex="-1" style="--c:var(--verline)">
+      <article class="stage" id="verline" role="tabpanel" aria-labelledby="tab-verline" tabindex="-1" style="--c:var(--verline); --o:14">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-verline"/></svg>
@@ -523,7 +541,7 @@
       </article>
 
       <!-- ===== voxline ===== -->
-      <article class="stage" id="voxline" role="tabpanel" aria-labelledby="tab-voxline" tabindex="-1" style="--c:var(--voxline)">
+      <article class="stage" id="voxline" role="tabpanel" aria-labelledby="tab-voxline" tabindex="-1" style="--c:var(--voxline); --o:16">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-voxline"/></svg>
@@ -576,6 +594,8 @@
           </div>
         </figure>
       </article>
+      </div>
+      </div>
 
     </section>
 
@@ -601,74 +621,101 @@
       </div>
       <div class="suite-list">
         <p class="label">Or pick individual plugins <span class="beta-inline">All plugins in beta</span></p>
-        <ul class="rows">
-          <li class="row" style="--c:var(--breathline)">
-            <svg class="row-mark"><use href="#mark-breathline"/></svg>
-            <span class="row-name">breathline<small>Reduce breaths and soften harsh sibilance.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg><use href="#i-down"/></svg>Installer</a>
+        <ul class="programs">
+          <li class="program" style="--c:var(--breathline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-breathline"/></svg>
+              <span class="program-name">breathline</span>
+            </span>
+            <span class="program-desc">Reduce breaths and soften harsh sibilance.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--glitchline)">
-            <svg class="row-mark"><use href="#mark-glitchline"/></svg>
-            <span class="row-name">glitchline<small>Add distortion, bitcrushing and digital damage.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--glitchline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-glitchline"/></svg>
+              <span class="program-name">glitchline</span>
+            </span>
+            <span class="program-desc">Add distortion, bitcrushing and digital damage.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--humline)">
-            <svg class="row-mark"><use href="#mark-humline"/></svg>
-            <span class="row-name">humline<small>Turn singing and beatboxing into MIDI.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--humline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-humline"/></svg>
+              <span class="program-name">humline</span>
+            </span>
+            <span class="program-desc">Turn singing and beatboxing into MIDI.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--pitchline)">
-            <svg class="row-mark"><use href="#mark-pitchline"/></svg>
-            <span class="row-name">pitchline<small>Draw pitch changes or tune a whole audio clip.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--pitchline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-pitchline"/></svg>
+              <span class="program-name">pitchline</span>
+            </span>
+            <span class="program-desc">Draw pitch changes or tune a whole audio clip.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline" aria-label="pitchline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--sightline)">
-            <svg class="row-mark"><use href="#mark-sightline"/></svg>
-            <span class="row-name">sightline<small>Play MIDI with hand gestures and a webcam.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--sightline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-sightline"/></svg>
+              <span class="program-name">sightline</span>
+            </span>
+            <span class="program-desc">Play MIDI with hand gestures and a webcam.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--timeline)">
-            <svg class="row-mark"><use href="#mark-timeline"/></svg>
-            <span class="row-name">timeline<small>Warp audio timing with a curve you draw.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--timeline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
+              <span class="program-name">timeline</span>
+            </span>
+            <span class="program-desc">Warp audio timing with a curve you draw.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--verline)">
-            <svg class="row-mark"><use href="#mark-verline"/></svg>
-            <span class="row-name">verline<small>Play audio backwards as a reversed echo.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline" aria-label="verline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--verline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-verline"/></svg>
+              <span class="program-name">verline</span>
+            </span>
+            <span class="program-desc">Play audio backwards as a reversed echo.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline" aria-label="verline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline" aria-label="verline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row" style="--c:var(--voxline)">
-            <svg class="row-mark"><use href="#mark-voxline"/></svg>
-            <span class="row-name">voxline<small>Shape your vocals with a complete effects chain.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg><use href="#i-down"/></svg>Installer</a>
+          <li class="program" style="--c:var(--voxline)">
+            <span class="program-head">
+              <svg class="program-mark" aria-hidden="true"><use href="#mark-voxline"/></svg>
+              <span class="program-name">voxline</span>
+            </span>
+            <span class="program-desc">Shape your vocals with a complete effects chain.</span>
+            <span class="program-links">
+              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline VST3 zip">VST3</a>
             </span>
           </li>
         </ul>
       </div>
+
     </section>
+
+    <!-- ===== What's next ===== -->    </section>
 
     <!-- ===== What's next ===== -->
     <section class="future panel" id="next" aria-labelledby="next-title">

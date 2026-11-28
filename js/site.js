@@ -128,9 +128,9 @@ const DONATE = {
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => {
       select(t.dataset.plugin);
-      // On a phone the tiles fill the screen, so bring the opened stage into view.
+      // On a phone the tiles are an accordion, so bring the opened tab into view.
       if (matchMedia("(max-width: 900px)").matches)
-        panels[i].scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        t.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     });
     t.addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -142,7 +142,12 @@ const DONATE = {
     });
   });
 
-  const toPlugins = (behavior) => document.getElementById("plugins").scrollIntoView({ block: "start", behavior });
+  // On a phone the accordion opens under its own tab, so aim at that tab instead.
+  const toPlugins = (behavior) => {
+    const id = location.hash.slice(1);
+    const tab = matchMedia("(max-width: 900px)").matches ? document.getElementById("tab-" + id) : null;
+    (tab || document.getElementById("plugins")).scrollIntoView({ block: "start", behavior });
+  };
   function fromHash() {
     const id = location.hash.slice(1);
     if (select(id, { push: false })) { toPlugins(still ? "auto" : "smooth"); return true; }

@@ -221,50 +221,54 @@ h1 span { color: var(--suite); }
 .section-heading h2 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -.025em; }
 .section-heading p { margin: 0; color: var(--dim); font-size: 14px; }
 
-/* ---------- the chain of tiles ---------- */
+/* ---------- the plugin viewer ---------- */
 .chain-wrap { scroll-margin-top: 16px; }
-.chain { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+/* Desktop: the first third is a rail of tabs, the rest is the chosen plugin. */
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.chain { display: flex; flex-direction: column; gap: 6px; position: sticky; top: calc(var(--header-height) + 12px); }
+.stages { min-width: 0; }
 
+/* Each tab carries the plugin's mark, name and one-line description. */
 .tile {
   --c: var(--voxline);
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 18px 16px;
-  background: var(--panel);
-  border: 1px solid var(--stroke);
-  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
   color: var(--text);
   font: inherit;
-  font-weight: 600;
-  cursor: pointer;
   text-align: left;
-  transition: background .2s, border-color .2s, transform .2s;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
 }
-.tile:hover { background: #262e30; border-color: color-mix(in srgb, var(--c) 55%, var(--stroke)); transform: translateY(-3px); }
+.tile:hover { background: #1b2124; border-color: var(--stroke); }
 .tile[aria-selected="true"] {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 9%, var(--panel)), var(--panel));
-  border-color: var(--c);
-  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c) 45%, transparent), 0 8px 24px #0002;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 10%, var(--panel)), var(--panel));
+  border-color: color-mix(in srgb, var(--c) 50%, var(--stroke));
+  box-shadow: inset 3px 0 0 var(--c);
 }
 .tile.off { color: var(--dim); }
-.tile-head { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 6px; margin-bottom: 10px; }
-.tile-name { font: 600 15px var(--headline); letter-spacing: .025em; white-space: nowrap; }
-.tile .pill.on { padding: 4px 6px; font-size: 9px; color: var(--c); background: transparent; border-color: color-mix(in srgb, var(--c) 28%, transparent); }
-.tile-mark { display: block; width: 48px; height: 48px; flex: none; margin: 12px 0 20px; color: var(--c); }
-.tile-description { font-size: 14px; line-height: 1.65; color: #bbc6c7; text-wrap: pretty; }
+.tile-mark { width: 30px; height: 30px; flex: none; color: var(--c); }
+.tile-body { display: block; min-width: 0; }
+.tile-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 3px; }
+.tile-name { font: 600 14px var(--headline); letter-spacing: .04em; white-space: nowrap; }
+.tile .pill.on { padding: 3px 6px; font-size: 8.5px; color: var(--c); background: transparent; border-color: color-mix(in srgb, var(--c) 28%, transparent); }
+.tile-description { display: block; font-size: 13.5px; line-height: 1.55; color: #a9b4b6; text-wrap: pretty; }
+.tile[aria-selected="true"] .tile-description { color: #c5cecf; }
 
 /* ---------- the selected stage ---------- */
 .stage {
   --c: var(--voxline);
-  margin-top: 16px;
+  min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: clamp(20px, 3vw, 36px);
-  padding: clamp(22px, 3.2vw, 42px);
-  background: var(--panel);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(20px, 2.4vw, 32px);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--c) 7%, var(--panel)), var(--panel) 45%);
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
   outline: none;
@@ -283,7 +287,7 @@ h1 span { color: var(--suite); }
 .stage-tag { grid-column: 2; grid-row: 2; margin: 6px 0 0; font-size: 12px; line-height: 1.8; color: var(--dim); }
 .stage-tag i { color: #55555d; padding: 0 .1em; }
 .stage-lede { margin: 0 0 28px; font-size: 16px; color: #bec7c8; line-height: 1.8; text-wrap: pretty; }
-.stage .shot { align-self: start; margin-top: 8px; }
+.stage .shot { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid var(--stroke); }
 .stage-text { min-width: 0; }
 .stage .actions { padding-top: 24px; border-top: 1px solid var(--stroke); }
 .stage .actions .btn.primary { flex-basis: 100%; }
@@ -410,27 +414,29 @@ h1 span { color: var(--suite); }
 .suite-main > p:not(.label) { margin: 0 0 24px; color: #c4c4ca; max-width: 460px; }
 .suite-btn { --c: var(--suite); }
 
-.rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.row {
+.programs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.program {
   --c: var(--voxline);
-  display: flex; align-items: center; gap: 14px;
-  padding: 16px 0;
-  border-top: 1px solid var(--stroke);
+  display: flex; flex-direction: column;
+  padding: 14px 14px 15px;
+  background: var(--panel-soft);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  transition: background .2s, border-color .2s;
 }
-.row:last-child { border-bottom: 1px solid var(--stroke); }
-.row.dim { background: transparent; }
-.row.dim .row-mark { opacity: .55; }
-.row-mark { width: 40px; height: 40px; flex: none; color: var(--c); }
-.row-name { display: flex; flex-direction: column; font: 500 21px/1.25 var(--headline); min-width: 0; }
-.row-name small { font: 400 13px/1.65 var(--font); color: var(--dim); margin-top: 4px; text-wrap: pretty; }
-.row-links { margin-left: auto; display: flex; gap: 6px; flex: none; }
-.row-links a {
+.program:hover { background: var(--panel-hi); border-color: color-mix(in srgb, var(--c) 50%, var(--stroke)); }
+.program-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+.program-mark { width: 30px; height: 30px; flex: none; color: var(--c); }
+.program-name { font: 500 18px/1.2 var(--headline); letter-spacing: -.01em; }
+.program-desc { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--dim); text-wrap: pretty; }
+.program-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.program-links a {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 13px; font-weight: 400; text-decoration: none; color: var(--text);
   padding: 8px 11px; border-radius: 6px; border: 1px solid var(--stroke); background: transparent;
 }
-.row-links a:hover { border-color: var(--c); color: var(--text); }
-.row-links svg { width: 13px; height: 13px; color: var(--c); }
+.program-links a:hover { border-color: var(--c); color: var(--text); }
+.program-links svg { width: 13px; height: 13px; color: var(--c); }
 
 /* ---------- how ---------- */
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
@@ -575,13 +581,10 @@ h1 span { color: var(--suite); }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
 /* ---------- responsive ---------- */
+/* Between the rail and the accordion the stage is a narrow right column, so the
+   feature list gets one column to keep its lines readable. */
 @media (max-width: 1080px) {
-  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-}
-/* Eight tiles stop fitting in one row below this: wrap into a 4 x 2 grid. */
-@media (max-width: 1240px) {
-  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .groups { grid-template-columns: minmax(0, 1fr); gap: 16px 22px; }
 }
 @media (max-width: 900px) {
   .build { grid-template-columns: minmax(0, 1fr); }
@@ -591,8 +594,41 @@ h1 span { color: var(--suite); }
   h1 { font-size: clamp(64px, 11vw, 92px); }
   .lede { max-width: 550px; }
   .beta-note { align-items: flex-start; gap: 8px; flex-direction: column; }
-  .stage { grid-template-columns: minmax(0, 1fr); }
-  .shot { order: -1; }
+  /* Under 900px the viewer is an accordion: each stage opens under its own tab. */
+  .viewer { display: flex; flex-direction: column; gap: 0; }
+  .chain, .stages { display: contents; }
+  .tile, .stage { order: var(--o, 0); }
+  .tile {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 13px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    background: var(--panel);
+    border-color: var(--stroke);
+    border-radius: 12px;
+  }
+  .tile:hover { background: var(--panel-soft); border-color: var(--stroke); }
+  .tile-mark { width: 32px; height: 32px; }
+  .tile-name { font-size: 15px; }
+  .tile-description { font-size: 13px; }
+  .tile::after { content: "+"; grid-column: 3; font: 400 22px/1 var(--headline); color: var(--dim); }
+  .tile[aria-selected="true"] {
+    margin-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    border-color: color-mix(in srgb, var(--c) 45%, var(--stroke));
+    box-shadow: none;
+  }
+  .tile[aria-selected="true"]::after { content: "\2212"; color: var(--c); }
+  .stage {
+    margin-bottom: 10px;
+    padding: 22px 18px 24px;
+    border-radius: 0 0 12px 12px;
+    border-top-color: transparent;
+    box-shadow: none;
+  }
+  .stage .shot { order: -1; margin: 0 0 24px; padding: 0; border-top: 0; }
+  /* The mark and name get a row of their own, with the tagline full width below. */
+  .stage-tag { grid-column: 1 / -1; }
   .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
   .suite { grid-template-columns: minmax(0, 1fr); }
   .suite-main { padding-right: 0; }
@@ -614,9 +650,10 @@ h1 span { color: var(--suite); }
   body { font-size: 16px; }
   .nav { gap: 0; }
   .nav a { font-size: 12px; padding: 10px 8px; }
-  .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile { padding: 16px 14px; }
-  .tile-mark { width: 44px; height: 44px; margin: 12px 0 16px; }
+  .tile { padding: 12px 13px; }
+  .tile-mark { width: 30px; height: 30px; }
+  .tile-description { font-size: 12.5px; }
+  .stage { padding: 18px 15px 20px; }
   .groups { grid-template-columns: minmax(0, 1fr); }
   .suite-downloads .btn { flex: 1 1 100%; }
   .suite { padding: 24px 20px; }
@@ -629,8 +666,11 @@ h1 span { color: var(--suite); }
   .how { grid-template-columns: minmax(0, 1fr); }
   .faq-intro h2 { margin: 16px 0; }
   .thumbs { gap: 6px; }
-  .row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; }
-  .row-links { grid-column: 2; margin-left: 0; justify-self: start; }
+  .programs { gap: 8px; }
+  .program { padding: 12px; }
+  .program-name { font-size: 16px; }
+  .program-desc { font-size: 12px; margin-bottom: 10px; }
+  .program-links a { padding: 6px 9px; font-size: 12px; }
 }
 @media (max-width: 360px) {
   .brand-beta { display: none; }
