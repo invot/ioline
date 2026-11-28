@@ -11,7 +11,7 @@
 
 [Setup]
 AppId={{955A17BE-0DF8-48E8-AEAC-A755B70480FC}
-AppName=ioline bundle
+AppName=ioline suite
 AppVersion={#BundleVersion}
 AppPublisher=ioline
 AppPublisherURL=https://github.com/invot
@@ -28,9 +28,9 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 SetupLogging=yes
-VersionInfoDescription=ioline bundle - beta VST3 plugins
+VersionInfoDescription=ioline suite - six beta VST3 plugins
 InfoBeforeFile=bundle-notice.txt
-UninstallDisplayName=ioline bundle (VST3 plugins)
+UninstallDisplayName=ioline suite (VST3 plugins)
 
 [Files]
 Source: "{#StageDir}\*"; DestDir: "{commoncf64}\VST3\ioline"; Flags: ignoreversion recursesubdirs createallsubdirs

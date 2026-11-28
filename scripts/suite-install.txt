@@ -1,0 +1,27 @@
+ioline suite - all six Windows x64 VST3 plugins
+
+Includes voxline, humline, sightline, breathline, timeline and glitchline.
+All plugins are beta. Standalone applications are not included.
+
+INSTALL
+1. Close your DAW and other audio applications.
+2. Extract this entire ZIP before copying anything.
+3. Copy the extracted ioline folder into:
+   C:\Program Files\Common Files\VST3\
+   Approve the Windows administrator prompt if asked.
+4. Restart your DAW and rescan VST3 plugins.
+
+Keep each .vst3 directory intact, including its Contents subfolders.
+The final paths should look like:
+   C:\Program Files\Common Files\VST3\ioline\voxline.vst3
+
+If you installed a plugin individually, remove that separate copy first to
+avoid duplicates. You can also use a custom VST3 folder if your DAW scans it.
+
+UPDATE / REMOVE
+Close audio applications before replacing or removing these files.
+To uninstall this ZIP, remove only the ioline folder you copied above.
+If you used the suite installer instead, uninstall through Windows Settings.
+
+bundle-manifest.json records this suite version, sources and SHA-256 hashes.
+NOTICE.txt lists the source repositories and beta notice.

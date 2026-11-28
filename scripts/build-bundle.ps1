@@ -1,12 +1,13 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-Collect the six Windows VST3 plugins and build the ioline bundle installer.
+Collect all Windows VST3 plugins into one ZIP and an optional Windows installer.
 .DESCRIPTION
 Requires Inno Setup 6.3+ to compile. Without -SourceDirectory, downloads the
 rolling latest VST3 ZIP from each repository in plugins.json. With it, uses
 local plugin bundles instead. Each run uses an isolated staging directory.
 -PrepareOnly stages files and writes a provenance manifest without compiling.
+-ZipOnly builds the combined ZIP without requiring Inno Setup.
 #>
 [CmdletBinding()]
 param(
@@ -15,6 +16,7 @@ param(
     [string]$SourceDirectory,
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\artifacts'),
     [string]$CompilerPath,
+    [switch]$ZipOnly,
     [switch]$PrepareOnly
 )
 
@@ -26,7 +28,7 @@ if ($SourceDirectory) {
 }
 
 # Fail before downloading if the requested compiler is unavailable.
-if (-not $PrepareOnly) {
+if (-not $PrepareOnly -and -not $ZipOnly) {
     if (-not $CompilerPath) {
         $command = Get-Command 'ISCC.exe' -ErrorAction SilentlyContinue
         if ($command) { $CompilerPath = $command.Source }
@@ -40,7 +42,7 @@ if (-not $PrepareOnly) {
         }
     }
     if (-not $CompilerPath -or -not (Test-Path -LiteralPath $CompilerPath -PathType Leaf)) {
-        throw 'Install Inno Setup 6.3+ from https://jrsoftware.org/isdl.php or pass -CompilerPath. Use -PrepareOnly to stage without compiling.'
+        throw 'Install Inno Setup 6.3+ from https://jrsoftware.org/isdl.php or pass -CompilerPath. Use -ZipOnly to build just the combined ZIP, or -PrepareOnly to validate and stage.'
     }
     $CompilerPath = (Resolve-Path -LiteralPath $CompilerPath).Path
 }
@@ -116,12 +118,33 @@ if ($PrepareOnly) {
     return
 }
 
+function Write-Checksum([string]$Path) {
+    $hash = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+    Set-Content -LiteralPath "$Path.sha256" -Value "$hash  $([IO.Path]::GetFileName($Path))" -Encoding ASCII
+}
+
+# Keep the VST3 directory bundles intact: their Contents folders are required.
+# Stable filenames are also the website's release asset URLs.
+$package = Join-Path $runDirectory 'package'
+$null = New-Item -ItemType Directory -Path $package
+Copy-Item -LiteralPath $stage -Destination (Join-Path $package 'ioline') -Recurse
+Copy-Item -LiteralPath $manifest -Destination (Join-Path $package 'bundle-manifest.json')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'suite-install.txt') -Destination (Join-Path $package 'INSTALL.txt')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'bundle-notice.txt') -Destination (Join-Path $package 'NOTICE.txt')
+$zip = Join-Path $OutputDirectory 'ioline-suite-VST3-Windows.zip'
+Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zip -CompressionLevel Optimal -Force
+Write-Checksum $zip
+Copy-Item -LiteralPath $manifest -Destination (Join-Path $OutputDirectory "ioline-bundle-$Version-Windows.manifest.json")
+Write-Host "Built: $zip"
+if ($ZipOnly) { return }
+
 & $CompilerPath "/DBundleVersion=$Version" "/DStageDir=$stage" "/DOutputDir=$OutputDirectory" (Join-Path $PSScriptRoot 'ioline-bundle.iss')
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE. Staged files remain at $stage" }
 $installer = Join-Path $OutputDirectory "ioline-bundle-$Version-Windows.exe"
 if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw "Compiler did not create $installer" }
-Copy-Item -LiteralPath $manifest -Destination (Join-Path $OutputDirectory "ioline-bundle-$Version-Windows.manifest.json")
-$hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
-Set-Content -LiteralPath "$installer.sha256" -Value "$hash  $([IO.Path]::GetFileName($installer))" -Encoding ASCII
+Write-Checksum $installer
+$suiteInstaller = Join-Path $OutputDirectory 'ioline-suite-Setup-Windows.exe'
+Copy-Item -LiteralPath $installer -Destination $suiteInstaller
+Write-Checksum $suiteInstaller
 Write-Host "Built: $installer"
 Write-Host 'All plugins are beta. Test installation and removal in a Windows VM before publishing.'

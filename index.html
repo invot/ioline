@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261127-header-type-2">
+  <link rel="stylesheet" href="css/site.css?v=20261128-hero-wave">
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -21,11 +21,6 @@
 <!-- Logo marks, redrawn from each plugin's own paint code. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="knob-face" x1="0" y1="0" x2=".8" y2="1">
-      <stop stop-color="#3d474b"/>
-      <stop offset=".5" stop-color="#293135"/>
-      <stop offset="1" stop-color="#1c2225"/>
-    </linearGradient>
     <symbol id="mark-ioline" viewBox="0 0 30 30">
       <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".85" stroke-width="1.2"/>
       <circle cx="10.5" cy="9.2" r="1.35" fill="#e8e8ec"/>
@@ -34,36 +29,35 @@
       <path d="M6 17h18.5" stroke="#4fd8c8" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="mark-voxline" viewBox="0 0 30 30">
-      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".85" stroke-width="1.2"/>
-      <path d="M7.00 15.00 L7.57 16.09 L8.14 17.23 L8.71 18.25 L9.29 19.00 L9.86 19.31 L10.43 19.12 L11.00 18.38 L11.57 17.15 L12.14 15.57 L12.71 13.83 L13.29 12.15 L13.86 10.75 L14.43 9.82 L15.00 9.50 L15.57 9.82 L16.14 10.75 L16.71 12.15 L17.29 13.83 L17.86 15.57 L18.43 17.15 L19.00 18.38 L19.57 19.12 L20.14 19.31 L20.71 19.00 L21.29 18.25 L21.86 17.23 L22.43 16.09 L23.00 15.00" fill="none" stroke="#4fd8c8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/>
+      <path d="M7.00 15.00 L7.57 16.09 L8.14 17.23 L8.71 18.25 L9.29 19.00 L9.86 19.31 L10.43 19.12 L11.00 18.38 L11.57 17.15 L12.14 15.57 L12.71 13.83 L13.29 12.15 L13.86 10.75 L14.43 9.82 L15.00 9.50 L15.57 9.82 L16.14 10.75 L16.71 12.15 L17.29 13.83 L17.86 15.57 L18.43 17.15 L19.00 18.38 L19.57 19.12 L20.14 19.31 L20.71 19.00 L21.29 18.25 L21.86 17.23 L22.43 16.09 L23.00 15.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
     </symbol>
     <symbol id="mark-humline" viewBox="0 0 26 26">
       <path d="M8 5v16M18 5v16" stroke="#e8e8ec" stroke-width="2" stroke-linecap="round"/>
-      <path d="M1 13h24" stroke="#4fd8c8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M1 13h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </symbol>
     <symbol id="mark-sightline" viewBox="-1 -1 26 26">
       <path d="M0 8.2V0h8.2M15.8 0H24v8.2M24 15.8V24h-8.2M8.2 24H0v-8.2" fill="none" stroke="#e8e8ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M3 12h18" stroke="#4fd8c8" stroke-width="2"/>
-      <circle cx="12" cy="12" r="3" fill="#4fd8c8"/>
+      <path d="M3 12h18" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="3" fill="currentColor"/>
     </symbol>
     <symbol id="mark-breathline" viewBox="0 0 30 30">
-      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".8" stroke-width="1.2"/>
-      <rect x="7" y="13.5" width="2.4" height="7" rx="1.2" fill="#4fd8c8" fill-opacity=".55"/>
-      <rect x="11.6" y="10.5" width="2.4" height="13" rx="1.2" fill="#4fd8c8" fill-opacity=".8"/>
-      <rect x="16.2" y="8" width="2.4" height="18" rx="1.2" fill="#4fd8c8"/>
-      <rect x="20.8" y="11.5" width="2.4" height="11" rx="1.2" fill="#4fd8c8" fill-opacity=".7"/>
+      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".8" stroke-width="1.2"/>
+      <rect x="7" y="13.5" width="2.4" height="7" rx="1.2" fill="currentColor" fill-opacity=".55"/>
+      <rect x="11.6" y="10.5" width="2.4" height="13" rx="1.2" fill="currentColor" fill-opacity=".8"/>
+      <rect x="16.2" y="8" width="2.4" height="18" rx="1.2" fill="currentColor"/>
+      <rect x="20.8" y="11.5" width="2.4" height="11" rx="1.2" fill="currentColor" fill-opacity=".7"/>
     </symbol>
     <symbol id="mark-timeline" viewBox="29.5 23 32 32">
-      <path d="M32 42 41 29 49 49 59 31" fill="none" stroke="#4fd8c8" stroke-width="2.5"/>
+      <path d="M32 42 41 29 49 49 59 31" fill="none" stroke="currentColor" stroke-width="2.5"/>
     </symbol>
     <symbol id="mark-glitchline" viewBox="0 0 30 30">
-      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".8" stroke-width="1.2"/>
+      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".8" stroke-width="1.2"/>
       <path d="M13 19.5h4.5" stroke="#ff8a9b" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M7 15h4.5M11.5 12.2H15M15 17.6h3.6M18.6 15H23" stroke="#4fd8c8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M7 15h4.5M11.5 12.2H15M15 17.6h3.6M18.6 15H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 6.2A3 3 0 0 1 8 5a3 3 0 0 1 6 1.2C14 10 8 13.5 8 13.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 8 12"><path d="m2 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -79,7 +73,7 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#plugins">Plugins</a>
-      <a href="#suite">Suite</a>
+      <a href="#suite"><img class="nav-suite-mark" src="img/suite.svg" alt="">Suite</a>
       <a href="#faq">FAQ</a>
     </nav>
   </header>
@@ -88,27 +82,41 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" style="--c:var(--teal)"></span>Free <i>·</i> pay if you like</p>
-      <h1 id="hero-title">Free plugins,<br><span>one line each.</span></h1>
-      <p class="lede">Shape your voice. Play a melody with a hum. Turn a gesture into music.
-        A collection of small, expressive tools to keep you in the flow.</p>
+      <p class="eyebrow"><span class="dot" style="--c:var(--teal)"></span>Beta <i>·</i> free <i>·</i> no account needed</p>
+      <h1 id="hero-title">Six free plugins,<br><span>one job each.</span></h1>
+      <p class="lede">Built for 64-bit Windows 10 and 11. voxline is a complete vocal chain; breathline turns the
+        inhales in a take down; humline and sightline turn a sung line, a beatbox or a hand gesture into MIDI;
+        timeline bends timing along a curve you draw; glitchline adds distortion, bitcrushing and digital damage.
+        Every one is a VST3 plugin and a standalone app, and all are in beta.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#plugins">Find your line <span aria-hidden="true">↗</span></a>
-        <span>Windows <i>·</i> VST3 + standalone</span>
+        <a class="btn" href="#suite"><img class="button-suite-mark" src="img/suite.svg" alt="">Download the suite</a>
+        <a class="btn primary" href="#plugins">See all six plugins <span aria-hidden="true">↗</span></a>
+        <span>Windows x64 <i>·</i> VST3 + standalone</span>
       </div>
       </div>
       <div class="signal" aria-hidden="true">
-        <div class="signal-top"><span>THE SOUND OF POSSIBILITY</span><span>01 — 06</span></div>
+        <div class="signal-top"><span>SIGNAL PATH</span><span>01 — 06</span></div>
         <svg class="signal-art" viewBox="0 0 480 280" fill="none">
           <defs>
-            <linearGradient id="signal-fade"><stop stop-color="#4fd8c8" stop-opacity=".12"/><stop offset=".5" stop-color="#4fd8c8"/><stop offset="1" stop-color="#4fd8c8" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="signal-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
+              <stop stop-color="#4fd8c8" stop-opacity=".12"/>
+              <stop offset=".5" stop-color="#4fd8c8">
+                <animate attributeName="offset" values=".06;.94;.06" dur="5.5s" repeatCount="indefinite"/>
+              </stop>
+              <stop offset="1" stop-color="#4fd8c8" stop-opacity=".12"/>
+            </linearGradient>
           </defs>
           <path class="signal-grid" d="M0 70H480M0 140H480M0 210H480M80 0V280M160 0V280M240 0V280M320 0V280M400 0V280"/>
           <path class="signal-ghost" d="M0 140H65C95 140 95 95 125 95S155 185 185 185 215 55 245 55 275 225 305 225 335 110 365 110 395 140 425 140H480"/>
-          <path class="signal-wave" d="M0 140H45C75 140 75 120 95 120S115 165 135 165 155 80 175 80 195 205 215 205 235 40 255 40 275 240 295 240 315 90 335 90 355 175 375 175 395 130 415 130 435 140 455 140H480"/>
-          <circle cx="255" cy="40" r="5" fill="#4fd8c8"/><circle cx="255" cy="40" r="12" stroke="#4fd8c8" stroke-opacity=".25"/>
+          <path class="signal-wave" pathLength="1" d="M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline"
+              keyTimes="0;.25;.5;.75;1"
+              keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"
+              values="M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140;M0 140C6.7 143 26.7 167 40 158C53.3 149 66.7 77.3 80 86C93.3 94.7 106.7 215.7 120 210C133.3 204.3 146.7 53 160 52C173.3 51 186.7 206 200 204C213.3 202 226.7 35.7 240 40C253.3 44.3 266.7 223.3 280 230C293.3 236.7 306.7 87.7 320 80C333.3 72.3 346.7 179 360 184C373.3 189 386.7 116 400 110C413.3 104 426.7 143 440 148C453.3 153 473.3 141.3 480 140;M0 140C6.7 136 26.7 106 40 116C53.3 126 66.7 204 80 200C93.3 196 106.7 89.3 120 92C133.3 94.7 146.7 222 160 216C173.3 210 186.7 54 200 56C213.3 58 226.7 230.7 240 228C253.3 225.3 266.7 43 280 40C293.3 37 306.7 202 320 210C333.3 218 346.7 94 360 88C373.3 82 386.7 168 400 174C413.3 180 426.7 129.7 440 124C453.3 118.3 473.3 137.3 480 140;M0 140C6.7 141.7 26.7 156.3 40 150C53.3 143.7 66.7 94 80 102C93.3 110 106.7 203.3 120 198C133.3 192.7 146.7 64.3 160 70C173.3 75.7 186.7 234 200 232C213.3 230 226.7 61 240 58C253.3 55 266.7 216.3 280 214C293.3 211.7 306.7 46.7 320 44C333.3 41.3 346.7 186 360 198C373.3 210 386.7 123.7 400 116C413.3 108.3 426.7 148 440 152C453.3 156 473.3 142 480 140;M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140"/>
+          </path>
+          <line class="signal-scan" x1="0" y1="18" x2="0" y2="262"/>
         </svg>
-        <div class="signal-bottom"><span><b></b> A LITTLE INPUT. A NEW DIRECTION.</span><span>i / o</span></div>
+        <div class="signal-bottom"><span><b></b>INPUT › TRANSFORM › OUTPUT</span><span>i / o</span></div>
       </div>
     </section>
 
@@ -123,44 +131,33 @@
       <div class="chain" role="tablist" aria-label="Pick a plugin">
         <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="true" data-plugin="voxline" style="--c:var(--teal)">
           <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value=".55" data-text="55%"></span>
-          <span class="tile-param">TONE</span>
-          <span class="tile-read">vocal chain</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-voxline"/></svg>
+          <span class="tile-description">Shape your vocals with a complete effects chain.</span>
         </button>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile" role="tab" id="tab-humline" aria-controls="humline" aria-selected="false" data-plugin="humline" style="--c:var(--pink)">
           <span class="tile-head"><span class="tile-name">HUMLINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value="1" data-text="100%"></span>
-          <span class="tile-param">PITCH SNAP</span>
-          <span class="tile-read">vocal &gt; midi</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-humline"/></svg>
+          <span class="tile-description">Turn singing and beatboxing into MIDI.</span>
         </button>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile" role="tab" id="tab-sightline" aria-controls="sightline" aria-selected="false" data-plugin="sightline" style="--c:var(--purple)">
           <span class="tile-head"><span class="tile-name">SIGHTLINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value=".3" data-text="90 ms"></span>
-          <span class="tile-param">DWELL</span>
-          <span class="tile-read">gesture &gt; midi</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-sightline"/></svg>
+          <span class="tile-description">Play MIDI with hand gestures and a webcam.</span>
         </button>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="false" data-plugin="breathline" style="--c:var(--amber)">
           <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value=".5" data-text="-15 dB"></span>
-          <span class="tile-param">REDUCTION</span>
-          <span class="tile-read">inhale control</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-breathline"/></svg>
+          <span class="tile-description">Reduce inhale sounds in vocal recordings.</span>
         </button>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--teal)">
+        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--blue)">
           <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value=".63" data-text="63%"></span>
-          <span class="tile-param">DEPTH</span>
-          <span class="tile-read">time curve</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
+          <span class="tile-description">Warp audio timing with a curve you draw.</span>
         </button>
-        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--yellow)">
           <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
-          <span class="knob" data-value=".38" data-text="12 bit"></span>
-          <span class="tile-param">CRUSH</span>
-          <span class="tile-read">damage</span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-glitchline"/></svg>
+          <span class="tile-description">Add distortion, bitcrushing and digital damage.</span>
         </button>
       </div>
 
@@ -368,7 +365,7 @@
       </article>
 
       <!-- ===== timeline ===== -->
-      <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--teal)">
+      <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--blue)">
         <div class="stage-text">
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-timeline"/></svg>
@@ -399,9 +396,9 @@
             </div>
           </div>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/timeline/releases/download/latest/timeline-Setup-Windows.exe" data-download="timeline">
+            <a class="btn primary" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline">
               <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline">VST3 only (.zip)</a>
             <a class="btn" href="https://github.com/invot/timeline#macos">Build for macOS</a>
             <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -462,64 +459,69 @@
     <!-- ===== The suite ===== -->
     <section class="suite panel" id="suite" aria-labelledby="suite-title">
       <div class="suite-main">
-        <p class="label"><span class="dot" style="--c:var(--yellow)"></span>The whole suite</p>
-        <div class="suite-knob">
-          <span class="knob big" data-value=".62" data-text="$15" style="--c:var(--yellow)"></span>
-          <span class="tile-param">SUGGESTED</span>
+        <div class="suite-heading">
+          <img class="suite-mark" src="img/suite.svg" alt="" width="76" height="76">
+          <div><p class="label">The whole suite</p><span class="suite-format">Six plugins · Windows x64 · VST3</span></div>
         </div>
-        <h2 id="suite-title">Back every line at once.</h2>
-        <p>Everything stays free either way. One $15 donation covers all six plugins, and whatever ships after
-          them.</p>
-        <div class="actions">
-          <a class="btn primary suite-btn" data-donate="suite" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $15</a>
+        <h2 id="suite-title">Every line.<br>One download.</h2>
+        <p>Get voxline, humline, sightline, breathline, timeline and glitchline together.
+          One installer puts all six VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
+        <div class="actions suite-downloads">
+          <a class="btn primary suite-btn" href="https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install the whole suite</a>
+          <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/latest/download/ioline-suite-VST3-Windows.zip" data-download="suite">All VST3 plugins (.zip)</a>
+        </div>
+        <p class="suite-note">Free · Beta / in testing · VST3 only, no standalone apps.<br>Close your DAW before installing, then rescan plugins.</p>
+        <div class="suite-support">
+          <a class="btn suite-btn" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $15</a>
+          <span>One optional donation backs all six.</span>
         </div>
       </div>
       <div class="suite-list">
-        <p class="label">Downloads <span class="beta-inline">All plugins in beta</span></p>
+        <p class="label">Or pick individual plugins <span class="beta-inline">All plugins in beta</span></p>
         <ul class="rows">
-          <li class="row">
+          <li class="row" style="--c:var(--teal)">
             <svg class="row-mark"><use href="#mark-voxline"/></svg>
-            <span class="row-name">voxline<small>vocal chain</small></span>
+            <span class="row-name">voxline<small>Shape your vocals with a complete effects chain.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row">
+          <li class="row" style="--c:var(--pink)">
             <svg class="row-mark"><use href="#mark-humline"/></svg>
-            <span class="row-name">humline<small>vocal &gt; midi</small></span>
+            <span class="row-name">humline<small>Turn singing and beatboxing into MIDI.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row">
+          <li class="row" style="--c:var(--purple)">
             <svg class="row-mark"><use href="#mark-sightline"/></svg>
-            <span class="row-name">sightline<small>gesture &gt; midi</small></span>
+            <span class="row-name">sightline<small>Play MIDI with hand gestures and a webcam.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row">
+          <li class="row" style="--c:var(--amber)">
             <svg class="row-mark"><use href="#mark-breathline"/></svg>
-            <span class="row-name">breathline<small>inhale control</small></span>
+            <span class="row-name">breathline<small>Reduce inhale sounds in vocal recordings.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row">
+          <li class="row" style="--c:var(--blue)">
             <svg class="row-mark"><use href="#mark-timeline"/></svg>
-            <span class="row-name">timeline<small>time curve</small></span>
+            <span class="row-name">timeline<small>Warp audio timing with a curve you draw.</small></span>
             <span class="row-links">
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-Setup-Windows.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row">
+          <li class="row" style="--c:var(--yellow)">
             <svg class="row-mark"><use href="#mark-glitchline"/></svg>
-            <span class="row-name">glitchline<small>distortion + damage</small></span>
+            <span class="row-name">glitchline<small>Add distortion, bitcrushing and digital damage.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
@@ -613,6 +615,9 @@ bash build-macos.sh</code></pre>
       </details>
       <details>
         <summary>Should I download the installer or the .zip file?</summary>
+        <p>For all six at once, use <a href="#suite">the whole suite</a>. Its Windows installer installs only VST3 plugins,
+          without standalone apps. The suite ZIP contains all six plugins and installation instructions.
+          Remove separately installed copies first to avoid duplicates in your DAW.</p>
         <p>For most people, the installer is the better choice. It places the standalone application in your Program
           Files folder and copies the VST3 plugin to <code>C:\Program Files\Common Files\VST3</code>, which is the
           location most audio software scans automatically. After installing, rescan your plugins in your DAW if the

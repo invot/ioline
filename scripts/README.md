@@ -15,13 +15,47 @@ repository root, run in PowerShell:
 ```
 
 This downloads the six Windows VST3 ZIPs listed in `plugins.json`, extracts and
-validates their Windows modules, and builds:
+validates their Windows modules, and builds both the combined ZIP and installer:
 
 ```text
 artifacts/ioline-bundle-0.1.0-beta-Windows.exe
 artifacts/ioline-bundle-0.1.0-beta-Windows.exe.sha256
 artifacts/ioline-bundle-0.1.0-beta-Windows.manifest.json
+artifacts/ioline-suite-VST3-Windows.zip
+artifacts/ioline-suite-VST3-Windows.zip.sha256
+artifacts/ioline-suite-Setup-Windows.exe
+artifacts/ioline-suite-Setup-Windows.exe.sha256
 ```
+
+The suite installer is an identical copy with a stable download filename. The
+combined ZIP contains all six plugins in an `ioline` folder, installation
+instructions, the beta notice, and a manifest with source URLs and file hashes.
+Copy its `ioline` folder to `C:\Program Files\Common Files\VST3`, keeping each
+`.vst3` directory intact. Both downloads contain VST3 plugins only.
+
+To build just the combined ZIP, **no Inno Setup installation is needed**:
+
+```powershell
+.\scripts\build-bundle.ps1 -Version 0.1.0-beta -ZipOnly
+```
+
+### Publishing website downloads
+
+In GitHub Actions, run **Build ioline suite** with a new suite version. By
+default it builds both packages and saves them as workflow artifacts for review.
+After testing, run it with **Publish the downloads** checked to create a release.
+The release is marked latest so the website's two stable asset links work:
+
+- `https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-Windows.exe`
+- `https://github.com/invot/ioline/releases/latest/download/ioline-suite-VST3-Windows.zip`
+
+The site buttons require a published release with those exact filenames. A beta
+notice is included in the release title, installer and ZIP; the GitHub release
+uses the regular latest-release channel so `/releases/latest/download/` resolves.
+Use a new version for each release; the workflow does not replace an existing tag.
+Re-running downloads rolling plugin builds again, so test the final release
+artifacts before sharing them. For fixed inputs, build from local versioned files
+with `-SourceDirectory` and upload those tested artifacts to a release instead.
 
 The installer requires admin access and installs into
 `C:\Program Files\Common Files\VST3\ioline`. It includes an uninstaller in

@@ -79,25 +79,10 @@ const DONATE = {
   });
   pay.addEventListener("click", (e) => { if (e.target === pay) pay.close(); });
 
-  /* ---------- knobs: the arc, body and pointer from the plugins ---------- */
-  const ARC = "M20.3 79.7 A42 42 0 1 1 79.7 79.7";
-  function drawKnob(el) {
-    const v = Math.max(0, Math.min(1, parseFloat(el.dataset.value) || 0));
-    const a = (-135 + 270 * v) * Math.PI / 180;
-    const p = (r) => [50 + r * Math.sin(a), 50 - r * Math.cos(a)].map((n) => n.toFixed(2));
-    const [x1, y1] = p(19), [x2, y2] = p(28);
-    el.innerHTML =
-      `<svg viewBox="0 0 100 100" aria-hidden="true">
-        <path class="k-track" d="${ARC}" fill="none" stroke-width="6" stroke-linecap="round"/>
-        <path class="k-arc" d="${ARC}" fill="none" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="${(v * 100).toFixed(1)} 200"/>
-        <circle class="k-body" cx="50" cy="50" r="32" stroke-width="2"/>
-        <line class="k-ptr" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="3" stroke-linecap="round"/>
-        <text class="k-text" x="50" y="51" text-anchor="middle" dominant-baseline="middle">${el.dataset.text || ""}</text>
-      </svg>`;
-  }
-  document.querySelectorAll(".knob").forEach(drawKnob);
-
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The hero wave morphs and its highlight sweeps through SMIL, which CSS's
+  // reduced-motion rules cannot switch off.
+  if (still) document.querySelector(".signal-art")?.pauseAnimations();
 
   /* ---------- tiles select a stage, like voxline's chain ---------- */
   const tabs = [...document.querySelectorAll('.tile[role="tab"]')];
@@ -177,7 +162,7 @@ const DONATE = {
     const color = getComputedStyle(document.getElementById(key) || document.body).getPropertyValue("--c");
     toast.style.setProperty("--c", color || "var(--teal)");
     toast.querySelector(".toast-msg").textContent =
-      `Downloading ${NAMES[key]}. If it earns a spot in your sessions, a $2 donation keeps the next one coming.`;
+      `Downloading ${NAMES[key]}. If it earns a spot in your sessions, a $${amountFor(key)} donation keeps the next one coming.`;
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (toast.hidden = true), 14000);

@@ -41,7 +41,7 @@ Dashboard shows which plugin it was for.
 4. Add its logo as a `<symbol id="mark-…">` in the sprite at the top of `index.html`.
 
 Download links point at each repository's rolling `latest` GitHub release, so they keep working as new
-builds ship. glitchline's assets carry the version in their filenames, so its links in `index.html`
+builds ship. timeline and glitchline use versions in their assets; those assets carry the version in their filenames, so its links in `index.html`
 and its `scripts/plugins.json` entry need bumping when that version changes.
 
 ## Look
@@ -54,5 +54,12 @@ downloads, in the suite download heading, and in the FAQ.
 
 ## Bundle installers
 
-See [scripts/README.md](scripts/README.md) to build a single Windows VST3 bundle
-installer, and a macOS `.pkg` from locally compiled macOS builds.
+See [scripts/README.md](scripts/README.md) to build a combined ZIP of all six
+Windows VST3 plugins, a single Windows suite installer, and a macOS `.pkg` from
+locally compiled macOS builds. `build-bundle.ps1 -ZipOnly` needs only PowerShell;
+the default build also creates the installer using Inno Setup 6.3+.
+
+The suite section, navigation and hero use `img/suite.svg`. The two suite download
+buttons use stable assets on this repository's latest GitHub release. Run the
+**Build ioline suite** workflow to build the packages; its optional publish input
+creates the release that makes those buttons live.

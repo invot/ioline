@@ -1,0 +1,54 @@
+name: Build ioline suite
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Suite version (for example 0.1.0-beta)
+        required: true
+        default: 0.1.0-beta
+        type: string
+      publish:
+        description: Publish the downloads as the latest GitHub release
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      SUITE_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate Inno Setup
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $compiler)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Could not install Inno Setup.' }
+          }
+          if (-not (Test-Path -LiteralPath $compiler)) { throw 'Inno Setup compiler not found.' }
+          "INNO_COMPILER=$compiler" >> $env:GITHUB_ENV
+      - name: Build all six plugins into ZIP and installer
+        shell: pwsh
+        run: ./scripts/build-bundle.ps1 -Version $env:SUITE_VERSION -CompilerPath $env:INNO_COMPILER
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ioline-suite-Windows-${{ inputs.version }}
+          path: artifacts/*
+          if-no-files-found: error
+      - name: Publish suite downloads
+        if: ${{ inputs.publish }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets = @(Get-ChildItem -LiteralPath artifacts -File | ForEach-Object { $_.FullName })
+          gh release create "suite-v$env:SUITE_VERSION" @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "ioline suite $env:SUITE_VERSION (beta)" --notes-file scripts/bundle-notice.txt --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Suite release publication failed.' }
