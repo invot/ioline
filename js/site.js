@@ -1,5 +1,15 @@
 /* ioline site script. No build step: Cloudflare Pages serves this file as is. */
 
+/* Keep the header clear at the top, including after back/forward restoration. */
+(() => {
+  const header = document.querySelector(".bar");
+  if (!header) return;
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("pageshow", updateHeader);
+})();
+
 /* ---------------------------------------------------------------------------
    DONATIONS
    venmo:  Venmo username, without the @. Links open Venmo with the amount

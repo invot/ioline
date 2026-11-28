@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-gowun">
-  <script src="js/site.js" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=20261127-polish">
+  <script src="js/site.js?v=20261127-polish" defer></script>
 </head>
 <body>
 
@@ -66,6 +66,7 @@
 <div class="page" id="top">
 
   <header class="bar">
+    <div class="bar-inner">
     <a class="brand" href="#top" aria-label="ioline home">
       <svg class="brand-mark"><use href="#mark-ioline"/></svg>
       <span class="brand-name">ioline</span>
@@ -76,6 +77,7 @@
       <a href="#suite"><img class="nav-suite-mark" src="img/suite.svg" alt="">Suite</a>
       <a href="#faq">FAQ</a>
     </nav>
+    </div>
   </header>
 
   <main>
@@ -84,9 +86,10 @@
       <div class="hero-copy">
       <h1 id="hero-title">Free, open-source<br><span>powerful.</span></h1>
       <p class="lede">ioline is a suite of free, open-source plugins for music production, compatible with every major DAW. Currently supported on Windows x64 with VST3 and standalone formats.</p>
+      <p class="platform-note">macOS and Linux support are planned for future releases. No release dates have been announced yet.</p>
       <div class="hero-actions">
-        <a class="btn" href="#suite"><img class="button-suite-mark" src="img/suite.svg" alt="">Download the suite</a>
-        <a class="btn primary" href="#plugins">See all six plugins <span aria-hidden="true">↗</span></a>
+        <a class="btn primary" href="#suite"><img class="button-suite-mark" src="img/suite.svg" alt="">Download the suite</a>
+        <a class="btn ghost" href="#plugins">Explore the plugins</a>
       </div>
       </div>
       <div class="signal" aria-hidden="true">
@@ -536,6 +539,7 @@
       <div>
         <p class="label"><span class="dot" style="--c:var(--teal)"></span>On a Mac</p>
         <h2 id="macos-title">Build one for macOS.</h2>
+        <p>Broader macOS and Linux support are planned for future releases. Windows is the main supported platform today; no release dates have been announced for the additional platforms.</p>
         <p>Published downloads are Windows builds. voxline and timeline keep a macOS build script in their
           repositories, so their VST3 and standalone apps can be compiled on your own Mac from the same source. The
           steps are in the plugins' READMEs:
