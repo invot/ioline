@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline · free VST3 and standalone plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor), timeline (a drawn time curve) and glitchline (distortion and digital damage).">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor and de-esser), timeline (a drawn time curve) and glitchline (distortion and digital damage).">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline · free plugins, one line each">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -87,11 +87,9 @@
       <div class="hero-actions">
         <a class="btn" href="#suite"><img class="button-suite-mark" src="img/suite.svg" alt="">Download the suite</a>
         <a class="btn primary" href="#plugins">See all six plugins <span aria-hidden="true">↗</span></a>
-        <span>Windows x64 <i>·</i> VST3 + standalone</span>
       </div>
       </div>
       <div class="signal" aria-hidden="true">
-        <div class="signal-top"><span>SIGNAL PATH</span><span>01 — 06</span></div>
         <svg class="signal-art" viewBox="0 0 480 280" fill="none">
           <defs>
             <linearGradient id="signal-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
@@ -112,13 +110,12 @@
           </path>
           <line class="signal-scan" x1="0" y1="18" x2="0" y2="262"/>
         </svg>
-        <div class="signal-bottom"><span><b></b>INPUT › TRANSFORM › OUTPUT</span><span>i / o</span></div>
       </div>
     </section>
 
     <aside class="beta-note" aria-label="Plugin release status">
       <span class="beta-badge">BETA / IN TESTING</span>
-      <p>All ioline plugins are in beta and still in the testing phase. Try them out, explore, and <a href="#faq">let us know how it goes <span aria-hidden="true">↗</span></a>.</p>
+      <p>All ioline plugins are in beta and still in the testing phase. Try them out, explore, and <a href="#faq">let us know how it goes <span aria-hidden="true"></span></a>.</p>
     </aside>
 
     <!-- The chain: one tile per plugin. Picking a tile opens it below, like a voxline stage. -->
@@ -143,7 +140,7 @@
         <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="false" data-plugin="breathline" style="--c:var(--amber)">
           <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-breathline"/></svg>
-          <span class="tile-description">Reduce inhale sounds in vocal recordings.</span>
+          <span class="tile-description">Reduce breaths and soften harsh sibilance.</span>
         </button>
         <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--blue)">
           <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
@@ -193,6 +190,7 @@
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
             <a class="btn" href="https://github.com/invot/voxline#macos">Build for macOS</a>
+            <a class="btn" href="https://github.com/invot/voxline" aria-label="voxline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -244,6 +242,7 @@
             <a class="btn primary" href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/humline" aria-label="humline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="humline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -295,6 +294,7 @@
             <a class="btn primary" href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/sightline" aria-label="sightline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="sightline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -318,34 +318,36 @@
             <svg class="stage-mark"><use href="#mark-breathline"/></svg>
             <div>
               <h2>breathline <span class="pill beta">BETA</span></h2>
-              <p class="stage-tag">inhale control <i>·</i> VST3 + standalone <i>·</i> Windows</p>
+              <p class="stage-tag">inhale control + de-essing <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
-          <p class="stage-lede">Finds the inhales in a vocal and rides them down, leaving every word alone.
-            It isn't a de-esser and it isn't a gate: an inhale is a noise-shaped event in a gap, and breathline
-            recognises it as one. Flip <b>Listen</b> to Removed and hear exactly what it took.</p>
+          <p class="stage-lede">Tame breaths and harsh sibilance with two independently switchable stages.
+            <b>Inhale</b> finds breaths and rides their volume down; <b>Exhale</b> softens sharp S sounds with
+            a stereo-linked de-esser. Use either stage on its own or both together, then flip <b>Listen</b>
+            to Removed to hear what they took out.</p>
           <div class="groups">
             <div class="group">
-              <h3>Three knobs</h3>
+              <h3>Inhale</h3>
               <ul><li>Reduction, Tolerance and Smooth</li><li>One switch: only between phrases</li></ul>
             </div>
             <div class="group">
+              <h3>Exhale</h3>
+              <ul><li>De-ess sets the maximum high-frequency reduction</li><li>Stereo-linked processing keeps the stereo image intact</li></ul>
+            </div>
+            <div class="group">
               <h3>Listen</h3>
-              <ul><li>Result, Removed or Original</li></ul>
+              <ul><li>Result, Removed or Original</li><li>Removed lets you hear what both stages take out</li></ul>
             </div>
             <div class="group">
               <h3>Inhale map</h3>
-              <ul><li>The last six seconds, every breath it found marked in amber</li></ul>
-            </div>
-            <div class="group">
-              <h3>Safe by design</h3>
-              <ul><li>120 ms look-ahead, so a near miss is never half cut</li><li>Sung notes come out bit-identical</li></ul>
+              <ul><li>The last six seconds, every breath it found marked in amber</li><li>Tracks Inhale detection and gain reduction</li></ul>
             </div>
           </div>
           <div class="actions">
             <a class="btn primary" href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/breathline" aria-label="breathline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -396,6 +398,7 @@
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline">VST3 only (.zip)</a>
             <a class="btn" href="https://github.com/invot/timeline#macos">Build for macOS</a>
+            <a class="btn" href="https://github.com/invot/timeline" aria-label="timeline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -441,6 +444,7 @@
             <a class="btn primary" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/glitchline" aria-label="glitchline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="glitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -501,7 +505,7 @@
           </li>
           <li class="row" style="--c:var(--amber)">
             <svg class="row-mark"><use href="#mark-breathline"/></svg>
-            <span class="row-name">breathline<small>Reduce inhale sounds in vocal recordings.</small></span>
+            <span class="row-name">breathline<small>Reduce breaths and soften harsh sibilance.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
@@ -668,7 +672,20 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/glitchline">glitchline</a> is published on GitHub as well.</p>
       </details>
       <details>
-        <summary>How do I report a problem or suggest a feature?</summary>
+        <summary>Where do I ask for a new feature?</summary>
+        <p>Feature requests are handled on GitHub: open an issue on the repository for the plugin you mean, which is
+          <a href="https://github.com/invot/voxline">voxline</a>,
+          <a href="https://github.com/invot/humline">humline</a>,
+          <a href="https://github.com/invot/sightline">sightline</a>,
+          <a href="https://github.com/invot/breathline">breathline</a>,
+          <a href="https://github.com/invot/timeline">timeline</a> or
+          <a href="https://github.com/invot/glitchline">glitchline</a>. For something that covers the collection as a
+          whole, use the <a href="https://github.com/invot/ioline">ioline repository</a>.</p>
+        <p>Describe what you are trying to do and how you work around it today. Knowing the problem is more useful than
+          a preferred implementation.</p>
+      </details>
+      <details>
+        <summary>How do I report a problem?</summary>
         <p>Please open an issue on the GitHub repository for the plugin in question. It is most helpful to include your
           version of Windows, the host you are using, and the steps that lead to the problem.</p>
       </details>
