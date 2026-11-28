@@ -21,7 +21,7 @@
   --radius-sm: 6px;
   --gutter: clamp(16px, 3vw, 28px);
   --header-height: 88px;
-  --font: "Alata", "Segoe UI", system-ui, sans-serif;
+  --font: "Gowun Dodum", "Segoe UI", system-ui, sans-serif;
   --headline: "Saira Semi Condensed", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }

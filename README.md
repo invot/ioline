@@ -47,7 +47,7 @@ builds ship. timeline and glitchline include versions in their asset filenames, 
 ## Look
 
 Colours come from the plugins' `Source/ui/Theme.h`. Headlines use Saira Semi Condensed;
-body text uses Alata, loaded from Google Fonts with local fallback fonts. The logos
+body text uses Gowun Dodum, loaded from Google Fonts with local fallback fonts. The logos
 are redrawn from each plugin's own paint code. All plugins are in beta and still
 in the testing phase; this status appears above the selector, beside plugin
 downloads, in the suite download heading, and in the FAQ.
