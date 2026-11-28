@@ -28,7 +28,7 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 SetupLogging=yes
-VersionInfoDescription=ioline suite - seven beta VST3 plugins
+VersionInfoDescription=ioline suite - eight beta VST3 plugins
 InfoBeforeFile=bundle-notice.txt
 UninstallDisplayName=ioline suite (VST3 plugins)
 
@@ -36,4 +36,4 @@ UninstallDisplayName=ioline suite (VST3 plugins)
 Source: "{#StageDir}\*"; DestDir: "{commoncf64}\VST3\ioline"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Messages]
-WelcomeLabel2=This installs the ioline suite of seven free VST3 plugins for Windows.%n%nAll plugins are in beta and still in the testing phase. Close your audio applications before continuing. After installation, rescan plugins in your DAW.
+WelcomeLabel2=This installs the ioline suite of eight free VST3 plugins for Windows.%n%nAll plugins are in beta and still in the testing phase. Close your audio applications before continuing. After installation, rescan plugins in your DAW.

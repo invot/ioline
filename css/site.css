@@ -16,12 +16,13 @@
   --timeline: #6cb6ff;
   --glitchline: #ff5c5c;
   --pitchline: #bfc3cb;
+  --verline: #ff6fae;
   --yellow: #f3e3a6;
   --amber: #e9b06a;
   /* The suite rainbow for buttons: the six app hues, lightened and pulled to full
      saturation, one wide band each and in spectrum order. The stops sit inside the part
      of the gradient the drift never uncovers, so red is always at one end and violet at
-     the other. pitchline's silver stays out. */
+     the other. pitchline's silver and verline's pink stay out. */
   --rainbow: linear-gradient(45deg,
     #ff6b6b 0%, #ff6b6b 7.4%, #ffa64d 24.7%, #6ce88c 42.1%,
     #2fe0c8 59.5%, #66aaff 76.9%, #b78bff 92.6%, #b78bff 100%);
@@ -222,7 +223,7 @@ h1 span { color: var(--suite); }
 
 /* ---------- the chain of tiles ---------- */
 .chain-wrap { scroll-margin-top: 16px; }
-.chain { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.chain { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
 
 .tile {
   --c: var(--voxline);
@@ -249,7 +250,7 @@ h1 span { color: var(--suite); }
   box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c) 45%, transparent), 0 8px 24px #0002;
 }
 .tile.off { color: var(--dim); }
-.tile-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+.tile-head { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 6px; margin-bottom: 10px; }
 .tile-name { font: 600 15px var(--headline); letter-spacing: .025em; white-space: nowrap; }
 .tile .pill.on { padding: 4px 6px; font-size: 9px; color: var(--c); background: transparent; border-color: color-mix(in srgb, var(--c) 28%, transparent); }
 .tile-mark { display: block; width: 48px; height: 48px; flex: none; margin: 12px 0 20px; color: var(--c); }
@@ -578,8 +579,8 @@ h1 span { color: var(--suite); }
   .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
-/* Seven tiles stop fitting in one row below this: wrap into a 4 x 2 grid. */
-@media (max-width: 1160px) {
+/* Eight tiles stop fitting in one row below this: wrap into a 4 x 2 grid. */
+@media (max-width: 1240px) {
   .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {

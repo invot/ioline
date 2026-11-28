@@ -5,5 +5,6 @@
   { "id": "breathline", "windowsArchive": "https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" },
   { "id": "timeline", "windowsArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" },
   { "id": "glitchline", "windowsArchive": "https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip", "macos": false },
-  { "id": "pitchline", "windowsArchive": "https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" }
+  { "id": "pitchline", "windowsArchive": "https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" },
+  { "id": "verline", "windowsArchive": "https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" }
 ]

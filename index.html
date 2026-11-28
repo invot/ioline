@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline - Free, open-source audio plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: breathline (an inhale suppressor and de-esser), glitchline (distortion and digital damage), humline (voice to MIDI), pitchline (a drawn pitch curve and clip tuning), sightline (webcam to MIDI), timeline (a drawn time curve) and voxline (a whole vocal chain).">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: breathline (an inhale suppressor and de-esser), glitchline (distortion and digital damage), humline (voice to MIDI), pitchline (a drawn pitch curve and clip tuning), sightline (webcam to MIDI), timeline (a drawn time curve), verline (a reversed echo) and voxline (a whole vocal chain).">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline - Free, open-source audio plugins">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -21,7 +21,7 @@
 <!-- Approved suite marks. Standalone SVGs live in img/icons/. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- The suite rainbow: the six app accents in hue order, pitchline's silver left out.
+    <!-- The suite rainbow: the six app accents in hue order, pitchline's silver and verline's pink left out.
          It drifts slowly, back and forth, inside each mark that paints with it. -->
     <linearGradient id="rainbow-mark" gradientUnits="userSpaceOnUse" x1="-3" y1="0" x2="33" y2="0">
       <stop offset="0" stop-color="#ff5c5c"/>
@@ -43,6 +43,7 @@
     <symbol id="mark-humline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M10 7v16M20 7v16" stroke="#e8e8ec" stroke-width="2" stroke-linecap="round"/><path d="M5 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="mark-sightline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M5.5 15C9 4 21 4 24.5 15C21 26 9 26 5.5 15Z" fill="none" stroke="#e8e8ec" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="15" r="3" fill="currentColor"/></symbol>
     <symbol id="mark-breathline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 15h15.4a3.7 3.7 0 1 0-3.5-2.5"/><path transform="translate(1 -2.5)" d="M13.1 20.3a3.05 3.05 0 1 1-1.6 2.7"/></g></symbol>
+    <symbol id="mark-verline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 7.8h12.8"/><path d="M10.2 10.6 15 14l4.8-3.4" opacity=".95"/><path d="M11.2 14.8 15 17.5l3.8-2.7" opacity=".68"/><path d="M12.3 18.6 15 20.6l2.7-2" opacity=".42"/></g></symbol>
     <symbol id="mark-timeline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M5.5 15h19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="15" r="1.9"/><circle cx="15" cy="15" r="1.9"/><circle cx="22" cy="15" r="1.9"/></g></symbol>
     <symbol id="mark-glitchline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M5.7 17.7H9.6V8.7H13.8V21.9H18.3V12.9H24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="mark-pitchline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g transform="scale(.9375)"><path d="M5.8 16.3c2.7-1.1 4.5-5.3 7.5-5.3 1.1 0 1.9.6 2.7 1.5.8-.9 1.6-1.5 2.7-1.5 3 0 4.8 4.2 7.5 5.3-2.8 2.5-5.8 5.1-10.2 5.1s-7.4-2.6-10.2-5.1z" fill="currentColor"/><path d="M7.7 16.3c3.1-.5 5.1-.4 8.3.2 3.2-.6 5.2-.7 8.3-.2" fill="none" stroke="#e8e8ec" stroke-width="1.15" stroke-linecap="round"/></g></symbol>
@@ -143,6 +144,11 @@
           <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
           <span class="tile-description">Warp audio timing with a curve you draw.</span>
+        </button>
+        <button class="tile" role="tab" id="tab-verline" aria-controls="verline" aria-selected="false" data-plugin="verline" style="--c:var(--verline)">
+          <span class="tile-head"><span class="tile-name">VERLINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-verline"/></svg>
+          <span class="tile-description">Play audio backwards as a reversed echo.</span>
         </button>
         <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="false" data-plugin="voxline" style="--c:var(--voxline)">
           <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
@@ -466,6 +472,56 @@
         </figure>
       </article>
 
+      <!-- ===== verline ===== -->
+      <article class="stage" id="verline" role="tabpanel" aria-labelledby="tab-verline" tabindex="-1" style="--c:var(--verline)">
+        <div class="stage-text">
+          <header class="stage-head">
+            <svg class="stage-mark"><use href="#mark-verline"/></svg>
+            <h2>verline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">reverse echo <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+          </header>
+          <p class="stage-lede">Instead of repeating audio forwards, verline captures a short piece, turns it around and
+            plays it back backwards. <b>Time</b> sets the length of each reversed piece, <b>Feedback</b> folds the reversed
+            echo back in for further repeats, and Mix and Output finish the sound. Three starting points: Subtle,
+            Backwards and Infinite.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>Time</h3>
+              <ul><li>30 ms to 2 s for each reversed piece</li><li>A new setting takes effect at the next window start, so it never clicks</li></ul>
+            </div>
+            <div class="group">
+              <h3>Feedback</h3>
+              <ul><li>Each repeat is a reversed copy of the one before it</li><li>Repeats darken through a 4.8 kHz damping filter</li></ul>
+            </div>
+            <div class="group">
+              <h3>Reverse trace</h3>
+              <ul><li>The wet signal as it plays backwards, newest audio on the left</li><li>An output meter, and no reported latency</li></ul>
+            </div>
+            <div class="group">
+              <h3>The rest</h3>
+              <ul><li>Mix against the dry signal, and an output trim</li><li>Subtle, Backwards and Infinite to start from; every control is automatable</li></ul>
+            </div>
+          </div>
+          <aside class="mac-alert" aria-label="macOS support">
+            <span class="mac-badge">macOS · experimental</span>
+            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
+              The steps are in the <a href="https://github.com/invot/verline#macos">verline readme → macOS</a>.</p>
+          </aside>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/verline" aria-label="verline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="verline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame"><img src="img/verline.png?v=20261128" width="960" height="640" alt="verline on the Backwards starting point: a reverse trace of the wet signal above Time at 420 ms, Feedback at 45%, Mix at 60% and Output at -2.0 dB." loading="lazy"></div>
+          <figcaption>Backwards: Time, Feedback, Mix and Output</figcaption>
+        </figure>
+      </article>
+
       <!-- ===== voxline ===== -->
       <article class="stage" id="voxline" role="tabpanel" aria-labelledby="tab-voxline" tabindex="-1" style="--c:var(--voxline)">
         <div class="stage-text">
@@ -528,11 +584,11 @@
       <div class="suite-main">
         <div class="suite-heading">
           <svg class="suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>
-          <div><p class="label">ioline suite</p><span class="suite-format">Seven plugins · Windows x64 · VST3</span></div>
+          <div><p class="label">ioline suite</p><span class="suite-format">Eight plugins · Windows x64 · VST3</span></div>
         </div>
         <h2 id="suite-title">Every line.<br>One download.</h2>
-        <p>Get breathline, glitchline, humline, pitchline, sightline, timeline and voxline together.
-          One installer puts all seven VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
+        <p>Get breathline, glitchline, humline, pitchline, sightline, timeline, verline and voxline together.
+          One installer puts all eight VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
         <div class="actions suite-downloads">
           <a class="btn primary suite-btn rainbow" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
           <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-VST3-Windows.zip" data-download="suite">All VST3 plugins (.zip)</a>
@@ -540,7 +596,7 @@
         <p class="suite-note">Free · Beta / in testing · VST3 only, no standalone apps.<br>Close your DAW before installing, then rescan plugins.</p>
         <div class="suite-support">
           <a class="btn suite-btn" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $10</a>
-          <span>One optional donation backs all seven.</span>
+          <span>One optional donation backs all eight.</span>
         </div>
       </div>
       <div class="suite-list">
@@ -594,6 +650,14 @@
               <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
             </span>
           </li>
+          <li class="row" style="--c:var(--verline)">
+            <svg class="row-mark"><use href="#mark-verline"/></svg>
+            <span class="row-name">verline<small>Play audio backwards as a reversed echo.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline" aria-label="verline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline" aria-label="verline VST3 zip">VST3</a>
+            </span>
+          </li>
           <li class="row" style="--c:var(--voxline)">
             <svg class="row-mark"><use href="#mark-voxline"/></svg>
             <span class="row-name">voxline<small>Shape your vocals with a complete effects chain.</small></span>
@@ -611,14 +675,14 @@
       <div class="future-main">
         <p class="label"><span class="dot" style="--c:var(--timeline)"></span>What’s next</p>
         <h2 id="next-title">More lines.<br>More platforms.</h2>
-        <p>The suite is still young. The plan is straightforward: keep the seven plugins sharp, then widen where
+        <p>The suite is still young. The plan is straightforward: keep the eight plugins sharp, then widen where
           they run and what they can do.</p>
         <ul class="future-list">
           <li style="--c:var(--voxline)"><b>macOS compatibility</b>Native builds for Apple silicon and Intel Macs, so the
             whole collection installs the way it does on Windows. Until then, macOS support is experimental: every
             plugin can be <a href="#macos">built from source on a Mac</a> today.</li>
           <li style="--c:var(--humline)"><b>More plugins</b>New lines are in the works. Each one follows the same idea as
-            the seven above: one page, one job, and the one knob that matters.</li>
+            the eight above: one page, one job, and the one knob that matters.</li>
           <li style="--c:var(--breathline)"><b>Same terms</b>New platforms and new plugins will ship free and open source,
             with donations optional, exactly like the ones you can download today.</li>
         </ul>
@@ -652,7 +716,8 @@
           <a href="https://github.com/invot/humline#macos">humline</a>,
           <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
           <a href="https://github.com/invot/sightline#macos">sightline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a> and
+          <a href="https://github.com/invot/timeline#macos">timeline</a>,
+          <a href="https://github.com/invot/verline#macos">verline</a> and
           <a href="https://github.com/invot/voxline#macos">voxline</a>. The timeline walkthrough below shows how
           one of them goes.</p>
         <p class="build-note">The walkthrough needs macOS 11 or newer, the Xcode command-line tools and CMake 3.22 or
@@ -707,15 +772,16 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/humline#macos">humline</a>,
           <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
           <a href="https://github.com/invot/sightline#macos">sightline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a> and
+          <a href="https://github.com/invot/timeline#macos">timeline</a>,
+          <a href="https://github.com/invot/verline#macos">verline</a> and
           <a href="https://github.com/invot/voxline#macos">voxline</a> — and the note under each plugin's
           features links straight to it. This page also has <a href="#macos">a walkthrough</a>. Linux builds are not
           available.</p>
       </details>
       <details>
         <summary>Should I download the installer or the .zip file?</summary>
-        <p>For all seven at once, use <a href="#suite">ioline suite</a>. Its Windows installer installs only VST3 plugins,
-          without standalone apps. The suite ZIP contains all seven plugins and installation instructions.
+        <p>For all eight at once, use <a href="#suite">ioline suite</a>. Its Windows installer installs only VST3 plugins,
+          without standalone apps. The suite ZIP contains all eight plugins and installation instructions.
           Remove separately installed copies first to avoid duplicates in your DAW.</p>
         <p>For most people, the installer is the better choice. It places the standalone application in your Program
           Files folder and copies the VST3 plugin to <code>C:\Program Files\Common Files\VST3</code>, which is the
@@ -766,7 +832,8 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/voxline">voxline</a> is published on GitHub under the GNU Affero
           General Public License, version 3. The source code for
           <a href="https://github.com/invot/glitchline">glitchline</a>,
-          <a href="https://github.com/invot/pitchline">pitchline</a> and
+          <a href="https://github.com/invot/pitchline">pitchline</a>,
+          <a href="https://github.com/invot/verline">verline</a> and
           <a href="https://github.com/invot/timeline">timeline</a> is published on GitHub as well.</p>
       </details>
       <details>
@@ -777,7 +844,8 @@ bash build-macos.sh</code></pre>
           <a href="https://github.com/invot/humline">humline</a>,
           <a href="https://github.com/invot/pitchline">pitchline</a>,
           <a href="https://github.com/invot/sightline">sightline</a>,
-          <a href="https://github.com/invot/timeline">timeline</a> or
+          <a href="https://github.com/invot/timeline">timeline</a>,
+          <a href="https://github.com/invot/verline">verline</a> or
           <a href="https://github.com/invot/voxline">voxline</a>. If it covers several plugins, open an issue on
           any one of them.</p>
         <p>Describe what you are trying to do and how you work around it today. Knowing the problem is more useful than
