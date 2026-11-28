@@ -483,6 +483,7 @@ h1 span { color: var(--teal); }
   .card p:not(.label) { max-width: 560px; }
 }
 @media (max-width: 560px) {
+  .nav-suite-mark { display: none; }
   :root { --header-height: 72px; }
   .bar { gap: 10px; }
   .brand { gap: 8px; }

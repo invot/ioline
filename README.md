@@ -41,8 +41,8 @@ Dashboard shows which plugin it was for.
 4. Add its logo as a `<symbol id="mark-…">` in the sprite at the top of `index.html`.
 
 Download links point at each repository's rolling `latest` GitHub release, so they keep working as new
-builds ship. timeline and glitchline use versions in their assets; those assets carry the version in their filenames, so its links in `index.html`
-and its `scripts/plugins.json` entry need bumping when that version changes.
+builds ship. timeline and glitchline include versions in their asset filenames, so their links in
+`index.html` and their `scripts/plugins.json` entries need updating when those versions change.
 
 ## Look
 

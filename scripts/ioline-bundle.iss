@@ -36,4 +36,4 @@ UninstallDisplayName=ioline suite (VST3 plugins)
 Source: "{#StageDir}\*"; DestDir: "{commoncf64}\VST3\ioline"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Messages]
-WelcomeLabel2=This installs the ioline bundle of six free VST3 plugins for Windows.%n%nAll plugins are in beta and still in the testing phase. Close your audio applications before continuing. After installation, rescan plugins in your DAW.
+WelcomeLabel2=This installs the ioline suite of six free VST3 plugins for Windows.%n%nAll plugins are in beta and still in the testing phase. Close your audio applications before continuing. After installation, rescan plugins in your DAW.
