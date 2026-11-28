@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline · free VST3 and standalone plugins</title>
   <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor) and timeline (a drawn time curve), with glitchline on the way.">
-  <meta name="theme-color" content="#101012">
+  <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline · free plugins, one line each">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
   <meta property="og:type" content="website">
@@ -21,6 +21,11 @@
 <!-- Logo marks, redrawn from each plugin's own paint code. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="knob-face" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#3d474b"/>
+      <stop offset=".5" stop-color="#293135"/>
+      <stop offset="1" stop-color="#1c2225"/>
+    </linearGradient>
     <symbol id="mark-ioline" viewBox="0 0 30 30">
       <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".85" stroke-width="1.2"/>
       <circle cx="10.5" cy="9.2" r="1.35" fill="#e8e8ec"/>
@@ -507,16 +512,19 @@
     <!-- ===== How giving works ===== -->
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title" class="sr-only">How donating works</h2>
-      <div class="card panel">
-        <p class="label"><span class="dot" style="--c:var(--teal)"></span>Download first</p>
+      <div class="card panel" style="--c:var(--teal)">
+        <span class="step-number" aria-hidden="true">01 /</span>
+        <h3>Download first.</h3>
         <p>Nothing is locked. Every link above is a direct download: no account, no email, no trial.</p>
       </div>
-      <div class="card panel">
-        <p class="label"><span class="dot" style="--c:var(--purple)"></span>Then decide</p>
+      <div class="card panel" style="--c:var(--purple)">
+        <span class="step-number" aria-hidden="true">02 /</span>
+        <h3>Make it yours.</h3>
         <p>If a plugin earns its place, $2 is the suggestion. Pay more, pay less: you can change the amount before you send it.</p>
       </div>
-      <div class="card panel">
-        <p class="label"><span class="dot" style="--c:var(--amber)"></span>Pay with Venmo</p>
+      <div class="card panel" style="--c:var(--amber)">
+        <span class="step-number" aria-hidden="true">03 /</span>
+        <h3>Keep it going.</h3>
         <p>Venmo opens with the amount and a note already filled in, so it takes a few seconds.<span data-when="card" hidden>
           No Venmo? Card, Apple Pay and Google Pay work from any country through Stripe.</span></p>
       </div>
@@ -524,7 +532,12 @@
 
     <!-- ===== FAQ ===== -->
     <section class="faq panel" id="faq" aria-labelledby="faq-title">
-      <p class="label"><span class="dot" style="--c:var(--pink)"></span><span id="faq-title">Frequently asked questions</span></p>
+      <header class="faq-intro">
+        <p class="label"><span class="dot" style="--c:var(--pink)"></span>Frequently asked questions</p>
+        <h2 id="faq-title">Before you<br>press play.</h2>
+        <p>A few things to know about the plugins, the downloads, and supporting the next release.</p>
+      </header>
+      <div class="faq-items">
       <details>
         <summary>Are the plugins still in beta?</summary>
         <p>Yes. All ioline plugins are in beta and still in the testing phase. Features and behaviour may change as
@@ -602,6 +615,7 @@
         <p>Please open an issue on the GitHub repository for the plugin in question. It is most helpful to include your
           version of Windows, the host you are using, and the steps that lead to the problem.</p>
       </details>
+      </div>
     </section>
 
   </main>
@@ -612,7 +626,6 @@
       <span class="brand-name">ioline</span>
     </a>
     <p>Free plugins, one line each. <i>·</i> © 2026 ioline</p>
-    <span class="grip" aria-hidden="true"></span>
   </footer>
 
 </div>
