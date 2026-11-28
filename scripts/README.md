@@ -44,10 +44,12 @@ To build just the combined ZIP, **no Inno Setup installation is needed**:
 The **Build ioline suite** workflow never runs on a push. Start it by hand from
 **Actions → Build ioline suite → Run workflow**, enter a suite version, and leave
 **Publish the downloads** checked for a real release (uncheck it for a review-only
-build). A publishing run saves the packages as workflow artifacts and replaces the
-website's downloads, using the rolling release tag `latest`, which is moved to the
-newest commit each run so no version tags pile up. The website's two stable asset
-links therefore always resolve:
+build). A publishing run replaces the website's downloads in the release itself,
+using the rolling release tag `latest`, which is moved to the newest commit each
+run so no version tags pile up. It uploads no workflow artifacts, which keeps a
+full artifact quota from breaking the release; a review-only run saves the
+packages as workflow artifacts instead, kept for seven days. The website's two
+stable asset links therefore always resolve:
 
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-Windows.exe`
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-VST3-Windows.zip`

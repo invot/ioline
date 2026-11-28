@@ -60,11 +60,17 @@ jobs:
       - name: Build all six plugins into ZIP and installer
         shell: pwsh
         run: ./scripts/build-bundle.ps1 -Version $env:SUITE_VERSION -CompilerPath $env:INNO_COMPILER
-      - uses: actions/upload-artifact@v4
+      # Review-only builds keep the packages as workflow artifacts. A publishing
+      # run does not: the release assets are the deliverable, and artifact
+      # storage is limited, so a full quota must not stop the release.
+      - name: Save packages for review
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
         with:
           name: ioline-suite-Windows-${{ inputs.version }}
           path: artifacts/*
           if-no-files-found: error
+          retention-days: 7
       - name: Publish the "latest" release
         if: ${{ inputs.publish }}
         shell: pwsh
