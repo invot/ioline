@@ -287,6 +287,23 @@ h1 span { color: var(--suite); }
 .group li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
 .flow { margin: 0; font-size: 15px; line-height: 1.75; color: #d4d4d9; }
 
+/* macOS notice under each plugin's feature list */
+.mac-alert {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin: 0 0 26px; padding: 14px 16px;
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 26%, var(--stroke));
+  border-left: 2px solid var(--c);
+  border-radius: 8px;
+}
+.mac-badge {
+  flex: none; padding: 5px 8px;
+  font: 500 10px/1 var(--headline); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 5px;
+}
+.mac-alert p { flex: 1 1 240px; min-width: 0; margin: 0; font-size: 13px; line-height: 1.7; color: #c3c8bb; text-wrap: pretty; }
+.mac-alert a { color: var(--c); }
+
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .price { margin: 12px 0 0; font-size: 13px; color: var(--dim); }
 .price i { color: #55555d; }
