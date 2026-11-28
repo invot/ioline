@@ -142,26 +142,38 @@ const DONATE = {
     });
   });
 
-  // On a phone the accordion opens under its own tab, so aim at that tab instead.
-  const toPlugins = (behavior) => {
-    const id = location.hash.slice(1);
-    const tab = matchMedia("(max-width: 900px)").matches ? document.getElementById("tab-" + id) : null;
-    (tab || document.getElementById("plugins")).scrollIntoView({ block: "start", behavior });
-  };
-  function fromHash() {
-    const id = location.hash.slice(1);
-    if (select(id, { push: false })) { toPlugins(still ? "auto" : "smooth"); return true; }
-    return false;
+  function pluginHashTarget() {
+    const fragment = location.hash.slice(1);
+    const downloadTarget = document.getElementById(fragment);
+    if (downloadTarget?.classList.contains("plugin-downloads")) {
+      select(downloadTarget.closest(".stage").id, { push: false });
+      return downloadTarget;
+    }
+    if (!select(fragment, { push: false })) return null;
+    // On phones the accordion opens under its own tab.
+    return matchMedia("(max-width: 900px)").matches
+      ? document.getElementById("tab-" + fragment)
+      : document.getElementById("plugins");
   }
-  // A link straight to a plugin (ioline…/#humline) opens it and jumps to the chain.
-  // The jump waits for load and skips smooth scrolling, which page load would cut short.
-  if (select(location.hash.slice(1), { push: false })) {
-    const jump = () => toPlugins("instant");
+  function jumpToPlugin(target, behavior) {
+    if (target.classList.contains("plugin-downloads")) target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start", behavior });
+  }
+  const initialHash = location.hash;
+  const initialTarget = pluginHashTarget();
+  if (initialTarget) {
+    // Wait for load to keep late layout shifts from moving the target.
+    const jump = () => {
+      if (location.hash === initialHash) jumpToPlugin(initialTarget, "instant");
+    };
     if (document.readyState === "complete") jump(); else window.addEventListener("load", jump, { once: true });
   } else {
     select("breathline", { push: false });
   }
-  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("hashchange", () => {
+    const target = pluginHashTarget();
+    if (target) jumpToPlugin(target, still ? "auto" : "smooth");
+  });
 
   /* ---------- screenshot thumbnails ---------- */
   document.querySelectorAll(".shot").forEach((shot) => {

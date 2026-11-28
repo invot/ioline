@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline - Free, open-source audio plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: breathline (an inhale suppressor and de-esser), glitchline (distortion and digital damage), humline (voice to MIDI), pitchline (a drawn pitch curve and clip tuning), sightline (webcam to MIDI), timeline (a drawn time curve), verline (a reversed echo) and voxline (a whole vocal chain).">
+  <meta name="description" content="Eight free, open-source audio plugins for Windows and macOS. Explore VST3, Audio Unit (AU) and standalone builds for the ioline collection.">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline - Free, open-source audio plugins">
-  <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
+  <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free audio plugins for Windows and macOS.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-viewer">
-  <script src="js/site.js?v=20261128-viewer" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=20261128-downloads">
+  <script src="js/site.js?v=20261128-downloads" defer></script>
 </head>
 <body>
 
@@ -76,9 +76,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
       <h1 id="hero-title">Free, open-source,<br><span>powerful.</span></h1>
-      <p class="lede">ioline is a suite of free, open-source plugins for music production, compatible with every major DAW. Currently supported on Windows x64 with VST3 and standalone formats, plus experimental macOS builds you compile yourself.</p>
+      <p class="lede">Eight free, open-source plugins for music production. Get VST3 plugins and standalone apps for Windows x64, and Audio Unit (AU) and VST3 builds for macOS.</p>
       <div class="hero-actions">
-        <a class="btn primary rainbow" href="#suite"><svg class="button-suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>Download the suite</a>
+        <a class="btn primary rainbow" href="#suite"><svg class="button-suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>See downloads</a>
         <a class="btn ghost" href="#plugins">Explore the plugins</a>
       </div>
       </div>
@@ -181,7 +181,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-breathline"/></svg>
             <h2>breathline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">inhale control + de-essing <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">inhale control + de-essing</p>
           </header>
           <p class="stage-lede">Tame breaths and harsh sibilance with two independently switchable stages.
             <b>Inhale</b> finds breaths and rides their volume down; <b>Exhale</b> softens sharp S sounds with
@@ -205,15 +205,20 @@
               <ul><li>The last six seconds, every breath it found marked in amber</li><li>Tracks Inhale detection and gain reduction</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/breathline#macos">breathline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-breathline" role="group" aria-label="breathline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <p class="download-note">ZIP pending. <a href="https://github.com/invot/breathline#macos">Build VST3 from source</a>.</p>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/breathline" aria-label="breathline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -235,7 +240,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-glitchline"/></svg>
             <h2>glitchline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">distortion + damage <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">distortion + damage</p>
           </header>
           <p class="stage-lede">Four ways to break a sound on purpose: drive it, crush it, fold it, or corrupt it.
             Pick a circuit, turn one knob, and the live trace shows what the damage is doing. It reports zero latency,
@@ -258,15 +263,22 @@
               <ul><li>Seven presets, tone, mix and output trim</li><li>Resizable window, host automation, session recall</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/glitchline#macos">glitchline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-glitchline" role="group" aria-label="glitchline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-macOS.zip" data-download="glitchline" aria-label="glitchline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/glitchline" aria-label="glitchline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="glitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -284,7 +296,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-humline"/></svg>
             <h2>humline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">vocal &gt; midi <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">vocal &gt; midi</p>
           </header>
           <p class="stage-lede">Sing a melody or a bass line and it lands on the grid as notes, in the key you choose.
             Beatbox and it becomes drums. humline makes no sound of its own: it plays whatever synth or drum kit sits
@@ -307,15 +319,22 @@
               <ul><li>A chord for each degree of the key</li><li>Pitch bend that follows your voice</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/humline#macos">humline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-humline" role="group" aria-label="humline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/humline/releases/download/latest/humline-macOS.zip" data-download="humline" aria-label="humline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/humline" aria-label="humline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="humline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -339,7 +358,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-pitchline"/></svg>
             <h2>pitchline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">pitch shift + clip tuning <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">pitch shift + clip tuning</p>
           </header>
           <p class="stage-lede">Edits pitch in recorded audio. <b>Shape</b> draws a pitch curve cycle by cycle; <b>Clip</b>
             detects the pitch of an imported vocal and tunes it note by note, or transposes a whole recording at once. Two
@@ -362,15 +381,22 @@
               <ul><li>Polyphonic shift for chords and full mixes, up to two octaves</li><li>Spectral or Grain, with formant controls and ±24 semitones</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/pitchline#macos">pitchline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-pitchline" role="group" aria-label="pitchline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline" aria-label="pitchline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-macOS.zip" data-download="pitchline" aria-label="pitchline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/pitchline" aria-label="pitchline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="pitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -392,7 +418,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-sightline"/></svg>
             <h2>sightline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">gesture &gt; midi <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">gesture &gt; midi</p>
           </header>
           <p class="stage-lede">Your webcam is the controller. Move a hand onto one of the targets down either side of
             the picture and the instrument on your track plays that note. Hands are read on your own machine, and nothing
@@ -415,15 +441,22 @@
               <ul><li>Comes with a synth and drum kit, so it makes sound on its own</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/sightline#macos">sightline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-sightline" role="group" aria-label="sightline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/Sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/Sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/Sightline/releases/download/latest/sightline-macOS.zip" data-download="sightline" aria-label="sightline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/sightline" aria-label="sightline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="sightline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -447,7 +480,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-timeline"/></svg>
             <h2>timeline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">bend the moment <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">bend the moment</p>
           </header>
           <p class="stage-lede">Draw how time moves. timeline delays your audio along a curve you draw across a cycle,
             from a sixteenth note up to four bars. A flat line lets audio pass straight through, a rising line slows
@@ -470,15 +503,22 @@
               <ul><li>MIDI notes can restart the cycle</li><li>Every curve point can be automated</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/timeline#macos">timeline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-timeline" role="group" aria-label="timeline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-macOS.zip" data-download="timeline" aria-label="timeline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/timeline" aria-label="timeline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -496,7 +536,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-verline"/></svg>
             <h2>verline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">reverse echo <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">reverse echo</p>
           </header>
           <p class="stage-lede">Instead of repeating audio forwards, verline captures a short piece, turns it around and
             plays it back backwards. <b>Time</b> sets the length of each reversed piece, <b>Feedback</b> folds the reversed
@@ -520,15 +560,22 @@
               <ul><li>Mix against the dry signal, and an output trim</li><li>Subtle, Backwards and Infinite to start from; every control is automatable</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/verline#macos">verline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-verline" role="group" aria-label="verline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline" aria-label="verline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline" aria-label="verline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/verline/releases/download/latest/verline-macOS.zip" data-download="verline" aria-label="verline macOS AU + VST3 ZIP">AU + VST3 ZIP</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/verline" aria-label="verline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="verline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -546,7 +593,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-voxline"/></svg>
             <h2>voxline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <p class="stage-tag">vocal chain</p>
           </header>
           <p class="stage-lede">A whole vocal chain on one page: pitch correction, EQ, de-esser, two compressors,
             drive, chorus, delay, reverb, stereo width and a limiter. Every stage is a tile with an on/off switch and
@@ -569,15 +616,20 @@
               <ul><li>Hold it to spike the delay send on the last word</li></ul>
             </div>
           </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/voxline#macos">voxline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
+          <div class="plugin-downloads" id="download-voxline" role="group" aria-label="voxline downloads" tabindex="-1">
+            <div>
+              <h3>Windows x64</h3>
+              <div class="actions">
+                <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline Windows installer">Installer</a>
+                <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline Windows VST3 ZIP">VST3 ZIP</a>
+              </div>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <p class="download-note">ZIP pending. <a href="https://github.com/invot/voxline#macos">Build AU and VST3 from source</a>.</p>
+            </div>
+          </div>
+          <div class="actions stage-tools">
             <a class="btn" href="https://github.com/invot/voxline" aria-label="voxline on GitHub">GitHub</a>
             <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
@@ -608,19 +660,19 @@
         </div>
         <h2 id="suite-title">Every line.<br>One download.</h2>
         <p>Get breathline, glitchline, humline, pitchline, sightline, timeline, verline and voxline together.
-          One installer puts all eight VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
+          Install all eight Windows VST3 plugins at once, or download the ZIP for manual installation.</p>
         <div class="actions suite-downloads">
-          <a class="btn primary suite-btn rainbow" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
-          <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-VST3-Windows.zip" data-download="suite">All VST3 plugins (.zip)</a>
+          <a class="btn primary suite-btn rainbow" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Windows installer</a>
+          <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-VST3-Windows.zip" data-download="suite">Windows VST3 ZIP</a>
         </div>
-        <p class="suite-note">Free · Beta / in testing · VST3 only, no standalone apps.<br>Close your DAW before installing, then rescan plugins.</p>
+        <p class="suite-note">For macOS or a single plugin, choose from the individual downloads.<br>Close your DAW before installing, then rescan plugins.</p>
         <div class="suite-support">
           <a class="btn suite-btn" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $10</a>
           <span>One optional donation backs all eight.</span>
         </div>
       </div>
-      <div class="suite-list">
-        <p class="label">Or pick individual plugins <span class="beta-inline">All plugins in beta</span></p>
+      <div class="suite-list" id="individual-downloads">
+        <p class="label">Individual plugins</p>
         <ul class="programs">
           <li class="program" style="--c:var(--breathline)">
             <span class="program-head">
@@ -628,10 +680,7 @@
               <span class="program-name">breathline</span>
             </span>
             <span class="program-desc">Reduce breaths and soften harsh sibilance.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-breathline" aria-label="breathline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--glitchline)">
             <span class="program-head">
@@ -639,10 +688,7 @@
               <span class="program-name">glitchline</span>
             </span>
             <span class="program-desc">Add distortion, bitcrushing and digital damage.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-glitchline" aria-label="glitchline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--humline)">
             <span class="program-head">
@@ -650,10 +696,7 @@
               <span class="program-name">humline</span>
             </span>
             <span class="program-desc">Turn singing and beatboxing into MIDI.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-humline" aria-label="humline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--pitchline)">
             <span class="program-head">
@@ -661,10 +704,7 @@
               <span class="program-name">pitchline</span>
             </span>
             <span class="program-desc">Draw pitch changes or tune a whole audio clip.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline" aria-label="pitchline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-pitchline" aria-label="pitchline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--sightline)">
             <span class="program-head">
@@ -672,10 +712,7 @@
               <span class="program-name">sightline</span>
             </span>
             <span class="program-desc">Play MIDI with hand gestures and a webcam.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-sightline" aria-label="sightline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--timeline)">
             <span class="program-head">
@@ -683,10 +720,7 @@
               <span class="program-name">timeline</span>
             </span>
             <span class="program-desc">Warp audio timing with a curve you draw.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-timeline" aria-label="timeline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--verline)">
             <span class="program-head">
@@ -694,10 +728,7 @@
               <span class="program-name">verline</span>
             </span>
             <span class="program-desc">Play audio backwards as a reversed echo.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-windows-x64-setup.exe" data-download="verline" aria-label="verline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" data-download="verline" aria-label="verline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-verline" aria-label="verline downloads">Downloads</a>
           </li>
           <li class="program" style="--c:var(--voxline)">
             <span class="program-head">
@@ -705,17 +736,12 @@
               <span class="program-name">voxline</span>
             </span>
             <span class="program-desc">Shape your vocals with a complete effects chain.</span>
-            <span class="program-links">
-              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg aria-hidden="true"><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline VST3 zip">VST3</a>
-            </span>
+            <a class="btn ghost program-download" href="#download-voxline" aria-label="voxline downloads">Downloads</a>
           </li>
         </ul>
       </div>
 
     </section>
-
-    <!-- ===== What's next ===== -->    </section>
 
     <!-- ===== What's next ===== -->
     <section class="future panel" id="next" aria-labelledby="next-title">
@@ -725,9 +751,7 @@
         <p>The suite is still young. The plan is straightforward: keep the eight plugins sharp, then widen where
           they run and what they can do.</p>
         <ul class="future-list">
-          <li style="--c:var(--voxline)"><b>macOS compatibility</b>Native builds for Apple silicon and Intel Macs, so the
-            whole collection installs the way it does on Windows. Until then, macOS support is experimental: every
-            plugin can be <a href="#macos">built from source on a Mac</a> today.</li>
+          <li style="--c:var(--voxline)"><b>Linux support</b>Linux builds are planned for a future release.</li>
           <li style="--c:var(--humline)"><b>More plugins</b>New lines are in the works. Each one follows the same idea as
             the eight above: one page, one job, and the one knob that matters.</li>
           <li style="--c:var(--breathline)"><b>Same terms</b>New platforms and new plugins will ship free and open source,
@@ -751,37 +775,17 @@
     <!-- ===== macOS ===== -->
     <section class="build panel" id="macos" aria-labelledby="macos-title">
       <div>
-        <p class="label"><span class="dot" style="--c:var(--voxline)"></span>On a Mac</p>
-        <h2 id="macos-title">Build for macOS yourself.</h2>
-        <p>Broader macOS and Linux support are planned for future releases. Windows is the main supported platform today; no release dates have been announced for the additional platforms.</p>
-        <p>Published downloads are Windows builds. No macOS builds are published: each plugin's repository carries the
-          steps to compile its VST3 and standalone apps on your own Mac from the same source.</p>
-        <p>macOS support is experimental. These are local builds, unsigned, not notarised and not part of the Windows
-          installers, and you build them yourself. Every plugin's README has a macOS section with the steps:
-          <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a>,
-          <a href="https://github.com/invot/humline#macos">humline</a>,
-          <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
-          <a href="https://github.com/invot/sightline#macos">sightline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a>,
-          <a href="https://github.com/invot/verline#macos">verline</a> and
-          <a href="https://github.com/invot/voxline#macos">voxline</a>. The timeline walkthrough below shows how
-          one of them goes.</p>
-        <p class="build-note">The walkthrough needs macOS 11 or newer, the Xcode command-line tools and CMake 3.22 or
-          later; each plugin's README lists its own requirements.</p>
+        <h2 id="macos-title">Install on macOS</h2>
+        <p>Choose AU (Audio Unit) for Logic Pro or GarageBand, or VST3 if your DAW supports it.
+          Find the available formats under macOS in the <a href="#individual-downloads">individual plugin downloads</a>.</p>
       </div>
       <div>
-        <p class="label">timeline, from source</p>
-        <pre><code>xcode-select --install
-brew install cmake
-git clone https://github.com/invot/timeline
-cd timeline
-git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
-bash build-macos.sh</code></pre>
-        <p>The build writes <code>build/macos/Timeline_artefacts/Release/VST3/timeline.vst3</code> and
-          <code>Standalone/timeline.app</code> for the local architecture. Copy the whole <code>.vst3</code> bundle
-          into <code>~/Library/Audio/Plug-Ins/VST3</code>, then rescan in your DAW. <code>bash build-macos.sh tests</code>
-          runs the checks.</p>
+        <p>After unzipping, copy the complete plugin bundle to the matching folder in your home directory.</p>
+        <ul>
+          <li>AU (<code>.component</code>) goes in <code>~/Library/Audio/Plug-Ins/Components</code>.</li>
+          <li>VST3 (<code>.vst3</code>) goes in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        </ul>
+        <p>Reopen your DAW and rescan plugins if needed.</p>
       </div>
     </section>
 
@@ -797,7 +801,7 @@ bash build-macos.sh</code></pre>
         <summary>Are the plugins still in beta?</summary>
         <p>Yes. All ioline plugins are in beta and still in the testing phase. Features and behaviour may change as
           testing continues. If you find a problem, please open an issue on the plugin’s GitHub repository with your
-          Windows version, DAW or standalone app, and the steps to reproduce it. Your feedback helps shape the next release.</p>
+          operating system version, DAW or standalone app, and the steps to reproduce it. Your feedback helps shape the next release.</p>
       </details>
       <details>
         <summary>Are the plugins genuinely free?</summary>
@@ -812,25 +816,15 @@ bash build-macos.sh</code></pre>
         <p>The plugins run on 64-bit Windows 10 and Windows 11. Each one is provided both as a VST3 plugin, for use
           inside a digital audio workstation such as Ableton Live, Reaper, FL Studio, Cubase or Studio One, and as a
           standalone application that runs on its own without a host.</p>
-        <p>Published downloads are Windows builds. macOS support is experimental: there are no macOS downloads yet, so
-          every plugin has to be built from source on your own Mac. Each plugin's README carries the steps in its macOS
-          section — <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a>,
-          <a href="https://github.com/invot/humline#macos">humline</a>,
-          <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
-          <a href="https://github.com/invot/sightline#macos">sightline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a>,
-          <a href="https://github.com/invot/verline#macos">verline</a> and
-          <a href="https://github.com/invot/voxline#macos">voxline</a> — and the note under each plugin's
-          features links straight to it. This page also has <a href="#macos">a walkthrough</a>. Linux builds are not
-          available.</p>
+        <p>On Mac, check each plugin’s macOS downloads for Audio Unit (AU) and VST3. See the
+          <a href="#macos">macOS installation steps</a> for where to put each format.</p>
       </details>
       <details>
-        <summary>Should I download the installer or the .zip file?</summary>
+        <summary>Which Windows download should I choose?</summary>
         <p>For all eight at once, use <a href="#suite">ioline suite</a>. Its Windows installer installs only VST3 plugins,
           without standalone apps. The suite ZIP contains all eight plugins and installation instructions.
           Remove separately installed copies first to avoid duplicates in your DAW.</p>
-        <p>For most people, the installer is the better choice. It places the standalone application in your Program
+        <p>The individual Windows installer places the standalone application in your Program
           Files folder and copies the VST3 plugin to <code>C:\Program Files\Common Files\VST3</code>, which is the
           location most audio software scans automatically. After installing, rescan your plugins in your DAW if the
           new plugin does not appear straight away.</p>
