@@ -1,7 +1,7 @@
 # ioline
 
-The marketing site for the ioline plugin suite: voxline, humline and sightline, with breathline and
-glitchline on the way.
+The marketing site for the ioline plugin suite: voxline, humline, sightline, breathline, timeline
+and glitchline.
 
 Plain HTML, CSS and JS, with no build step. Cloudflare Pages serves the repository root as is:
 
@@ -41,7 +41,8 @@ Dashboard shows which plugin it was for.
 4. Add its logo as a `<symbol id="mark-…">` in the sprite at the top of `index.html`.
 
 Download links point at each repository's rolling `latest` GitHub release, so they keep working as new
-builds ship.
+builds ship. glitchline's assets carry the version in their filenames, so its links in `index.html`
+and its `scripts/plugins.json` entry need bumping when that version changes.
 
 ## Look
 
@@ -54,4 +55,4 @@ downloads, in the suite download heading, and in the FAQ.
 ## Bundle installers
 
 See [scripts/README.md](scripts/README.md) to build a single Windows VST3 bundle
-installer and, once macOS builds exist, a macOS `.pkg`.
+installer, and a macOS `.pkg` from locally compiled macOS builds.

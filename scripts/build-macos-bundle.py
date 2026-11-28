@@ -51,7 +51,7 @@ def run(*args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Directory containing all five macOS .vst3 bundles")
+    parser.add_argument("source", type=Path, help="Directory containing the macOS .vst3 bundles to package")
     parser.add_argument("--version", default="0.1.0", help="Numeric installer version; releases are beta")
     parser.add_argument("--output", type=Path, default=HERE.parent / "artifacts")
     parser.add_argument("--installer-identity", help="Developer ID Installer certificate name")
@@ -70,8 +70,11 @@ def main():
                 parser.error(f"Missing Apple tool: {tool}. Install Xcode Command Line Tools.")
 
     plugins = json.loads((HERE / "plugins.json").read_text(encoding="utf-8"))
+    # Entries marked "macos": false have no macOS build and are left out of the package.
+    skipped = [plugin["id"] for plugin in plugins if not plugin.get("macos", True)]
+    mac_plugins = [plugin for plugin in plugins if plugin.get("macos", True)]
     # Validate every input before creating a staging directory.
-    bundles = [(plugin["id"], find_plugin(source, plugin["id"])) for plugin in plugins]
+    bundles = [(plugin["id"], find_plugin(source, plugin["id"])) for plugin in mac_plugins]
     build_root = HERE.parent / ".bundle-build"
     build_root.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="macos-", dir=build_root))
@@ -89,13 +92,16 @@ def main():
             # Installer signing does not sign the plugins inside it.
             run("/usr/bin/codesign", "--verify", "--deep", "--strict", target)
 
+    names = [name for name, _ in bundles]
+    skipped_note = (f"{', '.join(skipped).capitalize()} has no macOS build and is not included.\n"
+                    if skipped else "")
     notice = root / "Library/Application Support/ioline bundle/README.txt"
     notice.parent.mkdir(parents=True)
     notice.write_text(
         "ioline bundle — BETA / IN TESTING\n\n"
         "All plugins are in beta and still in the testing phase.\n"
-        "Includes voxline, humline, sightline, breathline and timeline (VST3 only).\n"
-        "glitchline is in development and is not included.\n\n"
+        f"Includes {', '.join(names)} (VST3 only).\n"
+        f"{skipped_note}\n"
         "Rescan plugins in your DAW after installation. Remove separately installed\n"
         "copies to avoid duplicates. Source code and issue reporting:\n" +
         "".join(f"https://github.com/invot/{name}\n" for name, _ in bundles), encoding="utf-8")
@@ -126,12 +132,14 @@ def main():
         "--install-location", "/", component)
     resources = work / "resources"
     resources.mkdir()
+    skipped_note = f" {', '.join(skipped)} has no macOS build and is not included." if skipped else ""
     (resources / "welcome.html").write_text(
         "<!doctype html><html lang='en'><meta charset='utf-8'><title>ioline bundle</title>"
         "<body><h1>ioline bundle</h1><h2>Beta / in testing</h2>"
-        "<p>All five plugins are in beta and still in the testing phase.</p>"
-        "<p>Includes voxline, humline, sightline, breathline and timeline as VST3 plugins. "
-        "Standalone applications are not included. glitchline is still in development.</p>"
+        f"<p>All {len(names)} plugins are in beta and still in the testing phase.</p>"
+        f"<p>Includes {', '.join(names)} as VST3 plugins. "
+        "Standalone applications are not included."
+        f"{skipped_note}</p>"
         "<p>Close your DAW before installing, then rescan plugins.</p></body></html>", encoding="utf-8")
     distribution = work / "distribution.xml"
     distribution.write_text(

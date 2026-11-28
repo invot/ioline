@@ -3,5 +3,6 @@
   { "id": "humline", "windowsArchive": "https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" },
   { "id": "sightline", "windowsArchive": "https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" },
   { "id": "breathline", "windowsArchive": "https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" },
-  { "id": "timeline", "windowsArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" }
+  { "id": "timeline", "windowsArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" },
+  { "id": "glitchline", "windowsArchive": "https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip", "macos": false }
 ]

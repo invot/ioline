@@ -1,8 +1,7 @@
 ioline bundle - BETA / IN TESTING
 
-Includes voxline, humline, sightline, breathline and timeline.
+Includes voxline, humline, sightline, breathline, timeline and glitchline.
 All plugins are in beta and still in the testing phase.
-glitchline is in development and is not included.
 
 This package installs VST3 plugins only; standalone applications are not included.
 Close your DAW before installing. Rescan plugins after installation.
@@ -20,3 +19,4 @@ https://github.com/invot/humline
 https://github.com/invot/sightline
 https://github.com/invot/breathline
 https://github.com/invot/timeline
+https://github.com/invot/glitchline

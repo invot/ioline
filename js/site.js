@@ -97,59 +97,7 @@ const DONATE = {
   }
   document.querySelectorAll(".knob").forEach(drawKnob);
 
-  /* ---------- glitchline placeholder: a line that won't sit still ---------- */
-  const canvas = document.getElementById("glitch");
-  const ctx = canvas && canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let raf = 0, last = 0, seed = 1;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
-  function drawGlitch(t) {
-    if (!ctx) return;
-    const W = canvas.width, H = canvas.height, mid = H / 2;
-    ctx.fillStyle = "#141416";
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#1f1f23";
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= W; x += W / 12) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y <= H; y += H / 8) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-    seed = 1 + Math.floor(t / 140);
-    const segs = 18;
-    const sw = (W - 160) / segs;
-    ctx.lineCap = "round";
-    for (let i = 0; i < segs; i++) {
-      const x = 80 + i * sw;
-      const jump = rnd() < 0.42 ? (rnd() - 0.5) * 220 : 0;
-      const y = mid + jump;
-      ctx.strokeStyle = "#4fd8c8";
-      ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + sw, y); ctx.stroke();
-      if (jump && rnd() < 0.5) {
-        ctx.strokeStyle = "rgba(255,138,155,.7)";
-        ctx.lineWidth = 5;
-        const off = (rnd() - 0.5) * 60;
-        ctx.beginPath(); ctx.moveTo(x + 14, y + off + 26); ctx.lineTo(x + sw + 14, y + off + 26); ctx.stroke();
-      }
-      if (rnd() < 0.12) {
-        ctx.fillStyle = "rgba(243,227,166,.16)";
-        ctx.fillRect(x, mid - 200 + rnd() * 400, sw * (1 + rnd() * 3), 6 + rnd() * 24);
-      }
-    }
-    ctx.fillStyle = "#8c8c94";
-    ctx.font = "700 22px Verdana, sans-serif";
-    ctx.fillText("GLITCHLINE  ·  NOT YET", 80, H - 56);
-  }
-  function loop(t) {
-    if (t - last > 140) { drawGlitch(t); last = t; }
-    raf = requestAnimationFrame(loop);
-  }
-  function startGlitch() {
-    if (!ctx) return;
-    if (still) { drawGlitch(0); return; }
-    if (!raf) raf = requestAnimationFrame(loop);
-  }
-  function stopGlitch() { cancelAnimationFrame(raf); raf = 0; }
 
   /* ---------- tiles select a stage, like voxline's chain ---------- */
   const tabs = [...document.querySelectorAll('.tile[role="tab"]')];
@@ -166,7 +114,6 @@ const DONATE = {
     });
     if (focus) tabs[i].focus();
     if (push) history.replaceState(null, "", "#" + id);
-    if (id === "glitchline") startGlitch(); else stopGlitch();
     return true;
   }
 

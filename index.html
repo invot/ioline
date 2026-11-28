@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline · free VST3 and standalone plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor) and timeline (a drawn time curve), with glitchline on the way.">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor), timeline (a drawn time curve) and glitchline (distortion and digital damage).">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline · free plugins, one line each">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=20261127-header-type-2">
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -69,9 +69,9 @@
 
 <a class="skip" href="#plugins">Skip to the plugins</a>
 
-<div class="page">
+<div class="page" id="top">
 
-  <header class="bar" id="top">
+  <header class="bar">
     <a class="brand" href="#top" aria-label="ioline home">
       <svg class="brand-mark"><use href="#mark-ioline"/></svg>
       <span class="brand-name">ioline</span>
@@ -119,7 +119,7 @@
 
     <!-- The chain: one tile per plugin. Picking a tile opens it below, like a voxline stage. -->
     <section class="chain-wrap" id="plugins" aria-label="Plugins">
-      <div class="section-heading"><h2>Pick your line.</h2><p>Five free tools. One more on the way.</p></div>
+      <div class="section-heading"><h2>Pick your line.</h2><p>Six free tools. One line each.</p></div>
       <div class="chain" role="tablist" aria-label="Pick a plugin">
         <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="true" data-plugin="voxline" style="--c:var(--teal)">
           <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
@@ -156,11 +156,11 @@
           <span class="tile-read">time curve</span>
         </button>
         <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
-        <button class="tile off" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--yellow)">
-          <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill">OFF</span></span>
-          <span class="knob" data-value=".12" data-text="--"></span>
-          <span class="tile-param">IN THE WORKSHOP</span>
-          <span class="tile-read">next up</span>
+        <button class="tile" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--yellow)">
+          <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
+          <span class="knob" data-value=".38" data-text="12 bit"></span>
+          <span class="tile-param">CRUSH</span>
+          <span class="tile-read">damage</span>
         </button>
       </div>
 
@@ -171,7 +171,7 @@
             <svg class="stage-mark"><use href="#mark-voxline"/></svg>
             <div>
               <h2>voxline <span class="pill beta">BETA</span></h2>
-              <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows</p>
+              <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS from source</p>
             </div>
           </header>
           <p class="stage-lede">A whole vocal chain on one page: pitch correction, EQ, de-esser, two compressors,
@@ -199,6 +199,7 @@
             <a class="btn primary" href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/voxline#macos">Build for macOS</a>
             <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -373,7 +374,7 @@
             <svg class="stage-mark"><use href="#mark-timeline"/></svg>
             <div>
               <h2>timeline <span class="pill beta">BETA</span></h2>
-              <p class="stage-tag">bend the moment <i>·</i> VST3 + standalone <i>·</i> Windows</p>
+              <p class="stage-tag">bend the moment <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS from source</p>
             </div>
           </header>
           <p class="stage-lede">Draw how time moves. timeline delays your audio along a curve you draw across a cycle,
@@ -401,6 +402,7 @@
             <a class="btn primary" href="https://github.com/invot/timeline/releases/download/latest/timeline-Setup-Windows.exe" data-download="timeline">
               <svg><use href="#i-down"/></svg>Download installer</a>
             <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/timeline#macos">Build for macOS</a>
             <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
@@ -417,22 +419,42 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-glitchline"/></svg>
             <div>
-              <h2>glitchline <span class="pill">IN THE WORKSHOP</span></h2>
-              <p class="stage-tag">next up</p>
+              <h2>glitchline <span class="pill beta">BETA</span></h2>
+              <p class="stage-tag">distortion + damage <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
-          <p class="stage-lede">glitchline is next on the bench. It isn't out yet, and when it is, it'll be free like
-            the rest. More lines will follow it.</p>
-          <p class="stage-lede">A suite donation already covers it, along with everything else that ships later.</p>
-          <div class="actions">
-            <a class="btn" href="#suite">About the suite</a>
+          <p class="stage-lede">Four ways to break a sound on purpose: drive it, crush it, fold it, or corrupt it.
+            Pick a circuit, turn one knob, and the live trace shows what the damage is doing. It reports zero latency,
+            so it sits in a session like any other insert.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>Drive</h3>
+              <ul><li>Soft, hard and fuzz characters</li><li>DC removed after asymmetric distortion</li></ul>
+            </div>
+            <div class="group">
+              <h3>Crush</h3>
+              <ul><li>Bit depth and sample rate, held on purpose</li><li>From light grit to full digital collapse</li></ul>
+            </div>
+            <div class="group">
+              <h3>Fold + Corrupt</h3>
+              <ul><li>Wavefolding with an asymmetry control</li><li>Stereo-linked digital bit errors</li></ul>
+            </div>
+            <div class="group">
+              <h3>The rest</h3>
+              <ul><li>Seven presets, tone, mix and output trim</li><li>Resizable window, host automation, session recall</li></ul>
+            </div>
           </div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline">VST3 only (.zip)</a>
+            <a class="btn donate" data-donate="glitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
-          <div class="shot-frame workshop" aria-hidden="true">
-            <canvas id="glitch" width="1180" height="700"></canvas>
-          </div>
-          <figcaption>Not much to look at yet.</figcaption>
+          <div class="shot-frame"><img src="img/glitchline.png" width="1040" height="720" alt="glitchline: Drive, Crush, Fold and Corrupt circuit tiles above the Tone, Mix and Output controls, with a live output trace." loading="lazy"></div>
+          <figcaption>The four circuits, with the live output trace</figcaption>
         </figure>
       </article>
     </section>
@@ -446,8 +468,8 @@
           <span class="tile-param">SUGGESTED</span>
         </div>
         <h2 id="suite-title">Back every line at once.</h2>
-        <p>Everything stays free either way. One $15 donation covers voxline, humline, sightline, breathline and
-          timeline, plus glitchline and whatever ships after it.</p>
+        <p>Everything stays free either way. One $15 donation covers all six plugins, and whatever ships after
+          them.</p>
         <div class="actions">
           <a class="btn primary suite-btn" data-donate="suite" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $15</a>
         </div>
@@ -495,12 +517,44 @@
               <a href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row dim">
+          <li class="row">
             <svg class="row-mark"><use href="#mark-glitchline"/></svg>
-            <span class="row-name">glitchline<small>in the workshop</small></span>
-            <span class="row-links"><span class="pill">OFF</span></span>
+            <span class="row-name">glitchline<small>distortion + damage</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline" aria-label="glitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
+            </span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ===== macOS ===== -->
+    <section class="build panel" id="macos" aria-labelledby="macos-title">
+      <div>
+        <p class="label"><span class="dot" style="--c:var(--teal)"></span>On a Mac</p>
+        <h2 id="macos-title">Build one for macOS.</h2>
+        <p>Published downloads are Windows builds. voxline and timeline keep a macOS build script in their
+          repositories, so their VST3 and standalone apps can be compiled on your own Mac from the same source. The
+          steps are in the plugins' READMEs:
+          <a href="https://github.com/invot/timeline#macos">timeline → macOS</a> and
+          <a href="https://github.com/invot/voxline#macos">voxline → macOS</a>.</p>
+        <p>These are local builds: unsigned, not notarised and not part of the bundle installers. humline is the
+          exception, with macOS VST3, Audio Unit and standalone builds in its rolling release.</p>
+        <p class="build-note">Requires macOS 11 or newer, the Xcode command-line tools and CMake 3.22 or later.</p>
+      </div>
+      <div>
+        <p class="label">timeline, from source</p>
+        <pre><code>xcode-select --install
+brew install cmake
+git clone https://github.com/invot/timeline
+cd timeline
+git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
+bash build-macos.sh</code></pre>
+        <p>The build writes <code>build/macos/Timeline_artefacts/Release/VST3/timeline.vst3</code> and
+          <code>Standalone/timeline.app</code> for the local architecture. Copy the whole <code>.vst3</code> bundle
+          into <code>~/Library/Audio/Plug-Ins/VST3</code>, then rescan in your DAW. <code>bash build-macos.sh tests</code>
+          runs the checks.</p>
       </div>
     </section>
 
@@ -552,7 +606,10 @@
         <p>The plugins run on 64-bit Windows 10 and Windows 11. Each one is provided both as a VST3 plugin, for use
           inside a digital audio workstation such as Ableton Live, Reaper, FL Studio, Cubase or Studio One, and as a
           standalone application that runs on its own without a host.</p>
-        <p>macOS and Linux builds are not currently available.</p>
+        <p>Published downloads are Windows builds. voxline and timeline can be built from source on a Mac: their
+          READMEs carry the steps (<a href="https://github.com/invot/timeline#macos">timeline → macOS</a>), and this
+          page has <a href="#macos">the timeline walkthrough</a>. glitchline is Windows-only for now, and Linux
+          builds are not available.</p>
       </details>
       <details>
         <summary>Should I download the installer or the .zip file?</summary>
@@ -592,9 +649,12 @@
           recorded, stored or sent anywhere, and the plugin works without an internet connection.</p>
       </details>
       <details>
-        <summary>When will glitchline be available?</summary>
-        <p>glitchline is at an early stage of development and does not yet have a release date. It will be free, in
-          the same way as the rest of the suite, and a suite donation made today already includes it.</p>
+        <summary>What does glitchline do?</summary>
+        <p>glitchline is a distortion and digital damage effect with four circuits: <b>Drive</b> for soft, hard and
+          fuzz colour, <b>Crush</b> for bit depth and sample rate, <b>Fold</b> for wavefolding and asymmetry, and
+          <b>Corrupt</b> for stereo-linked digital bit errors. Seven starting presets, tone, mix and output trim, a
+          live output trace and host automation come with it, and it reports zero latency. It is free like the rest
+          of the suite, and a suite donation covers it.</p>
       </details>
       <details>
         <summary>Is the source code available?</summary>
@@ -603,7 +663,8 @@
           <a href="https://github.com/invot/sightline">sightline</a> and
           <a href="https://github.com/invot/breathline">breathline</a> is published on GitHub under the GNU Affero
           General Public License, version 3. The source code for
-          <a href="https://github.com/invot/timeline">timeline</a> is published on GitHub as well.</p>
+          <a href="https://github.com/invot/timeline">timeline</a> and
+          <a href="https://github.com/invot/glitchline">glitchline</a> is published on GitHub as well.</p>
       </details>
       <details>
         <summary>How do I report a problem or suggest a feature?</summary>

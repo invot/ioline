@@ -1,8 +1,9 @@
 # ioline bundle
 
-Includes **voxline, humline, sightline, breathline and timeline** as VST3 plugins.
-All plugins are **beta and still in the testing phase**. glitchline is in
-development and is not included. Standalone applications are not bundled.
+Includes **voxline, humline, sightline, breathline, timeline and glitchline** as
+VST3 plugins. All plugins are **beta and still in the testing phase**. Standalone
+applications are not bundled. glitchline has a Windows build only, so the macOS
+package leaves it out.
 
 ## Windows
 
@@ -13,7 +14,7 @@ repository root, run in PowerShell:
 .\scripts\build-bundle.ps1 -Version 0.1.0-beta
 ```
 
-This downloads the five Windows VST3 ZIPs listed in `plugins.json`, extracts and
+This downloads the six Windows VST3 ZIPs listed in `plugins.json`, extracts and
 validates their Windows modules, and builds:
 
 ```text
@@ -58,7 +59,42 @@ files cannot become Mac plugins by repackaging them.** Compile each plugin for
 macOS first, ideally as a universal binary with Apple Silicon (`arm64`) and Intel
 (`x86_64`) support. Single-architecture builds work only in compatible hosts.
 
-Once all five macOS `.vst3` bundles exist, use Python 3 and Apple's `pkgbuild` and
+Anything marked `"macos": false` in `plugins.json` is skipped: glitchline is
+Windows-only, so the package holds the other five.
+
+### Building the plugins for macOS
+
+voxline and timeline carry a `build-macos.sh` script; the steps below come from
+their READMEs. Both need macOS 11 or newer, the Xcode command-line tools
+(`xcode-select --install`) and CMake 3.22 or later.
+
+voxline builds universal (Apple Silicon and Intel) VST3 and standalone bundles:
+
+```bash
+git clone https://github.com/invot/voxline
+cd voxline
+git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
+bash build-macos.sh          # VST3 and standalone
+bash build-macos.sh tests    # headless DSP checks
+```
+
+timeline builds for the local architecture:
+
+```bash
+git clone https://github.com/invot/timeline
+cd timeline
+git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
+bash build-macos.sh
+```
+
+Outputs land under `build-macos/Voxline_artefacts/Release/` and
+`build/macos/Timeline_artefacts/Release/`. Copy the complete `.vst3` bundles into
+`~/Library/Audio/Plug-Ins/VST3/`, then pass their containing folder to the
+packaging script below. The full instructions are in
+[timeline's macOS section](https://github.com/invot/timeline#macos) and
+[voxline's macOS section](https://github.com/invot/voxline#macos).
+
+Once the macOS `.vst3` bundles exist, use Python 3 and Apple's `pkgbuild` and
 `productbuild` tools on a Mac:
 
 ```bash
@@ -97,6 +133,6 @@ shasum -a 256 artifacts/ioline-bundle-0.1.0-beta-macOS.pkg > artifacts/ioline-bu
 ```
 
 Regenerate the checksum after stapling because stapling changes the package.
-Test the package and all plugins on a Mac before publishing. The website still
-advertises Windows builds only. Add a bundle download link after an actual
+Test the package and all plugins on a Mac before publishing. The website links to
+the per-plugin macOS build steps. Add a bundle download link after an actual
 installer has been built, tested and uploaded to a release.

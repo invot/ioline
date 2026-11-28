@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-Collect the five Windows VST3 plugins and build the ioline bundle installer.
+Collect the six Windows VST3 plugins and build the ioline bundle installer.
 .DESCRIPTION
 Requires Inno Setup 6.3+ to compile. Without -SourceDirectory, downloads the
 rolling latest VST3 ZIP from each repository in plugins.json. With it, uses
