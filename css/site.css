@@ -399,14 +399,17 @@ h1 {
   .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .groups { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
+/* Six tiles stop fitting in one row below this: wrap into a 3 x 2 grid. */
+@media (max-width: 1100px) {
+  .chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .chev { display: none; }
+}
 @media (max-width: 900px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
   .shot { order: -1; }
   .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
   .meters { display: none; }
   .nav { margin-left: auto; }
-  .chain { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .chev { display: none; }
   .suite { grid-template-columns: minmax(0, 1fr); }
   .how { grid-template-columns: minmax(0, 1fr); }
 }

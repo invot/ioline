@@ -17,7 +17,7 @@ const DONATE = {
 };
 
 (() => {
-  const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", glitchline: "glitchline", suite: "the whole suite" };
+  const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", timeline: "timeline", glitchline: "glitchline", suite: "the whole suite" };
   const amountFor = (key) => (key === "suite" ? 15 : 2);
 
   /* Every way to pay for one plugin (or the suite). Each payment is tagged

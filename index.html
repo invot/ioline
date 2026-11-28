@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline · free VST3 and standalone plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), with breathline and glitchline on the way.">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor) and timeline (a drawn time curve), with glitchline on the way.">
   <meta name="theme-color" content="#101012">
   <meta property="og:title" content="ioline · free plugins, one line each">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -45,6 +45,9 @@
       <rect x="16.2" y="8" width="2.4" height="18" rx="1.2" fill="#4fd8c8"/>
       <rect x="20.8" y="11.5" width="2.4" height="11" rx="1.2" fill="#4fd8c8" fill-opacity=".7"/>
     </symbol>
+    <symbol id="mark-timeline" viewBox="29.5 23 32 32">
+      <path d="M32 42 41 29 49 49 59 31" fill="none" stroke="#4fd8c8" stroke-width="2.5"/>
+    </symbol>
     <symbol id="mark-glitchline" viewBox="0 0 30 30">
       <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".8" stroke-width="1.2"/>
       <path d="M13 19.5h4.5" stroke="#ff8a9b" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
@@ -83,6 +86,7 @@
       <p class="eyebrow"><span class="dot" style="--c:var(--teal)"></span>Free <i>·</i> pay if you like</p>
       <h1 id="hero-title">Free plugins, one line each.</h1>
       <p class="lede">A whole vocal chain on one page. A hum that turns into MIDI. A webcam you play with your hands.
+        Breaths that duck out of the way, and a curve that bends time.
         Every ioline plugin is free for Windows, as a VST3 and a standalone app. If one earns a spot in your sessions,
         a couple of dollars keeps the next one coming.</p>
     </section>
@@ -112,10 +116,17 @@
         </button>
         <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="false" data-plugin="breathline" style="--c:var(--amber)">
-          <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill soon">SOON</span></span>
+          <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
           <span class="knob" data-value=".5" data-text="-15 dB"></span>
           <span class="tile-param">REDUCTION</span>
           <span class="tile-read">inhale control</span>
+        </button>
+        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--teal)">
+          <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
+          <span class="knob" data-value=".63" data-text="63%"></span>
+          <span class="tile-param">DEPTH</span>
+          <span class="tile-read">time curve</span>
         </button>
         <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         <button class="tile off" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--yellow)">
@@ -285,7 +296,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-breathline"/></svg>
             <div>
-              <h2>breathline <span class="pill soon">COMING SOON</span></h2>
+              <h2>breathline</h2>
               <p class="stage-tag">inhale control <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -311,9 +322,12 @@
             </div>
           </div>
           <div class="actions">
-            <span class="btn primary is-disabled" aria-disabled="true"><svg><use href="#i-down"/></svg>In testing</span>
+            <a class="btn primary" href="https://github.com/invot/breathline/releases/download/latest/breathline-Standalone-Windows.exe" data-download="breathline">
+              <svg><use href="#i-down"/></svg>Standalone app (.exe)</a>
+            <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 (.zip)</a>
+            <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free when it ships <i>·</i> suggested donation $2</p>
+          <p class="price">Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/breathline-result.webp" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="lazy"></div>
@@ -322,6 +336,51 @@
             <button aria-pressed="true" data-src="img/breathline-result.webp" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp" alt="" loading="lazy"></button>
             <button aria-pressed="false" data-src="img/breathline-removed.webp" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp" alt="" loading="lazy"></button>
           </div>
+        </figure>
+      </article>
+
+      <!-- ===== timeline ===== -->
+      <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--teal)">
+        <div class="stage-text">
+          <header class="stage-head">
+            <svg class="stage-mark"><use href="#mark-timeline"/></svg>
+            <div>
+              <h2>timeline</h2>
+              <p class="stage-tag">bend the moment <i>·</i> VST3 + standalone <i>·</i> Windows</p>
+            </div>
+          </header>
+          <p class="stage-lede">Draw how time moves. timeline delays your audio along a curve you draw across a cycle,
+            from a sixteenth note up to four bars. A flat line lets audio pass straight through, a rising line slows
+            it down, a full-cycle rise holds a moment in place, and a steeper rise plays it backwards.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>The curve</h3>
+              <ul><li>17 points: drag to draw, Shift-drag for fine moves</li><li>Smooth rounds off sharp corners</li></ul>
+            </div>
+            <div class="group">
+              <h3>Starting points</h3>
+              <ul><li>Clean, Repeat, Freeze</li><li>Reverse, Tape stop, Half shift</li></ul>
+            </div>
+            <div class="group">
+              <h3>Cycle</h3>
+              <ul><li>1/16 note to four bars, locked to your host's tempo</li><li>Free Tempo in the standalone app</li></ul>
+            </div>
+            <div class="group">
+              <h3>Performance</h3>
+              <ul><li>MIDI notes can restart the cycle</li><li>Every curve point can be automated</li></ul>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/timeline/releases/download/latest/timeline-Setup-Windows.exe" data-download="timeline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline">VST3 only (.zip)</a>
+            <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Free <i>·</i> suggested donation $2</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame"><img src="img/timeline-curve.webp" width="1180" height="740" alt="timeline: starting-point buttons and a cycle selector above a large time-curve graph with a rising line, and Depth, Mix, Smooth, Output and Free Tempo knobs below." loading="lazy"></div>
+          <figcaption>A rising time curve across one bar</figcaption>
         </figure>
       </article>
 
@@ -360,8 +419,8 @@
           <span class="tile-param">SUGGESTED</span>
         </div>
         <h2 id="suite-title">Back every line at once.</h2>
-        <p>Everything stays free either way. One $15 donation covers voxline, humline and sightline, plus breathline,
-          glitchline and whatever ships after them.</p>
+        <p>Everything stays free either way. One $15 donation covers voxline, humline, sightline, breathline and
+          timeline, plus glitchline and whatever ships after it.</p>
         <div class="actions">
           <a class="btn primary suite-btn" data-donate="suite" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $15</a>
         </div>
@@ -393,10 +452,21 @@
               <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
             </span>
           </li>
-          <li class="row dim">
+          <li class="row">
             <svg class="row-mark"><use href="#mark-breathline"/></svg>
             <span class="row-name">breathline<small>inhale control</small></span>
-            <span class="row-links"><span class="pill soon">SOON</span></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Standalone-Windows.exe" data-download="breathline" aria-label="breathline standalone app"><svg><use href="#i-down"/></svg>App</a>
+              <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
+            </span>
+          </li>
+          <li class="row">
+            <svg class="row-mark"><use href="#mark-timeline"/></svg>
+            <span class="row-name">timeline<small>time curve</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-Setup-Windows.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
+            </span>
           </li>
           <li class="row dim">
             <svg class="row-mark"><use href="#mark-glitchline"/></svg>
@@ -481,17 +551,18 @@
           recorded, stored or sent anywhere, and the plugin works without an internet connection.</p>
       </details>
       <details>
-        <summary>When will breathline and glitchline be available?</summary>
-        <p>breathline is currently in testing, and glitchline is at an earlier stage of development. Neither has a
-          release date yet. Both will be free, in the same way as the rest of the suite, and a suite donation made
-          today already includes them.</p>
+        <summary>When will glitchline be available?</summary>
+        <p>glitchline is at an early stage of development and does not yet have a release date. It will be free, in
+          the same way as the rest of the suite, and a suite donation made today already includes it.</p>
       </details>
       <details>
         <summary>Is the source code available?</summary>
         <p>Yes. The source code for <a href="https://github.com/invot/voxline">voxline</a>,
-          <a href="https://github.com/invot/humline">humline</a> and
-          <a href="https://github.com/invot/sightline">sightline</a> is published on GitHub under the GNU Affero
-          General Public License, version 3.</p>
+          <a href="https://github.com/invot/humline">humline</a>,
+          <a href="https://github.com/invot/sightline">sightline</a> and
+          <a href="https://github.com/invot/breathline">breathline</a> is published on GitHub under the GNU Affero
+          General Public License, version 3. The source code for
+          <a href="https://github.com/invot/timeline">timeline</a> is published on GitHub as well.</p>
       </details>
       <details>
         <summary>How do I report a problem or suggest a feature?</summary>
