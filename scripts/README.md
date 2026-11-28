@@ -41,21 +41,26 @@ To build just the combined ZIP, **no Inno Setup installation is needed**:
 
 ### Publishing website downloads
 
-In GitHub Actions, run **Build ioline suite** with a new suite version. By
-default it builds both packages and saves them as workflow artifacts for review.
-After testing, run it with **Publish the downloads** checked to create a release.
-The release is marked latest so the website's two stable asset links work:
+The **Build ioline suite** workflow never runs on a push. Start it by hand from
+**Actions → Build ioline suite → Run workflow**, enter a suite version, and leave
+**Publish the downloads** checked for a real release (uncheck it for a review-only
+build). A publishing run saves the packages as workflow artifacts and replaces the
+website's downloads, using the rolling release tag `latest`, which is moved to the
+newest commit each run so no version tags pile up. The website's two stable asset
+links therefore always resolve:
 
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-Setup-Windows.exe`
 - `https://github.com/invot/ioline/releases/latest/download/ioline-suite-VST3-Windows.zip`
 
 The site buttons require a published release with those exact filenames. A beta
-notice is included in the release title, installer and ZIP; the GitHub release
-uses the regular latest-release channel so `/releases/latest/download/` resolves.
-Use a new version for each release; the workflow does not replace an existing tag.
-Re-running downloads rolling plugin builds again, so test the final release
-artifacts before sharing them. For fixed inputs, build from local versioned files
-with `-SourceDirectory` and upload those tested artifacts to a release instead.
+notice is included in the release title, installer and ZIP; the workflow marks
+the release latest so `/releases/latest/download/` resolves. The version defaults
+to `0.1.0-beta`, and the same tag is reused, so running it again simply replaces
+the downloads.
+Each run downloads the plugins' rolling builds again, so the published installer
+follows the newest plugin commits. To release fixed inputs instead, build from
+local versioned files with `-SourceDirectory` and upload those tested artifacts
+by hand.
 
 The installer requires admin access and installs into
 `C:\Program Files\Common Files\VST3\ioline`. It includes an uninstaller in

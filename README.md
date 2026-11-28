@@ -64,6 +64,7 @@ locally compiled macOS builds. `build-bundle.ps1 -ZipOnly` needs only PowerShell
 the default build also creates the installer using Inno Setup 6.3+.
 
 The suite section and hero use `img/suite.svg`. The two suite download
-buttons use stable assets on this repository's latest GitHub release. Run the
-**Build ioline suite** workflow to build the packages; its optional publish input
-creates the release that makes those buttons live.
+buttons use stable assets on this repository's latest GitHub release. Nothing is
+built on a push: start the **Build ioline suite** workflow by hand
+(**Actions → Build ioline suite → Run workflow**) to build both packages and
+republish the rolling `latest` release that makes those buttons live.
