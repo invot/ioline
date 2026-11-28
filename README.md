@@ -4,6 +4,8 @@ Hi! This repository is **not the source code of the ioline plugin suite** — it
 about it. The bundled ioline suite release, though, is hosted right here on this repository's
 [latest release](https://github.com/invot/ioline/releases/latest).
 
+![Screenshot of the ioline website](img/site-screenshot.png)
+
 The site covers six plugins, and each one lives in its own repository:
 
 - [voxline](https://github.com/invot/voxline)
