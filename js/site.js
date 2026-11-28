@@ -16,19 +16,19 @@
            and a note ("ioline: voxline") filled in.
    plugin / suite: Stripe Payment Links for card payments. In Stripe:
            Payment Links > New > "Customers choose what to pay", one link with
-           a suggested $2 (per plugin) and one with a suggested $15 (suite).
+           a suggested $2 (per plugin) and one with a suggested $10 (suite).
    Leave any of these empty to turn that method off. With one method set,
    "Chip in" goes straight to it; with both, it asks which.
 --------------------------------------------------------------------------- */
 const DONATE = {
   venmo: "invot",
   plugin: "",   // e.g. "https://donate.stripe.com/xxxxxxxx"   suggested $2
-  suite: "",    // e.g. "https://donate.stripe.com/yyyyyyyy"   suggested $15
+  suite: "",    // e.g. "https://donate.stripe.com/yyyyyyyy"   suggested $10
 };
 
 (() => {
   const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", timeline: "timeline", glitchline: "glitchline", suite: "ioline suite" };
-  const amountFor = (key) => (key === "suite" ? 15 : 2);
+  const amountFor = (key) => (key === "suite" ? 10 : 2);
 
   /* Every way to pay for one plugin (or the suite). Each payment is tagged
      with what it was for: the Venmo note, and Stripe's client_reference_id. */

@@ -16,7 +16,7 @@ dialog asks which to use.
 
 ### Venmo (on)
 
-`venmo: "invot"`. Each button opens `venmo.com/invot?txn=pay` with the amount ($2, or $15 for the
+`venmo: "invot"`. Each button opens `venmo.com/invot?txn=pay` with the amount ($2, or $10 for the
 suite) and a note such as `ioline: voxline` already filled in. Venmo only works for US accounts.
 
 ### Stripe, for cards (off until you add links)
@@ -26,7 +26,7 @@ charges 2.9% + 30¢ per payment, and nobody else takes a cut.
 
 1. In the Stripe Dashboard, go to **Payment Links > New** and choose **Customers choose what to pay**.
    - Link 1: "Support an ioline plugin", preset amount **$2**, minimum $1.
-   - Link 2: "Support the ioline suite", preset amount **$15**, minimum $1.
+   - Link 2: "Support the ioline suite", preset amount **$10**, minimum $1.
 2. Paste both URLs into `DONATE.plugin` and `DONATE.suite` in [`js/site.js`](js/site.js), then push.
    The card option, and the lines of copy that mention it, appear once a link is set.
 
