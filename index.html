@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ioline - Free, open-source audio plugins</title>
-  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: voxline (a whole vocal chain), humline (voice to MIDI), sightline (webcam to MIDI), breathline (an inhale suppressor and de-esser), timeline (a drawn time curve), glitchline (distortion and digital damage) and pitchline (a drawn pitch curve and clip tuning).">
+  <meta name="description" content="ioline is a suite of free VST3 and standalone plugins for Windows: breathline (an inhale suppressor and de-esser), glitchline (distortion and digital damage), humline (voice to MIDI), pitchline (a drawn pitch curve and clip tuning), sightline (webcam to MIDI), timeline (a drawn time curve) and voxline (a whole vocal chain).">
   <meta name="theme-color" content="#111416">
   <meta property="og:title" content="ioline - Free, open-source audio plugins">
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
@@ -103,95 +103,143 @@
     <section class="chain-wrap" id="plugins" aria-label="Plugins">
       <div class="section-heading"><h2>ioline plugins</h2></div>
       <div class="chain" role="tablist" aria-label="Pick a plugin">
-        <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="true" data-plugin="voxline" style="--c:var(--voxline)">
-          <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
-          <svg class="tile-mark" aria-hidden="true"><use href="#mark-voxline"/></svg>
-          <span class="tile-description">Shape your vocals with a complete effects chain.</span>
-        </button>
-        <button class="tile" role="tab" id="tab-humline" aria-controls="humline" aria-selected="false" data-plugin="humline" style="--c:var(--humline)">
-          <span class="tile-head"><span class="tile-name">HUMLINE</span><span class="pill on">FREE</span></span>
-          <svg class="tile-mark" aria-hidden="true"><use href="#mark-humline"/></svg>
-          <span class="tile-description">Turn singing and beatboxing into MIDI.</span>
-        </button>
-        <button class="tile" role="tab" id="tab-sightline" aria-controls="sightline" aria-selected="false" data-plugin="sightline" style="--c:var(--sightline)">
-          <span class="tile-head"><span class="tile-name">SIGHTLINE</span><span class="pill on">FREE</span></span>
-          <svg class="tile-mark" aria-hidden="true"><use href="#mark-sightline"/></svg>
-          <span class="tile-description">Play MIDI with hand gestures and a webcam.</span>
-        </button>
-        <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="false" data-plugin="breathline" style="--c:var(--breathline)">
+        <button class="tile" role="tab" id="tab-breathline" aria-controls="breathline" aria-selected="true" data-plugin="breathline" style="--c:var(--breathline)">
           <span class="tile-head"><span class="tile-name">BREATHLINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-breathline"/></svg>
           <span class="tile-description">Reduce breaths and soften harsh sibilance.</span>
-        </button>
-        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--timeline)">
-          <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
-          <svg class="tile-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
-          <span class="tile-description">Warp audio timing with a curve you draw.</span>
         </button>
         <button class="tile" role="tab" id="tab-glitchline" aria-controls="glitchline" aria-selected="false" data-plugin="glitchline" style="--c:var(--glitchline)">
           <span class="tile-head"><span class="tile-name">GLITCHLINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-glitchline"/></svg>
           <span class="tile-description">Add distortion, bitcrushing and digital damage.</span>
         </button>
+        <button class="tile" role="tab" id="tab-humline" aria-controls="humline" aria-selected="false" data-plugin="humline" style="--c:var(--humline)">
+          <span class="tile-head"><span class="tile-name">HUMLINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-humline"/></svg>
+          <span class="tile-description">Turn singing and beatboxing into MIDI.</span>
+        </button>
         <button class="tile" role="tab" id="tab-pitchline" aria-controls="pitchline" aria-selected="false" data-plugin="pitchline" style="--c:var(--pitchline)">
           <span class="tile-head"><span class="tile-name">PITCHLINE</span><span class="pill on">FREE</span></span>
           <svg class="tile-mark" aria-hidden="true"><use href="#mark-pitchline"/></svg>
           <span class="tile-description">Draw pitch changes or tune a whole audio clip.</span>
         </button>
+        <button class="tile" role="tab" id="tab-sightline" aria-controls="sightline" aria-selected="false" data-plugin="sightline" style="--c:var(--sightline)">
+          <span class="tile-head"><span class="tile-name">SIGHTLINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-sightline"/></svg>
+          <span class="tile-description">Play MIDI with hand gestures and a webcam.</span>
+        </button>
+        <button class="tile" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="false" data-plugin="timeline" style="--c:var(--timeline)">
+          <span class="tile-head"><span class="tile-name">TIMELINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-timeline"/></svg>
+          <span class="tile-description">Warp audio timing with a curve you draw.</span>
+        </button>
+        <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="false" data-plugin="voxline" style="--c:var(--voxline)">
+          <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
+          <svg class="tile-mark" aria-hidden="true"><use href="#mark-voxline"/></svg>
+          <span class="tile-description">Shape your vocals with a complete effects chain.</span>
+        </button>
       </div>
 
-      <!-- ===== voxline ===== -->
-      <article class="stage" id="voxline" role="tabpanel" aria-labelledby="tab-voxline" tabindex="-1" style="--c:var(--voxline)">
+      <!-- ===== breathline ===== -->
+      <article class="stage" id="breathline" role="tabpanel" aria-labelledby="tab-breathline" tabindex="-1" style="--c:var(--breathline)">
         <div class="stage-text">
           <header class="stage-head">
-            <svg class="stage-mark"><use href="#mark-voxline"/></svg>
-            <h2>voxline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <svg class="stage-mark"><use href="#mark-breathline"/></svg>
+            <h2>breathline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">inhale control + de-essing <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
           </header>
-          <p class="stage-lede">A whole vocal chain on one page: pitch correction, EQ, de-esser, two compressors,
-            drive, chorus, delay, reverb, stereo width and a limiter. Every stage is a tile with an on/off switch and
-            the one knob that matters. Click a tile to open every control it has.</p>
+          <p class="stage-lede">Tame breaths and harsh sibilance with two independently switchable stages.
+            <b>Inhale</b> finds breaths and rides their volume down; <b>Exhale</b> softens sharp S sounds with
+            a stereo-linked de-esser. Use either stage on its own or both together, then flip <b>Listen</b>
+            to Removed to hear what they took out.</p>
           <div class="groups">
             <div class="group">
-              <h3>The chain</h3>
-              <p class="flow">Pitch › EQ › De-ess › Comp › Drive › Chorus › Delay › Reverb › Stereo › Output</p>
+              <h3>Inhale</h3>
+              <ul><li>Reduction, Tolerance and Smooth</li><li>One switch: only between phrases</li></ul>
             </div>
             <div class="group">
-              <h3>Seven macros</h3>
-              <ul><li>Tune, Tone, Press, Grit, Space, Width, Level</li><li>One knob each, moving a whole stage</li></ul>
+              <h3>Exhale</h3>
+              <ul><li>De-ess sets the maximum high-frequency reduction</li><li>Stereo-linked processing keeps the stereo image intact</li></ul>
             </div>
             <div class="group">
-              <h3>15 presets</h3>
-              <ul><li>Close / Intimate to Grand / Stadium</li><li>Robotic, Telephone, Grunge, Ad-libs…</li></ul>
+              <h3>Listen</h3>
+              <ul><li>Result, Removed or Original</li><li>Removed lets you hear what both stages take out</li></ul>
             </div>
             <div class="group">
-              <h3>Throw</h3>
-              <ul><li>Hold it to spike the delay send on the last word</li></ul>
+              <h3>Inhale map</h3>
+              <ul><li>The last six seconds, every breath it found marked in amber</li><li>Tracks Inhale detection and gain reduction</li></ul>
             </div>
           </div>
           <aside class="mac-alert" aria-label="macOS support">
             <span class="mac-badge">macOS · experimental</span>
             <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/voxline#macos">voxline readme → macOS</a>.</p>
+              The steps are in the <a href="https://github.com/invot/breathline#macos">breathline readme → macOS</a>.</p>
           </aside>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline">
+            <a class="btn primary" href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline">
               <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
-            <a class="btn" href="https://github.com/invot/voxline" aria-label="voxline on GitHub">GitHub</a>
-            <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+            <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/breathline" aria-label="breathline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
-          <div class="shot-frame"><img src="img/voxline-eq.webp?v=20261128" width="1180" height="780" alt="voxline with the EQ stage open on the Close / Intimate preset: ten stage tiles across the top, EQ controls and a response curve below." loading="eager"></div>
-          <figcaption>EQ on <em>Close / Intimate</em></figcaption>
-          <div class="thumbs" role="group" aria-label="More voxline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/voxline-eq.webp?v=20261128" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-reverb.webp?v=20261128" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-comp.webp?v=20261128" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-pitch.webp?v=20261128" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp?v=20261128" alt="" loading="lazy"></button>
+          <div class="shot-frame"><img src="img/breathline-result.webp?v=20261128" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="eager"></div>
+          <figcaption>Result: the vocal with its inhales ridden down</figcaption>
+          <div class="thumbs" role="group" aria-label="More breathline screenshots">
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/breathline-result.webp?v=20261128" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/breathline-removed.webp?v=20261128" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp?v=20261128" alt="" loading="lazy"></button>
           </div>
+        </figure>
+      </article>
+
+      <!-- ===== glitchline ===== -->
+      <article class="stage" id="glitchline" role="tabpanel" aria-labelledby="tab-glitchline" tabindex="-1" style="--c:var(--glitchline)">
+        <div class="stage-text">
+          <header class="stage-head">
+            <svg class="stage-mark"><use href="#mark-glitchline"/></svg>
+            <h2>glitchline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">distortion + damage <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+          </header>
+          <p class="stage-lede">Four ways to break a sound on purpose: drive it, crush it, fold it, or corrupt it.
+            Pick a circuit, turn one knob, and the live trace shows what the damage is doing. It reports zero latency,
+            so it sits in a session like any other insert.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>Drive</h3>
+              <ul><li>Soft, hard and fuzz characters</li><li>DC removed after asymmetric distortion</li></ul>
+            </div>
+            <div class="group">
+              <h3>Crush</h3>
+              <ul><li>Bit depth and sample rate, held on purpose</li><li>From light grit to full digital collapse</li></ul>
+            </div>
+            <div class="group">
+              <h3>Fold + Corrupt</h3>
+              <ul><li>Wavefolding with an asymmetry control</li><li>Stereo-linked digital bit errors</li></ul>
+            </div>
+            <div class="group">
+              <h3>The rest</h3>
+              <ul><li>Seven presets, tone, mix and output trim</li><li>Resizable window, host automation, session recall</li></ul>
+            </div>
+          </div>
+          <aside class="mac-alert" aria-label="macOS support">
+            <span class="mac-badge">macOS · experimental</span>
+            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
+              The steps are in the <a href="https://github.com/invot/glitchline#macos">glitchline readme → macOS</a>.</p>
+          </aside>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/glitchline" aria-label="glitchline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="glitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame"><img src="img/glitchline.png?v=20261128" width="1040" height="720" alt="glitchline: Drive, Crush, Fold and Corrupt circuit tiles above the Tone, Mix and Output controls, with a live output trace." loading="lazy"></div>
+          <figcaption>The four circuits, with the live output trace</figcaption>
         </figure>
       </article>
 
@@ -250,6 +298,59 @@
         </figure>
       </article>
 
+      <!-- ===== pitchline ===== -->
+      <article class="stage" id="pitchline" role="tabpanel" aria-labelledby="tab-pitchline" tabindex="-1" style="--c:var(--pitchline)">
+        <div class="stage-text">
+          <header class="stage-head">
+            <svg class="stage-mark"><use href="#mark-pitchline"/></svg>
+            <h2>pitchline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">pitch shift + clip tuning <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+          </header>
+          <p class="stage-lede"><b>Shape</b> draws pitch changes over live audio. <b>Clip</b> detects the pitch of an imported
+            vocal and tunes it, or transposes a whole recording at once. Two views, one page: play the curve, or fix a take
+            note by note.</p>
+          <div class="groups">
+            <div class="group">
+              <h3>Shape</h3>
+              <ul><li>Draw the bipolar curve, or load Flat, Lift, Glide, Octave step or Vibrato</li><li>Host sync, free-running Hertz or MIDI restart; One shot holds the last point</li></ul>
+            </div>
+            <div class="group">
+              <h3>Clip</h3>
+              <ul><li>Import WAV, AIFF, FLAC or Ogg up to three minutes</li><li>Detected pitch in grey, correction in white; drag, split or mute notes</li><li>Export a new 24-bit WAV at the source sample rate</li></ul>
+            </div>
+            <div class="group">
+              <h3>Tuning</h3>
+              <ul><li>Chromatic, major or minor, in the key you choose</li><li>Center, Variance and Edge rounding shape the correction</li></ul>
+            </div>
+            <div class="group">
+              <h3>Shift</h3>
+              <ul><li>Polyphonic shift for chords and full mixes, up to two octaves</li><li>Spectral or Grain, with formant controls and ±24 semitones</li></ul>
+            </div>
+          </div>
+          <aside class="mac-alert" aria-label="macOS support">
+            <span class="mac-badge">macOS · experimental</span>
+            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
+              The steps are in the <a href="https://github.com/invot/pitchline#macos">pitchline readme → macOS</a>.</p>
+          </aside>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline">
+              <svg><use href="#i-down"/></svg>Download installer</a>
+            <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/pitchline" aria-label="pitchline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="pitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+          </div>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-frame"><img src="img/pitchline-shape.webp?v=20261128" width="1172" height="724" alt="pitchline's Shape view: a drawn lift curve across the cycle, with host sync, pitch controls and the mode buttons." loading="lazy"></div>
+          <figcaption>Shape: a drawn lift curve</figcaption>
+          <div class="thumbs" role="group" aria-label="More pitchline screenshots">
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/pitchline-shape.webp?v=20261128" data-cap="Shape: a drawn lift curve, with host sync and pitch controls" data-alt="pitchline's Shape view with a drawn lift curve."><img src="img/pitchline-shape.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-clip.webp?v=20261128" data-cap="Clip: detected pitch, correction and the note regions" data-alt="pitchline's Clip view with detected and corrected vocal pitch traces."><img src="img/pitchline-clip.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-polyphonic.webp?v=20261128" data-cap="Polyphonic shift: a whole clip down five semitones" data-alt="pitchline's polyphonic shift view with a clip waveform and a five semitone transposition."><img src="img/pitchline-polyphonic.webp?v=20261128" alt="" loading="lazy"></button>
+          </div>
+        </figure>
+      </article>
       <!-- ===== sightline ===== -->
       <article class="stage" id="sightline" role="tabpanel" aria-labelledby="tab-sightline" tabindex="-1" style="--c:var(--sightline)">
         <div class="stage-text">
@@ -305,60 +406,6 @@
         </figure>
       </article>
 
-      <!-- ===== breathline ===== -->
-      <article class="stage" id="breathline" role="tabpanel" aria-labelledby="tab-breathline" tabindex="-1" style="--c:var(--breathline)">
-        <div class="stage-text">
-          <header class="stage-head">
-            <svg class="stage-mark"><use href="#mark-breathline"/></svg>
-            <h2>breathline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">inhale control + de-essing <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
-          </header>
-          <p class="stage-lede">Tame breaths and harsh sibilance with two independently switchable stages.
-            <b>Inhale</b> finds breaths and rides their volume down; <b>Exhale</b> softens sharp S sounds with
-            a stereo-linked de-esser. Use either stage on its own or both together, then flip <b>Listen</b>
-            to Removed to hear what they took out.</p>
-          <div class="groups">
-            <div class="group">
-              <h3>Inhale</h3>
-              <ul><li>Reduction, Tolerance and Smooth</li><li>One switch: only between phrases</li></ul>
-            </div>
-            <div class="group">
-              <h3>Exhale</h3>
-              <ul><li>De-ess sets the maximum high-frequency reduction</li><li>Stereo-linked processing keeps the stereo image intact</li></ul>
-            </div>
-            <div class="group">
-              <h3>Listen</h3>
-              <ul><li>Result, Removed or Original</li><li>Removed lets you hear what both stages take out</li></ul>
-            </div>
-            <div class="group">
-              <h3>Inhale map</h3>
-              <ul><li>The last six seconds, every breath it found marked in amber</li><li>Tracks Inhale detection and gain reduction</li></ul>
-            </div>
-          </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/breathline#macos">breathline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 only (.zip)</a>
-            <a class="btn" href="https://github.com/invot/breathline" aria-label="breathline on GitHub">GitHub</a>
-            <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
-          </div>
-          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
-        </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/breathline-result.webp?v=20261128" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="lazy"></div>
-          <figcaption>Result: the vocal with its inhales ridden down</figcaption>
-          <div class="thumbs" role="group" aria-label="More breathline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/breathline-result.webp?v=20261128" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/breathline-removed.webp?v=20261128" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
-      </article>
-
       <!-- ===== timeline ===== -->
       <article class="stage" id="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" style="--c:var(--timeline)">
         <div class="stage-text">
@@ -408,108 +455,61 @@
         </figure>
       </article>
 
-      <!-- ===== glitchline ===== -->
-      <article class="stage" id="glitchline" role="tabpanel" aria-labelledby="tab-glitchline" tabindex="-1" style="--c:var(--glitchline)">
+      <!-- ===== voxline ===== -->
+      <article class="stage" id="voxline" role="tabpanel" aria-labelledby="tab-voxline" tabindex="-1" style="--c:var(--voxline)">
         <div class="stage-text">
           <header class="stage-head">
-            <svg class="stage-mark"><use href="#mark-glitchline"/></svg>
-            <h2>glitchline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">distortion + damage <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
+            <svg class="stage-mark"><use href="#mark-voxline"/></svg>
+            <h2>voxline <span class="pill beta">BETA</span></h2>
+            <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
           </header>
-          <p class="stage-lede">Four ways to break a sound on purpose: drive it, crush it, fold it, or corrupt it.
-            Pick a circuit, turn one knob, and the live trace shows what the damage is doing. It reports zero latency,
-            so it sits in a session like any other insert.</p>
+          <p class="stage-lede">A whole vocal chain on one page: pitch correction, EQ, de-esser, two compressors,
+            drive, chorus, delay, reverb, stereo width and a limiter. Every stage is a tile with an on/off switch and
+            the one knob that matters. Click a tile to open every control it has.</p>
           <div class="groups">
             <div class="group">
-              <h3>Drive</h3>
-              <ul><li>Soft, hard and fuzz characters</li><li>DC removed after asymmetric distortion</li></ul>
+              <h3>The chain</h3>
+              <p class="flow">Pitch › EQ › De-ess › Comp › Drive › Chorus › Delay › Reverb › Stereo › Output</p>
             </div>
             <div class="group">
-              <h3>Crush</h3>
-              <ul><li>Bit depth and sample rate, held on purpose</li><li>From light grit to full digital collapse</li></ul>
+              <h3>Seven macros</h3>
+              <ul><li>Tune, Tone, Press, Grit, Space, Width, Level</li><li>One knob each, moving a whole stage</li></ul>
             </div>
             <div class="group">
-              <h3>Fold + Corrupt</h3>
-              <ul><li>Wavefolding with an asymmetry control</li><li>Stereo-linked digital bit errors</li></ul>
+              <h3>15 presets</h3>
+              <ul><li>Close / Intimate to Grand / Stadium</li><li>Robotic, Telephone, Grunge, Ad-libs…</li></ul>
             </div>
             <div class="group">
-              <h3>The rest</h3>
-              <ul><li>Seven presets, tone, mix and output trim</li><li>Resizable window, host automation, session recall</li></ul>
+              <h3>Throw</h3>
+              <ul><li>Hold it to spike the delay send on the last word</li></ul>
             </div>
           </div>
           <aside class="mac-alert" aria-label="macOS support">
             <span class="mac-badge">macOS · experimental</span>
             <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/glitchline#macos">glitchline readme → macOS</a>.</p>
+              The steps are in the <a href="https://github.com/invot/voxline#macos">voxline readme → macOS</a>.</p>
           </aside>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-windows-x64-setup.exe" data-download="glitchline">
+            <a class="btn primary" href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline">
               <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline">VST3 only (.zip)</a>
-            <a class="btn" href="https://github.com/invot/glitchline" aria-label="glitchline on GitHub">GitHub</a>
-            <a class="btn donate" data-donate="glitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
+            <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
+            <a class="btn" href="https://github.com/invot/voxline" aria-label="voxline on GitHub">GitHub</a>
+            <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
-          <div class="shot-frame"><img src="img/glitchline.png?v=20261128" width="1040" height="720" alt="glitchline: Drive, Crush, Fold and Corrupt circuit tiles above the Tone, Mix and Output controls, with a live output trace." loading="lazy"></div>
-          <figcaption>The four circuits, with the live output trace</figcaption>
+          <div class="shot-frame"><img src="img/voxline-eq.webp?v=20261128" width="1180" height="780" alt="voxline with the EQ stage open on the Close / Intimate preset: ten stage tiles across the top, EQ controls and a response curve below." loading="lazy"></div>
+          <figcaption>EQ on <em>Close / Intimate</em></figcaption>
+          <div class="thumbs" role="group" aria-label="More voxline screenshots">
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/voxline-eq.webp?v=20261128" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-reverb.webp?v=20261128" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-comp.webp?v=20261128" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp?v=20261128" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-pitch.webp?v=20261128" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp?v=20261128" alt="" loading="lazy"></button>
+          </div>
         </figure>
       </article>
 
-      <!-- ===== pitchline ===== -->
-      <article class="stage" id="pitchline" role="tabpanel" aria-labelledby="tab-pitchline" tabindex="-1" style="--c:var(--pitchline)">
-        <div class="stage-text">
-          <header class="stage-head">
-            <svg class="stage-mark"><use href="#mark-pitchline"/></svg>
-            <h2>pitchline <span class="pill beta">BETA</span></h2>
-            <p class="stage-tag">pitch shift + clip tuning <i>·</i> VST3 + standalone <i>·</i> Windows <i>·</i> macOS experimental, from source</p>
-          </header>
-          <p class="stage-lede"><b>Shape</b> draws pitch changes over live audio. <b>Clip</b> detects the pitch of an imported
-            vocal and tunes it, or transposes a whole recording at once. Two views, one page: play the curve, or fix a take
-            note by note.</p>
-          <div class="groups">
-            <div class="group">
-              <h3>Shape</h3>
-              <ul><li>Draw the bipolar curve, or load Flat, Lift, Glide, Octave step or Vibrato</li><li>Host sync, free-running Hertz or MIDI restart; One shot holds the last point</li></ul>
-            </div>
-            <div class="group">
-              <h3>Clip</h3>
-              <ul><li>Import WAV, AIFF, FLAC or Ogg up to three minutes</li><li>Detected pitch in grey, correction in white; drag, split or mute notes</li><li>Export a new 24-bit WAV at the source sample rate</li></ul>
-            </div>
-            <div class="group">
-              <h3>Tuning</h3>
-              <ul><li>Chromatic, major or minor, in the key you choose</li><li>Center, Variance and Edge rounding shape the correction</li></ul>
-            </div>
-            <div class="group">
-              <h3>Shift</h3>
-              <ul><li>Polyphonic shift for chords and full mixes, up to two octaves</li><li>Spectral or Grain, with formant controls and ±24 semitones</li></ul>
-            </div>
-          </div>
-          <aside class="mac-alert" aria-label="macOS support">
-            <span class="mac-badge">macOS · experimental</span>
-            <p>macOS support is experimental: there is no macOS download yet, so you build it yourself on your own Mac.
-              The steps are in the <a href="https://github.com/invot/pitchline#macos">pitchline readme → macOS</a>.</p>
-          </aside>
-          <div class="actions">
-            <a class="btn primary" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline">
-              <svg><use href="#i-down"/></svg>Download installer</a>
-            <a class="btn" href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline">VST3 only (.zip)</a>
-            <a class="btn" href="https://github.com/invot/pitchline" aria-label="pitchline on GitHub">GitHub</a>
-            <a class="btn donate" data-donate="pitchline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
-          </div>
-          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
-        </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/pitchline-shape.webp?v=20261128" width="1172" height="724" alt="pitchline's Shape view: a drawn lift curve across the cycle, with host sync, pitch controls and the mode buttons." loading="lazy"></div>
-          <figcaption>Shape: a drawn lift curve</figcaption>
-          <div class="thumbs" role="group" aria-label="More pitchline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/pitchline-shape.webp?v=20261128" data-cap="Shape: a drawn lift curve, with host sync and pitch controls" data-alt="pitchline's Shape view with a drawn lift curve."><img src="img/pitchline-shape.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-clip.webp?v=20261128" data-cap="Clip: detected pitch, correction and the note regions" data-alt="pitchline's Clip view with detected and corrected vocal pitch traces."><img src="img/pitchline-clip.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-polyphonic.webp?v=20261128" data-cap="Polyphonic shift: a whole clip down five semitones" data-alt="pitchline's polyphonic shift view with a clip waveform and a five semitone transposition."><img src="img/pitchline-polyphonic.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
-      </article>
     </section>
 
     <!-- ===== The suite ===== -->
@@ -520,7 +520,7 @@
           <div><p class="label">ioline suite</p><span class="suite-format">Seven plugins · Windows x64 · VST3</span></div>
         </div>
         <h2 id="suite-title">Every line.<br>One download.</h2>
-        <p>Get voxline, humline, sightline, breathline, timeline, glitchline and pitchline together.
+        <p>Get breathline, glitchline, humline, pitchline, sightline, timeline and voxline together.
           One installer puts all seven VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
         <div class="actions suite-downloads">
           <a class="btn primary suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
@@ -535,44 +535,12 @@
       <div class="suite-list">
         <p class="label">Or pick individual plugins <span class="beta-inline">All plugins in beta</span></p>
         <ul class="rows">
-          <li class="row" style="--c:var(--voxline)">
-            <svg class="row-mark"><use href="#mark-voxline"/></svg>
-            <span class="row-name">voxline<small>Shape your vocals with a complete effects chain.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline VST3 zip">VST3</a>
-            </span>
-          </li>
-          <li class="row" style="--c:var(--humline)">
-            <svg class="row-mark"><use href="#mark-humline"/></svg>
-            <span class="row-name">humline<small>Turn singing and beatboxing into MIDI.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline VST3 zip">VST3</a>
-            </span>
-          </li>
-          <li class="row" style="--c:var(--sightline)">
-            <svg class="row-mark"><use href="#mark-sightline"/></svg>
-            <span class="row-name">sightline<small>Play MIDI with hand gestures and a webcam.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
-            </span>
-          </li>
           <li class="row" style="--c:var(--breathline)">
             <svg class="row-mark"><use href="#mark-breathline"/></svg>
             <span class="row-name">breathline<small>Reduce breaths and soften harsh sibilance.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-Setup-Windows.exe" data-download="breathline" aria-label="breathline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline" aria-label="breathline VST3 zip">VST3</a>
-            </span>
-          </li>
-          <li class="row" style="--c:var(--timeline)">
-            <svg class="row-mark"><use href="#mark-timeline"/></svg>
-            <span class="row-name">timeline<small>Warp audio timing with a curve you draw.</small></span>
-            <span class="row-links">
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
-              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
             </span>
           </li>
           <li class="row" style="--c:var(--glitchline)">
@@ -583,12 +551,44 @@
               <a href="https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip" data-download="glitchline" aria-label="glitchline VST3 zip">VST3</a>
             </span>
           </li>
+          <li class="row" style="--c:var(--humline)">
+            <svg class="row-mark"><use href="#mark-humline"/></svg>
+            <span class="row-name">humline<small>Turn singing and beatboxing into MIDI.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/humline/releases/download/latest/Humline-Setup-Windows.exe" data-download="humline" aria-label="humline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline" aria-label="humline VST3 zip">VST3</a>
+            </span>
+          </li>
           <li class="row" style="--c:var(--pitchline)">
             <svg class="row-mark"><use href="#mark-pitchline"/></svg>
             <span class="row-name">pitchline<small>Draw pitch changes or tune a whole audio clip.</small></span>
             <span class="row-links">
               <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-windows-x64-setup.exe" data-download="pitchline" aria-label="pitchline installer"><svg><use href="#i-down"/></svg>Installer</a>
               <a href="https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" data-download="pitchline" aria-label="pitchline VST3 zip">VST3</a>
+            </span>
+          </li>
+          <li class="row" style="--c:var(--sightline)">
+            <svg class="row-mark"><use href="#mark-sightline"/></svg>
+            <span class="row-name">sightline<small>Play MIDI with hand gestures and a webcam.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-Setup-Windows.exe" data-download="sightline" aria-label="sightline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline" aria-label="sightline VST3 zip">VST3</a>
+            </span>
+          </li>
+          <li class="row" style="--c:var(--timeline)">
+            <svg class="row-mark"><use href="#mark-timeline"/></svg>
+            <span class="row-name">timeline<small>Warp audio timing with a curve you draw.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-windows-x64-setup.exe" data-download="timeline" aria-label="timeline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" data-download="timeline" aria-label="timeline VST3 zip">VST3</a>
+            </span>
+          </li>
+          <li class="row" style="--c:var(--voxline)">
+            <svg class="row-mark"><use href="#mark-voxline"/></svg>
+            <span class="row-name">voxline<small>Shape your vocals with a complete effects chain.</small></span>
+            <span class="row-links">
+              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-Setup-Windows.exe" data-download="voxline" aria-label="voxline installer"><svg><use href="#i-down"/></svg>Installer</a>
+              <a href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline" aria-label="voxline VST3 zip">VST3</a>
             </span>
           </li>
         </ul>
@@ -636,13 +636,13 @@
           steps to compile its VST3 and standalone apps on your own Mac from the same source.</p>
         <p>macOS support is experimental. These are local builds, unsigned, not notarised and not part of the Windows
           installers, and you build them yourself. Every plugin's README has a macOS section with the steps:
-          <a href="https://github.com/invot/voxline#macos">voxline</a>,
-          <a href="https://github.com/invot/humline#macos">humline</a>,
-          <a href="https://github.com/invot/sightline#macos">sightline</a>,
           <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a>,
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a> and
-          <a href="https://github.com/invot/pitchline#macos">pitchline</a>. The timeline walkthrough below shows how
+          <a href="https://github.com/invot/glitchline#macos">glitchline</a>,
+          <a href="https://github.com/invot/humline#macos">humline</a>,
+          <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
+          <a href="https://github.com/invot/sightline#macos">sightline</a>,
+          <a href="https://github.com/invot/timeline#macos">timeline</a> and
+          <a href="https://github.com/invot/voxline#macos">voxline</a>. The timeline walkthrough below shows how
           one of them goes.</p>
         <p class="build-note">The walkthrough needs macOS 11 or newer, the Xcode command-line tools and CMake 3.22 or
           later; each plugin's README lists its own requirements.</p>
@@ -691,13 +691,13 @@ bash build-macos.sh</code></pre>
           standalone application that runs on its own without a host.</p>
         <p>Published downloads are Windows builds. macOS support is experimental: there are no macOS downloads yet, so
           every plugin has to be built from source on your own Mac. Each plugin's README carries the steps in its macOS
-          section — <a href="https://github.com/invot/voxline#macos">voxline</a>,
+          section — <a href="https://github.com/invot/breathline#macos">breathline</a>,
+          <a href="https://github.com/invot/glitchline#macos">glitchline</a>,
           <a href="https://github.com/invot/humline#macos">humline</a>,
+          <a href="https://github.com/invot/pitchline#macos">pitchline</a>,
           <a href="https://github.com/invot/sightline#macos">sightline</a>,
-          <a href="https://github.com/invot/breathline#macos">breathline</a>,
-          <a href="https://github.com/invot/timeline#macos">timeline</a>,
-          <a href="https://github.com/invot/glitchline#macos">glitchline</a> and
-          <a href="https://github.com/invot/pitchline#macos">pitchline</a> — and the note under each plugin's
+          <a href="https://github.com/invot/timeline#macos">timeline</a> and
+          <a href="https://github.com/invot/voxline#macos">voxline</a> — and the note under each plugin's
           features links straight to it. This page also has <a href="#macos">a walkthrough</a>. Linux builds are not
           available.</p>
       </details>
@@ -749,25 +749,25 @@ bash build-macos.sh</code></pre>
       </details>
       <details>
         <summary>Is the source code available?</summary>
-        <p>Yes. The source code for <a href="https://github.com/invot/voxline">voxline</a>,
+        <p>Yes. The source code for <a href="https://github.com/invot/breathline">breathline</a>,
           <a href="https://github.com/invot/humline">humline</a>,
           <a href="https://github.com/invot/sightline">sightline</a> and
-          <a href="https://github.com/invot/breathline">breathline</a> is published on GitHub under the GNU Affero
+          <a href="https://github.com/invot/voxline">voxline</a> is published on GitHub under the GNU Affero
           General Public License, version 3. The source code for
-          <a href="https://github.com/invot/timeline">timeline</a>,
-          <a href="https://github.com/invot/glitchline">glitchline</a> and
-          <a href="https://github.com/invot/pitchline">pitchline</a> is published on GitHub as well.</p>
+          <a href="https://github.com/invot/glitchline">glitchline</a>,
+          <a href="https://github.com/invot/pitchline">pitchline</a> and
+          <a href="https://github.com/invot/timeline">timeline</a> is published on GitHub as well.</p>
       </details>
       <details>
         <summary>Where do I ask for a new feature?</summary>
         <p>Feature requests are handled on GitHub: open an issue on the repository for the plugin you mean, which is
-          <a href="https://github.com/invot/voxline">voxline</a>,
-          <a href="https://github.com/invot/humline">humline</a>,
-          <a href="https://github.com/invot/sightline">sightline</a>,
           <a href="https://github.com/invot/breathline">breathline</a>,
-          <a href="https://github.com/invot/timeline">timeline</a>,
-          <a href="https://github.com/invot/glitchline">glitchline</a> or
-          <a href="https://github.com/invot/pitchline">pitchline</a>. If it covers several plugins, open an issue on
+          <a href="https://github.com/invot/glitchline">glitchline</a>,
+          <a href="https://github.com/invot/humline">humline</a>,
+          <a href="https://github.com/invot/pitchline">pitchline</a>,
+          <a href="https://github.com/invot/sightline">sightline</a>,
+          <a href="https://github.com/invot/timeline">timeline</a> or
+          <a href="https://github.com/invot/voxline">voxline</a>. If it covers several plugins, open an issue on
           any one of them.</p>
         <p>Describe what you are trying to do and how you work around it today. Knowing the problem is more useful than
           a preferred implementation.</p>

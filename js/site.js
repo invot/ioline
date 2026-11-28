@@ -154,7 +154,7 @@ const DONATE = {
     const jump = () => toPlugins("instant");
     if (document.readyState === "complete") jump(); else window.addEventListener("load", jump, { once: true });
   } else {
-    select("voxline", { push: false });
+    select("breathline", { push: false });
   }
   window.addEventListener("hashchange", fromHash);
 
