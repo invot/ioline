@@ -1,5 +1,5 @@
 /* The hero tunnel: a cuboid warptunnel behind the hero copy.
-   Rings of alternating quads stream toward the camera, after the idea in
+   Rings of alternating circles stream toward the camera, after the idea in
    Niklas Knaack's warptunnel pen, redrawn on a 2D canvas. It is driven by a
    fake track rather than by audio, so it moves like a music visualiser without
    ever playing a sound, and it never listens to the pointer: no mouse, no
@@ -14,7 +14,7 @@
 
   /* World units. Rings run from Z_FAR down to Z_NEAR in front of the camera and
      then wrap back to the far end, so the spacing never changes. */
-  const RINGS = 30;
+  const RINGS = 46;
   const SEGMENTS = 56;
   const Z_NEAR = 54;
   const Z_FAR = 980;
@@ -33,18 +33,47 @@
   const BANDS = 32;
   const bands = new Float32Array(BANDS);
 
+  /* A small deterministic generator, so every ring draws the same odd
+     personality on every load and every redraw instead of re-rolling. */
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* The same stable 0..1 hash per ring/circle pair: a circle's nudge and size
+     are constant for its whole life, so the unevenness flows instead of
+     flickering between frames. */
+  const hash = (n) => {
+    const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+
   /* Every ring keeps its own band and phase for good: taking them from the
      draw order instead made rings twitch whenever the queue resorted. */
+  const rand = rng(0x9e3779b9);
   const rings = [];
   for (let i = 0; i < RINGS; i++) {
     rings.push({
       z: Z_NEAR + i * SPACING,
-      // Alternate rings draw the other half of their segments and sit half a
-      // segment around, which is what gives the tube its cuboid lattice.
-      side: i % 2,
-      spin: (i % 2) * 0.5 * (TAU / SEGMENTS),
-      band: (i * 5) % BANDS,
       seed: i,
+      // Alternate rings draw the other half of their segments, and each ring
+      // takes its own rotation so the lattice never lines up into stripes.
+      side: i % 2,
+      spin: rand() * TAU,
+      /* Each ring stays tuned to one band for good, so a loud kick swells the
+         same rings every time instead of re-rolling which peak belongs where. */
+      band: Math.floor(rand() * BANDS),
+      // Size, lobe count, phase and roughness are drawn once per ring: no two
+      // hoops are the same shape, and each keeps that shape as it streams.
+      bias: 1 + (rand() - 0.5) * 0.26,
+      lobes: 2 + Math.floor(rand() * 4),
+      phase: rand() * TAU,
+      rough: 0.03 + rand() * 0.09,
     });
   }
 
@@ -61,6 +90,7 @@
   let cy = 0;
   let t = 0;
   let level = 0;
+  let flow = SPEED;
   let raf = 0;
   let last = 0;
 
@@ -86,8 +116,8 @@
 
   function listen(dt) {
     const beat = t / BEAT;
-    const kick = Math.pow(Math.max(0, 1 - (beat % 1)), 4) * (beat % 4 < 2 ? 1 : 0.7);
-    const hat = Math.pow(Math.max(0, 1 - ((beat * 2) % 1)), 10);
+    const kick = Math.pow(Math.max(0, 1 - (beat % 1)), 3) * (beat % 4 < 2 ? 1 : 0.7);
+    const hat = Math.pow(Math.max(0, 1 - ((beat * 2) % 1)), 8);
     const swell = 0.5 + 0.5 * Math.sin((beat / 4) * TAU);
     const centre = 0.28 + 0.2 * Math.sin((beat / 8) * TAU);
     const melody = 0.55 + 0.45 * Math.sin((beat / 2) * TAU);
@@ -102,10 +132,14 @@
         1,
         0.1 + kick * low * 1.05 + hat * air * 0.55 + mid * melody * 0.7 + swell * 0.06
       );
-      bands[b] += (target - bands[b]) * Math.min(1, dt * (target > bands[b] ? 18 : 4));
+      // Softer attack and a longer release than an analyser: the old values
+      // snapped on every transient, which read as the tube twitching.
+      /* Fast enough to answer a kick, slow enough that the hoop swells over
+         a handful of frames instead of snapping in one. */
+      bands[b] += (target - bands[b]) * Math.min(1, dt * (target > bands[b] ? 12 : 2.8));
       sum += bands[b];
     }
-    level += (sum / BANDS - level) * Math.min(1, dt * 6);
+    level += (sum / BANDS - level) * Math.min(1, dt * 2);
   }
 
   function tint(p) {
@@ -128,7 +162,12 @@
     // Painter's order: farthest rings first, so the near ones sit over them.
     const queue = rings.slice().sort((a, b) => b.z - a.z);
     const step = TAU / SEGMENTS;
-    const glow = 0.55 + level * 1.1;
+    const glow = 0.7 + level * 0.45;
+
+    // Circles are stroked, so round joins keep the arcs clean at any width.
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
 
     for (let k = 0; k < queue.length; k++) {
       const ring = queue[k];
@@ -142,36 +181,48 @@
          Without the near fade each ring vanished in one frame, at its biggest,
          which read as a constant twitch. */
       const fade = smooth(0.03, 0.16, near) * (1 - smooth(0.78, 0.99, near));
-      const alpha = Math.pow(near, 1.2) * glow * fade * 0.55;
+      /* This ring's band decides how it reads: louder grows the hoop, thickens
+         it and pales it toward white; the smoothed band values are what keep
+         that swell an ease rather than a twitch. */
+      const energy = bands[ring.band];
+      const alpha = Math.pow(near, 1.2) * glow * fade * (0.05 + energy * 0.34);
       if (alpha < 0.008) continue;
 
       // The colour travels along the tunnel and turns over slowly.
       const colour = tint(0.5 + 0.5 * Math.sin(t * 0.3 - near * 3.4));
-      ctx.fillStyle =
-        "rgba(" + colour[0] + ", " + colour[1] + ", " + colour[2] + ", " + alpha.toFixed(3) + ")";
+      const lift = energy * 0.5;
+      ctx.strokeStyle =
+        "rgba(" +
+        Math.round(colour[0] + (238 - colour[0]) * lift) + ", " +
+        Math.round(colour[1] + (246 - colour[1]) * lift) + ", " +
+        Math.round(colour[2] + (255 - colour[2]) * lift) + ", " +
+        alpha.toFixed(3) + ")";
 
-      // This ring's width follows its own band, so the tube swells in waves.
-      const pulse = 1 + (bands[ring.band] - 0.25) * 0.5;
-      const base = ring.spin + t * 0.06;
+      const base = ring.spin + t * 0.05;
+      const avgR = RADIUS * (1 + (energy - 0.15) * 0.55) * ring.bias;
 
-      // One path per ring: every drawn segment is its own rib of the lattice.
+      /* Rings sit between z0 and z1, so their circles are placed at the middle
+         depth and sized by the gap: small and tight far away, wide up close. */
+      const sm = FOV / (z0 + SPACING * 0.5);
+      ctx.lineWidth = Math.max(0.7, Math.min(3, avgR * (s0 - s1) * 0.1));
+
+      // One path per ring: every drawn segment is its own circle.
       ctx.beginPath();
       for (let i = 0; i < SEGMENTS; i++) {
         if (i % 2 !== ring.side) continue;
-        const a0 = i * step + base;
-        const a1 = a0 + step;
-        const r = RADIUS * pulse * (0.9 + bands[(ring.seed + i * 3) % BANDS] * 0.34);
-        const c0 = Math.cos(a0);
-        const n0 = Math.sin(a0);
-        const c1 = Math.cos(a1);
-        const n1 = Math.sin(a1);
-        ctx.moveTo(cx + c0 * r * s0, cy + n0 * r * s0);
-        ctx.lineTo(cx + c1 * r * s0, cy + n1 * r * s0);
-        ctx.lineTo(cx + c1 * r * s1, cy + n1 * r * s1);
-        ctx.lineTo(cx + c0 * r * s1, cy + n0 * r * s1);
-        ctx.closePath();
+        /* Its own angle nudge, its ring's own lobe count and roughness, and
+           its own size: the wall is lopsided, but always in the same way. */
+        const a =
+          i * step + step * 0.5 + base + (hash(ring.seed * 53 + i * 7) - 0.5) * step * 0.8;
+        const shape = 1 + Math.sin(a * ring.lobes + ring.phase + z0 * 0.015 + t * 0.4) * ring.rough;
+        const r = avgR * shape * (0.9 + hash(ring.seed * 97 + i) * 0.2);
+        const rad = Math.max(0.6, r * (s0 - s1) * 0.5);
+        const x = cx + Math.cos(a) * r * sm;
+        const y = cy + Math.sin(a) * r * sm;
+        ctx.moveTo(x + rad, y);
+        ctx.arc(x, y, rad, 0, TAU);
       }
-      ctx.fill();
+      ctx.stroke();
     }
   }
 
@@ -183,10 +234,14 @@
 
     listen(dt);
 
-    const speed = SPEED * (0.85 + level * 0.9);
+    /* The track lifts the speed on the kick, but the change is eased in over
+       about half a second: following the beat directly made the whole tube
+       lurch forward on every beat. */
+    const speed = SPEED * (0.9 + level * 0.3);
+    flow += (speed - flow) * Math.min(1, dt * 1.2);
     for (let i = 0; i < rings.length; i++) {
       const ring = rings[i];
-      ring.z -= speed * dt;
+      ring.z -= flow * dt;
       if (ring.z < Z_NEAR) ring.z += Z_FAR - Z_NEAR;
     }
 

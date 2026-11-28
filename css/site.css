@@ -302,10 +302,13 @@ h1 span { color: var(--suite); }
 @keyframes stage-enter { from { opacity: 0; transform: translateY(16px); } }
 /* The mark sits on the name's row, so it centers on the name itself rather than
    on the name plus a tagline that may wrap. */
-.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; margin-bottom: 18px; }
+.stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 14px; margin-bottom: 18px; }
 .stage-mark { grid-column: 1; grid-row: 1; width: 44px; height: 44px; flex: none; color: var(--c); }
 .stage h2 { grid-column: 2; grid-row: 1; margin: 0; font-size: clamp(32px, 3vw, 42px); line-height: 1.15; letter-spacing: -.025em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .stage-tag { grid-column: 2; grid-row: 2; margin: 6px 0 0; font-size: 12px; line-height: 1.8; color: var(--dim); }
+/* "View source" sits at the top right of the stage, level with the plugin name. */
+.btn.source-btn { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; min-height: 36px; padding-inline: 13px; font-size: 13px; color: var(--dim); }
+.btn.source-btn:hover { color: var(--text); border-color: var(--c); }
 .stage-lede { margin: 0 0 28px; font-size: 16px; color: #bec7c8; line-height: 1.8; text-wrap: pretty; }
 .stage .shot { margin: 0 0 26px; padding-top: 18px; border-top: 1px solid var(--stroke); }
 .stage-text { min-width: 0; }
@@ -657,6 +660,9 @@ h1 span { color: var(--suite); }
   .tile-mark { width: 30px; height: 30px; }
   .tile-description { font-size: 12.5px; }
   .stage { padding: 18px 15px 20px; }
+  /* The name and the button would crowd each other, so the button keeps only its mark. */
+  .btn.source-btn { padding-inline: 10px; }
+  .source-btn span { display: none; }
   .groups { grid-template-columns: minmax(0, 1fr); }
   .suite-downloads .btn { flex: 1 1 100%; }
   .suite { padding: 24px 20px; }
