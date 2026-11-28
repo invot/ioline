@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-downloads">
-  <script src="js/site.js?v=20261128-downloads" defer></script>
+  <link rel="stylesheet" href="css/site.css?v=20261128-shots">
+  <script src="js/site.js?v=20261128-tunnel" defer></script>
+  <script src="js/tunnel.js?v=20261128-tunnel" defer></script>
 </head>
 <body>
 
@@ -74,6 +75,9 @@
   <main>
 
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-tunnel" aria-hidden="true">
+        <canvas class="tunnel-canvas"></canvas>
+      </div>
       <div class="hero-copy">
       <h1 id="hero-title">Free, open-source,<br><span>powerful.</span></h1>
       <p class="lede">Eight free, open-source plugins for music production. Get VST3 plugins and standalone apps for Windows x64, and Audio Unit (AU) and VST3 builds for macOS.</p>
@@ -81,28 +85,6 @@
         <a class="btn primary rainbow" href="#suite"><svg class="button-suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>See downloads</a>
         <a class="btn ghost" href="#plugins">Explore the plugins</a>
       </div>
-      </div>
-      <div class="signal" aria-hidden="true">
-        <svg class="signal-art" viewBox="0 0 480 280" fill="none">
-          <defs>
-            <linearGradient id="signal-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="480" y2="0">
-              <stop stop-color="#4fd8c8" stop-opacity=".12"/>
-              <stop offset=".5" stop-color="#4fd8c8">
-                <animate attributeName="offset" values=".06;.94;.06" dur="5.5s" repeatCount="indefinite"/>
-              </stop>
-              <stop offset="1" stop-color="#4fd8c8" stop-opacity=".12"/>
-            </linearGradient>
-          </defs>
-          <path class="signal-grid" d="M0 70H480M0 140H480M0 210H480M80 0V280M160 0V280M240 0V280M320 0V280M400 0V280"/>
-          <path class="signal-ghost" d="M0 140H65C95 140 95 95 125 95S155 185 185 185 215 55 245 55 275 225 305 225 335 110 365 110 395 140 425 140H480"/>
-          <path class="signal-wave" pathLength="1" d="M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140">
-            <animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline"
-              keyTimes="0;.25;.5;.75;1"
-              keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"
-              values="M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140;M0 140C6.7 143 26.7 167 40 158C53.3 149 66.7 77.3 80 86C93.3 94.7 106.7 215.7 120 210C133.3 204.3 146.7 53 160 52C173.3 51 186.7 206 200 204C213.3 202 226.7 35.7 240 40C253.3 44.3 266.7 223.3 280 230C293.3 236.7 306.7 87.7 320 80C333.3 72.3 346.7 179 360 184C373.3 189 386.7 116 400 110C413.3 104 426.7 143 440 148C453.3 153 473.3 141.3 480 140;M0 140C6.7 136 26.7 106 40 116C53.3 126 66.7 204 80 200C93.3 196 106.7 89.3 120 92C133.3 94.7 146.7 222 160 216C173.3 210 186.7 54 200 56C213.3 58 226.7 230.7 240 228C253.3 225.3 266.7 43 280 40C293.3 37 306.7 202 320 210C333.3 218 346.7 94 360 88C373.3 82 386.7 168 400 174C413.3 180 426.7 129.7 440 124C453.3 118.3 473.3 137.3 480 140;M0 140C6.7 141.7 26.7 156.3 40 150C53.3 143.7 66.7 94 80 102C93.3 110 106.7 203.3 120 198C133.3 192.7 146.7 64.3 160 70C173.3 75.7 186.7 234 200 232C213.3 230 226.7 61 240 58C253.3 55 266.7 216.3 280 214C293.3 211.7 306.7 46.7 320 44C333.3 41.3 346.7 186 360 198C373.3 210 386.7 123.7 400 116C413.3 108.3 426.7 148 440 152C453.3 156 473.3 142 480 140;M0 140C6.7 138.7 26.7 124.3 40 132C53.3 139.7 66.7 195 80 186C93.3 177 106.7 71.7 120 78C133.3 84.3 146.7 229.7 160 224C173.3 218.3 186.7 41.7 200 44C213.3 46.3 226.7 234.3 240 238C253.3 241.7 266.7 73.7 280 66C293.3 58.3 306.7 186.3 320 192C333.3 197.7 346.7 104.3 360 100C373.3 95.7 386.7 161.3 400 166C413.3 170.7 426.7 132.3 440 128C453.3 123.7 473.3 138 480 140"/>
-          </path>
-          <line class="signal-scan" x1="0" y1="18" x2="0" y2="262"/>
-        </svg>
       </div>
     </section>
 
@@ -187,6 +169,14 @@
             <b>Inhale</b> finds breaths and rides their volume down; <b>Exhale</b> softens sharp S sounds with
             a stereo-linked de-esser. Use either stage on its own or both together, then flip <b>Listen</b>
             to Removed to hear what they took out.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/breathline-result.webp?v=20261128" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="eager"></div>
+            <figcaption>Result: the vocal with its inhales ridden down</figcaption>
+            <div class="thumbs" role="group" aria-label="More breathline screenshots">
+              <button aria-label="View screenshot" aria-pressed="true" data-src="img/breathline-result.webp?v=20261128" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/breathline-removed.webp?v=20261128" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp?v=20261128" alt="" loading="lazy"></button>
+            </div>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Inhale</h3>
@@ -224,14 +214,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/breathline-result.webp?v=20261128" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="eager"></div>
-          <figcaption>Result: the vocal with its inhales ridden down</figcaption>
-          <div class="thumbs" role="group" aria-label="More breathline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/breathline-result.webp?v=20261128" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/breathline-removed.webp?v=20261128" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
       </article>
 
       <!-- ===== glitchline ===== -->
@@ -245,6 +227,10 @@
           <p class="stage-lede">Four ways to break a sound on purpose: drive it, crush it, fold it, or corrupt it.
             Pick a circuit, turn one knob, and the live trace shows what the damage is doing. It reports zero latency,
             so it sits in a session like any other insert.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/glitchline.png?v=20261128" width="1040" height="720" alt="glitchline: Drive, Crush, Fold and Corrupt circuit tiles above the Tone, Mix and Output controls, with a live output trace." loading="lazy"></div>
+            <figcaption>The four circuits, with the live output trace</figcaption>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Drive</h3>
@@ -284,10 +270,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/glitchline.png?v=20261128" width="1040" height="720" alt="glitchline: Drive, Crush, Fold and Corrupt circuit tiles above the Tone, Mix and Output controls, with a live output trace." loading="lazy"></div>
-          <figcaption>The four circuits, with the live output trace</figcaption>
-        </figure>
       </article>
 
       <!-- ===== humline ===== -->
@@ -301,6 +283,16 @@
           <p class="stage-lede">Sing a melody or a bass line and it lands on the grid as notes, in the key you choose.
             Beatbox and it becomes drums. humline makes no sound of its own: it plays whatever synth or drum kit sits
             after it, and works out which one by listening.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/humline-play.webp?v=20261128" width="1180" height="740" alt="humline's Play page: trigger pads on the left, a twelve-note wheel with the key's notes lit, grid controls and a keyboard." loading="lazy"></div>
+            <figcaption>Play: the note wheel, trigger pads and keyboard</figcaption>
+            <div class="thumbs" role="group" aria-label="More humline screenshots">
+              <button aria-label="View screenshot" aria-pressed="true" data-src="img/humline-play.webp?v=20261128" data-cap="Play: the note wheel, trigger pads and keyboard" data-alt="humline's Play page."><img src="img/humline-play.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-train.webp?v=20261128" data-cap="Train: record takes for each pad and pick its drum" data-alt="humline's Train page."><img src="img/humline-train.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-key.webp?v=20261128" data-cap="Key: pick notes on the wheel, get suggested keys" data-alt="humline's Key page."><img src="img/humline-key.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-notes.webp?v=20261128" data-cap="Notes: the last take, ready to drag out as MIDI" data-alt="humline's Notes page."><img src="img/humline-notes.webp?v=20261128" alt="" loading="lazy"></button>
+            </div>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Voice › notes</h3>
@@ -340,16 +332,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/humline-play.webp?v=20261128" width="1180" height="740" alt="humline's Play page: trigger pads on the left, a twelve-note wheel with the key's notes lit, grid controls and a keyboard." loading="lazy"></div>
-          <figcaption>Play: the note wheel, trigger pads and keyboard</figcaption>
-          <div class="thumbs" role="group" aria-label="More humline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/humline-play.webp?v=20261128" data-cap="Play: the note wheel, trigger pads and keyboard" data-alt="humline's Play page."><img src="img/humline-play.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-train.webp?v=20261128" data-cap="Train: record takes for each pad and pick its drum" data-alt="humline's Train page."><img src="img/humline-train.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-key.webp?v=20261128" data-cap="Key: pick notes on the wheel, get suggested keys" data-alt="humline's Key page."><img src="img/humline-key.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-notes.webp?v=20261128" data-cap="Notes: the last take, ready to drag out as MIDI" data-alt="humline's Notes page."><img src="img/humline-notes.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
       </article>
 
       <!-- ===== pitchline ===== -->
@@ -363,6 +345,15 @@
           <p class="stage-lede">Edits pitch in recorded audio. <b>Shape</b> draws a pitch curve cycle by cycle; <b>Clip</b>
             detects the pitch of an imported vocal and tunes it note by note, or transposes a whole recording at once. Two
             views, one page: draw the curve, or fix a take.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/pitchline-shape.webp?v=20261128" width="1172" height="724" alt="pitchline's Shape view: a drawn lift curve across the cycle, with host sync, pitch controls and the mode buttons." loading="lazy"></div>
+            <figcaption>Shape: a drawn lift curve</figcaption>
+            <div class="thumbs" role="group" aria-label="More pitchline screenshots">
+              <button aria-label="View screenshot" aria-pressed="true" data-src="img/pitchline-shape.webp?v=20261128" data-cap="Shape: a drawn lift curve, with host sync and pitch controls" data-alt="pitchline's Shape view with a drawn lift curve."><img src="img/pitchline-shape.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-clip.webp?v=20261128" data-cap="Clip: detected pitch, correction and the note regions" data-alt="pitchline's Clip view with detected and corrected vocal pitch traces."><img src="img/pitchline-clip.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-polyphonic.webp?v=20261128" data-cap="Polyphonic shift: a whole clip down five semitones" data-alt="pitchline's polyphonic shift view with a clip waveform and a five semitone transposition."><img src="img/pitchline-polyphonic.webp?v=20261128" alt="" loading="lazy"></button>
+            </div>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Shape</h3>
@@ -402,15 +393,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/pitchline-shape.webp?v=20261128" width="1172" height="724" alt="pitchline's Shape view: a drawn lift curve across the cycle, with host sync, pitch controls and the mode buttons." loading="lazy"></div>
-          <figcaption>Shape: a drawn lift curve</figcaption>
-          <div class="thumbs" role="group" aria-label="More pitchline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/pitchline-shape.webp?v=20261128" data-cap="Shape: a drawn lift curve, with host sync and pitch controls" data-alt="pitchline's Shape view with a drawn lift curve."><img src="img/pitchline-shape.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-clip.webp?v=20261128" data-cap="Clip: detected pitch, correction and the note regions" data-alt="pitchline's Clip view with detected and corrected vocal pitch traces."><img src="img/pitchline-clip.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/pitchline-polyphonic.webp?v=20261128" data-cap="Polyphonic shift: a whole clip down five semitones" data-alt="pitchline's polyphonic shift view with a clip waveform and a five semitone transposition."><img src="img/pitchline-polyphonic.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
       </article>
       <!-- ===== sightline ===== -->
       <article class="stage" id="sightline" role="tabpanel" aria-labelledby="tab-sightline" tabindex="-1" style="--c:var(--sightline); --o:10">
@@ -423,6 +405,16 @@
           <p class="stage-lede">Your webcam is the controller. Move a hand onto one of the targets down either side of
             the picture and the instrument on your track plays that note. Hands are read on your own machine, and nothing
             is recorded or sent anywhere.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/sightline-play.webp?v=20261128" width="1180" height="780" alt="sightline's Play page: a webcam picture of a player with both hands raised, with a column of note targets down each side." loading="lazy"></div>
+            <figcaption>Play, with the Keys overlay</figcaption>
+            <div class="thumbs" role="group" aria-label="More sightline screenshots">
+              <button aria-label="View screenshot" aria-pressed="true" data-src="img/sightline-play.webp?v=20261128" data-cap="Play, with the Keys overlay" data-alt="sightline's Play page with the Keys overlay."><img src="img/sightline-play.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-drums.webp?v=20261128" data-cap="Play, with the Drums overlay" data-alt="sightline's Play page with the Drums overlay."><img src="img/sightline-drums.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-key.webp?v=20261128" data-cap="Key: key, scale, octave and what each rail plays" data-alt="sightline's Key page."><img src="img/sightline-key.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-setup.webp?v=20261128" data-cap="Setup: camera, feel and MIDI out" data-alt="sightline's Setup page."><img src="img/sightline-setup.webp?v=20261128" alt="" loading="lazy"></button>
+            </div>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Overlays</h3>
@@ -462,16 +454,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/sightline-play.webp?v=20261128" width="1180" height="780" alt="sightline's Play page: a webcam picture of a player with both hands raised, with a column of note targets down each side." loading="lazy"></div>
-          <figcaption>Play, with the Keys overlay</figcaption>
-          <div class="thumbs" role="group" aria-label="More sightline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/sightline-play.webp?v=20261128" data-cap="Play, with the Keys overlay" data-alt="sightline's Play page with the Keys overlay."><img src="img/sightline-play.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-drums.webp?v=20261128" data-cap="Play, with the Drums overlay" data-alt="sightline's Play page with the Drums overlay."><img src="img/sightline-drums.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-key.webp?v=20261128" data-cap="Key: key, scale, octave and what each rail plays" data-alt="sightline's Key page."><img src="img/sightline-key.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-setup.webp?v=20261128" data-cap="Setup: camera, feel and MIDI out" data-alt="sightline's Setup page."><img src="img/sightline-setup.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
       </article>
 
       <!-- ===== timeline ===== -->
@@ -485,6 +467,10 @@
           <p class="stage-lede">Draw how time moves. timeline delays your audio along a curve you draw across a cycle,
             from a sixteenth note up to four bars. A flat line lets audio pass straight through, a rising line slows
             it down, a full-cycle rise holds a moment in place, and a steeper rise plays it backwards.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/timeline-curve.webp?v=20261128" width="1180" height="740" alt="timeline: starting-point buttons and a cycle selector above a large time-curve graph with a rising line, and Depth, Mix, Smooth, Output and Free Tempo knobs below." loading="lazy"></div>
+            <figcaption>A rising time curve across one bar</figcaption>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>The curve</h3>
@@ -524,10 +510,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/timeline-curve.webp?v=20261128" width="1180" height="740" alt="timeline: starting-point buttons and a cycle selector above a large time-curve graph with a rising line, and Depth, Mix, Smooth, Output and Free Tempo knobs below." loading="lazy"></div>
-          <figcaption>A rising time curve across one bar</figcaption>
-        </figure>
       </article>
 
       <!-- ===== verline ===== -->
@@ -542,6 +524,10 @@
             plays it back backwards. <b>Time</b> sets the length of each reversed piece, <b>Feedback</b> folds the reversed
             echo back in for further repeats, and Mix and Output finish the sound. Three starting points: Subtle,
             Backwards and Infinite.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/verline.png?v=20261128" width="960" height="640" alt="verline on the Backwards starting point: a reverse trace of the wet signal above Time at 420 ms, Feedback at 45%, Mix at 60% and Output at -2.0 dB." loading="lazy"></div>
+            <figcaption>Backwards: Time, Feedback, Mix and Output</figcaption>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>Time</h3>
@@ -581,10 +567,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/verline.png?v=20261128" width="960" height="640" alt="verline on the Backwards starting point: a reverse trace of the wet signal above Time at 420 ms, Feedback at 45%, Mix at 60% and Output at -2.0 dB." loading="lazy"></div>
-          <figcaption>Backwards: Time, Feedback, Mix and Output</figcaption>
-        </figure>
       </article>
 
       <!-- ===== voxline ===== -->
@@ -598,6 +580,16 @@
           <p class="stage-lede">A whole vocal chain on one page: pitch correction, EQ, de-esser, two compressors,
             drive, chorus, delay, reverb, stereo width and a limiter. Every stage is a tile with an on/off switch and
             the one knob that matters. Click a tile to open every control it has.</p>
+          <figure class="shot">
+            <div class="shot-frame"><img src="img/voxline-eq.webp?v=20261128" width="1180" height="780" alt="voxline with the EQ stage open on the Close / Intimate preset: ten stage tiles across the top, EQ controls and a response curve below." loading="lazy"></div>
+            <figcaption>EQ on <em>Close / Intimate</em></figcaption>
+            <div class="thumbs" role="group" aria-label="More voxline screenshots">
+              <button aria-label="View screenshot" aria-pressed="true" data-src="img/voxline-eq.webp?v=20261128" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-reverb.webp?v=20261128" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-comp.webp?v=20261128" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp?v=20261128" alt="" loading="lazy"></button>
+              <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-pitch.webp?v=20261128" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp?v=20261128" alt="" loading="lazy"></button>
+            </div>
+          </figure>
           <div class="groups">
             <div class="group">
               <h3>The chain</h3>
@@ -635,16 +627,6 @@
           </div>
           <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
-        <figure class="shot">
-          <div class="shot-frame"><img src="img/voxline-eq.webp?v=20261128" width="1180" height="780" alt="voxline with the EQ stage open on the Close / Intimate preset: ten stage tiles across the top, EQ controls and a response curve below." loading="lazy"></div>
-          <figcaption>EQ on <em>Close / Intimate</em></figcaption>
-          <div class="thumbs" role="group" aria-label="More voxline screenshots">
-            <button aria-label="View screenshot" aria-pressed="true" data-src="img/voxline-eq.webp?v=20261128" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-reverb.webp?v=20261128" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-comp.webp?v=20261128" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp?v=20261128" alt="" loading="lazy"></button>
-            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-pitch.webp?v=20261128" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp?v=20261128" alt="" loading="lazy"></button>
-          </div>
-        </figure>
       </article>
       </div>
       </div>

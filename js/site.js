@@ -90,9 +90,6 @@ const DONATE = {
   pay.addEventListener("click", (e) => { if (e.target === pay) pay.close(); });
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // The hero wave morphs and its highlight sweeps through SMIL, which CSS's
-  // reduced-motion rules cannot switch off.
-  if (still) document.querySelector(".signal-art")?.pauseAnimations();
 
   /* ---------- tiles select a stage, like voxline's chain ---------- */
   const tabs = [...document.querySelectorAll('.tile[role="tab"]')];
