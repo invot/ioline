@@ -34,7 +34,7 @@
 --section-space: clamp(64px, 8vw, 104px);
 --header-height: 80px;
   --font: "Encode Sans Expanded", "Segoe UI", system-ui, sans-serif;
-  --headline: "Saira Semi Condensed", "Arial Narrow", sans-serif;
+  --headline: "Barlow Condensed", "Arial Narrow", sans-serif;
   --header-font: "Barlow Condensed", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }
