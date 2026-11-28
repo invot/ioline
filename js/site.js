@@ -27,7 +27,7 @@ const DONATE = {
 };
 
 (() => {
-  const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", timeline: "timeline", glitchline: "glitchline", suite: "the whole suite" };
+  const NAMES = { voxline: "voxline", humline: "humline", sightline: "sightline", breathline: "breathline", timeline: "timeline", glitchline: "glitchline", suite: "ioline suite" };
   const amountFor = (key) => (key === "suite" ? 15 : 2);
 
   /* Every way to pay for one plugin (or the suite). Each payment is tagged
@@ -38,7 +38,7 @@ const DONATE = {
       const u = new URL("https://venmo.com/" + encodeURIComponent(DONATE.venmo.replace(/^@/, "")));
       u.searchParams.set("txn", "pay");
       u.searchParams.set("amount", String(amountFor(key)));
-      u.searchParams.set("note", "ioline: " + (key === "suite" ? "whole suite" : key));
+      u.searchParams.set("note", "ioline: " + (key === "suite" ? "ioline suite" : key));
       out.push({ id: "venmo", url: u.toString() });
     }
     const base = key === "suite" ? DONATE.suite : DONATE.plugin;
@@ -170,7 +170,7 @@ const DONATE = {
   function showToast(key) {
     if (!wireDonate(toast.querySelector(".donate"), key)) return;
     const color = getComputedStyle(document.getElementById(key) || document.body).getPropertyValue("--c");
-    toast.style.setProperty("--c", color || "var(--teal)");
+    toast.style.setProperty("--c", color || "var(--suite)");
     toast.querySelector(".toast-msg").textContent =
       `Downloading ${NAMES[key]}. If it earns a spot in your sessions, a $${amountFor(key)} donation keeps the next one coming.`;
     toast.hidden = false;

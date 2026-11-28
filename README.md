@@ -46,9 +46,13 @@ builds ship. timeline and glitchline include versions in their asset filenames, 
 
 ## Look
 
-Colours come from the plugins' `Source/ui/Theme.h`. Headlines use Saira Semi Condensed;
-body text uses Gowun Dodum, loaded from Google Fonts with local fallback fonts. The logos
-are redrawn from each plugin's own paint code. All plugins are in beta and still
+The approved palette is green for voxline, orange for humline, purple for sightline,
+teal for breathline, blue for timeline and red for glitchline. Plugin colour tokens
+live in `css/site.css`; approved standalone SVGs live in `img/icons/` and the inline
+symbols in `index.html` use the same geometry. The ioline suite uses the io mark
+with a line through it (`img/suite.svg`, shared with the favicon). Headlines use
+Saira Semi Condensed; body text uses Gowun Dodum, loaded from Google Fonts with
+local fallback fonts. All plugins are in beta and still
 in the testing phase; this status appears above the selector, beside plugin
 downloads, in the suite download heading, and in the FAQ.
 
@@ -59,7 +63,7 @@ Windows VST3 plugins, a single Windows suite installer, and a macOS `.pkg` from
 locally compiled macOS builds. `build-bundle.ps1 -ZipOnly` needs only PowerShell;
 the default build also creates the installer using Inno Setup 6.3+.
 
-The suite section, navigation and hero use `img/suite.svg`. The two suite download
+The suite section and hero use `img/suite.svg`. The two suite download
 buttons use stable assets on this repository's latest GitHub release. Run the
 **Build ioline suite** workflow to build the packages; its optional publish input
 creates the release that makes those buttons live.
