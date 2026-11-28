@@ -423,23 +423,20 @@ h1 span { color: var(--suite); }
 .suite-main > p:not(.label) { margin: 0 0 24px; color: #c4c4ca; max-width: 460px; }
 .suite-btn { --c: var(--suite); }
 
+.suite-list-title { margin: 0 0 14px; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; }
 .programs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .program {
   --c: var(--voxline);
   display: flex; flex-direction: column;
-  padding: 14px 14px 15px;
-  background: var(--panel-soft);
-  border: 1px solid var(--stroke);
+  padding: 15px 15px 16px;
+  background: color-mix(in srgb, var(--c) 18%, var(--panel-soft));
+  border: 1px solid color-mix(in srgb, var(--c) 34%, var(--stroke));
   border-radius: 12px;
-  transition: background .2s, border-color .2s;
 }
-.program:hover { background: var(--panel-hi); border-color: color-mix(in srgb, var(--c) 50%, var(--stroke)); }
 .program-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
 .program-mark { width: 30px; height: 30px; flex: none; color: var(--c); }
 .program-name { font: 500 18px/1.2 var(--headline); letter-spacing: -.01em; }
-.program-desc { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--dim); text-wrap: pretty; }
-.program-download { margin-top: auto; min-height: 38px; }
-.program-download:hover { border-color: var(--c); }
+.program-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--dim); text-wrap: pretty; }
 
 /* ---------- how ---------- */
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
