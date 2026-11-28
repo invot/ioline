@@ -10,6 +10,9 @@
   <meta property="og:description" content="A vocal chain on one page, a hum that turns into MIDI, a webcam you play with your hands. Free for Windows, VST3 and standalone.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/site.js" defer></script>
 </head>
@@ -67,6 +70,7 @@
     <a class="brand" href="#top" aria-label="ioline home">
       <svg class="brand-mark"><use href="#mark-ioline"/></svg>
       <span class="brand-name">ioline</span>
+      <span class="brand-beta">BETA</span>
       <span class="brand-sub">plugin suite <i>·</i> vst3 + standalone <i>·</i> windows</span>
     </a>
     <div class="meters" aria-hidden="true">
@@ -83,16 +87,39 @@
   <main>
 
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
       <p class="eyebrow"><span class="dot" style="--c:var(--teal)"></span>Free <i>·</i> pay if you like</p>
-      <h1 id="hero-title">Free plugins, one line each.</h1>
-      <p class="lede">A whole vocal chain on one page. A hum that turns into MIDI. A webcam you play with your hands.
-        Breaths that duck out of the way, and a curve that bends time.
-        Every ioline plugin is free for Windows, as a VST3 and a standalone app. If one earns a spot in your sessions,
-        a couple of dollars keeps the next one coming.</p>
+      <h1 id="hero-title">Free plugins,<br><span>one line each.</span></h1>
+      <p class="lede">Shape your voice. Play a melody with a hum. Turn a gesture into music.
+        A collection of small, expressive tools to keep you in the flow.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#plugins">Find your line <span aria-hidden="true">↗</span></a>
+        <span>Windows <i>·</i> VST3 + standalone</span>
+      </div>
+      </div>
+      <div class="signal" aria-hidden="true">
+        <div class="signal-top"><span>THE SOUND OF POSSIBILITY</span><span>01 — 06</span></div>
+        <svg class="signal-art" viewBox="0 0 480 280" fill="none">
+          <defs>
+            <linearGradient id="signal-fade"><stop stop-color="#4fd8c8" stop-opacity=".12"/><stop offset=".5" stop-color="#4fd8c8"/><stop offset="1" stop-color="#4fd8c8" stop-opacity=".12"/></linearGradient>
+          </defs>
+          <path class="signal-grid" d="M0 70H480M0 140H480M0 210H480M80 0V280M160 0V280M240 0V280M320 0V280M400 0V280"/>
+          <path class="signal-ghost" d="M0 140H65C95 140 95 95 125 95S155 185 185 185 215 55 245 55 275 225 305 225 335 110 365 110 395 140 425 140H480"/>
+          <path class="signal-wave" d="M0 140H45C75 140 75 120 95 120S115 165 135 165 155 80 175 80 195 205 215 205 235 40 255 40 275 240 295 240 315 90 335 90 355 175 375 175 395 130 415 130 435 140 455 140H480"/>
+          <circle cx="255" cy="40" r="5" fill="#4fd8c8"/><circle cx="255" cy="40" r="12" stroke="#4fd8c8" stroke-opacity=".25"/>
+        </svg>
+        <div class="signal-bottom"><span><b></b> A LITTLE INPUT. A NEW DIRECTION.</span><span>i / o</span></div>
+      </div>
     </section>
+
+    <aside class="beta-note" aria-label="Plugin release status">
+      <span class="beta-badge">BETA / IN TESTING</span>
+      <p>All ioline plugins are in beta and still in the testing phase. Try them out, explore, and <a href="#faq">let us know how it goes <span aria-hidden="true">↗</span></a>.</p>
+    </aside>
 
     <!-- The chain: one tile per plugin. Picking a tile opens it below, like a voxline stage. -->
     <section class="chain-wrap" id="plugins" aria-label="Plugins">
+      <div class="section-heading"><h2>Pick your line.</h2><p>Five free tools. One more on the way.</p></div>
       <div class="chain" role="tablist" aria-label="Pick a plugin">
         <button class="tile" role="tab" id="tab-voxline" aria-controls="voxline" aria-selected="true" data-plugin="voxline" style="--c:var(--teal)">
           <span class="tile-head"><span class="tile-name">VOXLINE</span><span class="pill on">FREE</span></span>
@@ -143,7 +170,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-voxline"/></svg>
             <div>
-              <h2>voxline</h2>
+              <h2>voxline <span class="pill beta">BETA</span></h2>
               <p class="stage-tag">vocal chain <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -174,16 +201,16 @@
             <a class="btn" href="https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" data-download="voxline">VST3 only (.zip)</a>
             <a class="btn donate" data-donate="voxline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free <i>·</i> suggested donation $2</p>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/voxline-eq.webp" width="1180" height="780" alt="voxline with the EQ stage open on the Close / Intimate preset: ten stage tiles across the top, EQ controls and a response curve below." loading="eager"></div>
           <figcaption>EQ on <em>Close / Intimate</em></figcaption>
           <div class="thumbs" role="group" aria-label="More voxline screenshots">
-            <button aria-pressed="true" data-src="img/voxline-eq.webp" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/voxline-reverb.webp" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/voxline-comp.webp" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/voxline-pitch.webp" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/voxline-eq.webp" data-cap="EQ on <em>Close / Intimate</em>" data-alt="voxline with the EQ stage open on the Close / Intimate preset."><img src="img/voxline-eq.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-reverb.webp" data-cap="Reverb on <em>Ethereal</em>: long shimmer tail" data-alt="voxline with the Reverb stage open on the Ethereal preset."><img src="img/voxline-reverb.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-comp.webp" data-cap="Comp on <em>Grunge</em>: both compressors and the limiter" data-alt="voxline with the Comp stage open on the Grunge preset."><img src="img/voxline-comp.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/voxline-pitch.webp" data-cap="Pitch on <em>Polished Pop</em>: hard, fast correction" data-alt="voxline with the Pitch stage open on the Polished Pop preset."><img src="img/voxline-pitch.webp" alt="" loading="lazy"></button>
           </div>
         </figure>
       </article>
@@ -194,7 +221,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-humline"/></svg>
             <div>
-              <h2>humline</h2>
+              <h2>humline <span class="pill beta">BETA</span></h2>
               <p class="stage-tag">vocal &gt; midi <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -225,16 +252,16 @@
             <a class="btn" href="https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" data-download="humline">VST3 only (.zip)</a>
             <a class="btn donate" data-donate="humline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free <i>·</i> suggested donation $2</p>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/humline-play.webp" width="1180" height="740" alt="humline's Play page: trigger pads on the left, a twelve-note wheel with the key's notes lit, grid controls and a keyboard." loading="lazy"></div>
           <figcaption>Play: the note wheel, trigger pads and keyboard</figcaption>
           <div class="thumbs" role="group" aria-label="More humline screenshots">
-            <button aria-pressed="true" data-src="img/humline-play.webp" data-cap="Play: the note wheel, trigger pads and keyboard" data-alt="humline's Play page."><img src="img/humline-play.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/humline-train.webp" data-cap="Train: record takes for each pad and pick its drum" data-alt="humline's Train page."><img src="img/humline-train.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/humline-key.webp" data-cap="Key: pick notes on the wheel, get suggested keys" data-alt="humline's Key page."><img src="img/humline-key.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/humline-notes.webp" data-cap="Notes: the last take, ready to drag out as MIDI" data-alt="humline's Notes page."><img src="img/humline-notes.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/humline-play.webp" data-cap="Play: the note wheel, trigger pads and keyboard" data-alt="humline's Play page."><img src="img/humline-play.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-train.webp" data-cap="Train: record takes for each pad and pick its drum" data-alt="humline's Train page."><img src="img/humline-train.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-key.webp" data-cap="Key: pick notes on the wheel, get suggested keys" data-alt="humline's Key page."><img src="img/humline-key.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/humline-notes.webp" data-cap="Notes: the last take, ready to drag out as MIDI" data-alt="humline's Notes page."><img src="img/humline-notes.webp" alt="" loading="lazy"></button>
           </div>
         </figure>
       </article>
@@ -245,7 +272,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-sightline"/></svg>
             <div>
-              <h2>sightline</h2>
+              <h2>sightline <span class="pill beta">BETA</span></h2>
               <p class="stage-tag">gesture &gt; midi <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -276,16 +303,16 @@
             <a class="btn" href="https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" data-download="sightline">VST3 only (.zip)</a>
             <a class="btn donate" data-donate="sightline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free <i>·</i> suggested donation $2</p>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/sightline-play.webp" width="1180" height="780" alt="sightline's Play page: a webcam picture of a player with both hands raised, with a column of note targets down each side." loading="lazy"></div>
           <figcaption>Play, with the Keys overlay</figcaption>
           <div class="thumbs" role="group" aria-label="More sightline screenshots">
-            <button aria-pressed="true" data-src="img/sightline-play.webp" data-cap="Play, with the Keys overlay" data-alt="sightline's Play page with the Keys overlay."><img src="img/sightline-play.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/sightline-drums.webp" data-cap="Play, with the Drums overlay" data-alt="sightline's Play page with the Drums overlay."><img src="img/sightline-drums.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/sightline-key.webp" data-cap="Key: key, scale, octave and what each rail plays" data-alt="sightline's Key page."><img src="img/sightline-key.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/sightline-setup.webp" data-cap="Setup: camera, feel and MIDI out" data-alt="sightline's Setup page."><img src="img/sightline-setup.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/sightline-play.webp" data-cap="Play, with the Keys overlay" data-alt="sightline's Play page with the Keys overlay."><img src="img/sightline-play.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-drums.webp" data-cap="Play, with the Drums overlay" data-alt="sightline's Play page with the Drums overlay."><img src="img/sightline-drums.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-key.webp" data-cap="Key: key, scale, octave and what each rail plays" data-alt="sightline's Key page."><img src="img/sightline-key.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/sightline-setup.webp" data-cap="Setup: camera, feel and MIDI out" data-alt="sightline's Setup page."><img src="img/sightline-setup.webp" alt="" loading="lazy"></button>
           </div>
         </figure>
       </article>
@@ -296,7 +323,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-breathline"/></svg>
             <div>
-              <h2>breathline</h2>
+              <h2>breathline <span class="pill beta">BETA</span></h2>
               <p class="stage-tag">inhale control <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -327,14 +354,14 @@
             <a class="btn" href="https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" data-download="breathline">VST3 only (.zip)</a>
             <a class="btn donate" data-donate="breathline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free <i>·</i> suggested donation $2</p>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/breathline-result.webp" width="1120" height="660" alt="breathline: Reduction, Tolerance and Smooth knobs, a Between phrases switch, and an inhale map with three breaths marked in amber." loading="lazy"></div>
           <figcaption>Result: the vocal with its inhales ridden down</figcaption>
           <div class="thumbs" role="group" aria-label="More breathline screenshots">
-            <button aria-pressed="true" data-src="img/breathline-result.webp" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp" alt="" loading="lazy"></button>
-            <button aria-pressed="false" data-src="img/breathline-removed.webp" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="true" data-src="img/breathline-result.webp" data-cap="Result: the vocal with its inhales ridden down" data-alt="breathline listening to the result."><img src="img/breathline-result.webp" alt="" loading="lazy"></button>
+            <button aria-label="View screenshot" aria-pressed="false" data-src="img/breathline-removed.webp" data-cap="Removed: only what was taken away" data-alt="breathline listening to the removed signal."><img src="img/breathline-removed.webp" alt="" loading="lazy"></button>
           </div>
         </figure>
       </article>
@@ -345,7 +372,7 @@
           <header class="stage-head">
             <svg class="stage-mark"><use href="#mark-timeline"/></svg>
             <div>
-              <h2>timeline</h2>
+              <h2>timeline <span class="pill beta">BETA</span></h2>
               <p class="stage-tag">bend the moment <i>·</i> VST3 + standalone <i>·</i> Windows</p>
             </div>
           </header>
@@ -376,7 +403,7 @@
             <a class="btn" href="https://github.com/invot/timeline/releases/download/latest/timeline-VST3-Windows.zip" data-download="timeline">VST3 only (.zip)</a>
             <a class="btn donate" data-donate="timeline" href="#" hidden><svg><use href="#i-heart"/></svg>Chip in $2</a>
           </div>
-          <p class="price">Free <i>·</i> suggested donation $2</p>
+          <p class="price">Beta · still in testing <i>·</i> Free <i>·</i> suggested donation $2</p>
         </div>
         <figure class="shot">
           <div class="shot-frame"><img src="img/timeline-curve.webp" width="1180" height="740" alt="timeline: starting-point buttons and a cycle selector above a large time-curve graph with a rising line, and Depth, Mix, Smooth, Output and Free Tempo knobs below." loading="lazy"></div>
@@ -426,7 +453,7 @@
         </div>
       </div>
       <div class="suite-list">
-        <p class="label">Downloads</p>
+        <p class="label">Downloads <span class="beta-inline">All plugins in beta</span></p>
         <ul class="rows">
           <li class="row">
             <svg class="row-mark"><use href="#mark-voxline"/></svg>
@@ -498,6 +525,12 @@
     <!-- ===== FAQ ===== -->
     <section class="faq panel" id="faq" aria-labelledby="faq-title">
       <p class="label"><span class="dot" style="--c:var(--pink)"></span><span id="faq-title">Frequently asked questions</span></p>
+      <details>
+        <summary>Are the plugins still in beta?</summary>
+        <p>Yes. All ioline plugins are in beta and still in the testing phase. Features and behaviour may change as
+          testing continues. If you find a problem, please open an issue on the plugin’s GitHub repository with your
+          Windows version, DAW or standalone app, and the steps to reproduce it. Your feedback helps shape the next release.</p>
+      </details>
       <details>
         <summary>Are the plugins genuinely free?</summary>
         <p>Yes. Every ioline plugin is available at no cost, in full, with no features withheld, no time limit and no

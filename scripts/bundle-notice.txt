@@ -1,0 +1,22 @@
+ioline bundle - BETA / IN TESTING
+
+Includes voxline, humline, sightline, breathline and timeline.
+All plugins are in beta and still in the testing phase.
+glitchline is in development and is not included.
+
+This package installs VST3 plugins only; standalone applications are not included.
+Close your DAW before installing. Rescan plugins after installation.
+
+Plugins are installed in:
+C:\Program Files\Common Files\VST3\ioline
+
+Existing copies installed directly in the VST3 folder are not removed. If you
+already installed an individual plugin, remove that copy before using the bundle
+to avoid duplicate plugins in your DAW.
+
+Source code, license details and issue reporting:
+https://github.com/invot/voxline
+https://github.com/invot/humline
+https://github.com/invot/sightline
+https://github.com/invot/breathline
+https://github.com/invot/timeline
