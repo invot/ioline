@@ -8,18 +8,16 @@ about it. The bundled ioline suite release, though, is hosted right here on this
 
 The site covers seven plugins, and each one lives in its own repository:
 
-- [voxline](https://github.com/invot/voxline)
-- [humline](https://github.com/invot/humline)
-- [sightline](https://github.com/invot/sightline)
-- [breathline](https://github.com/invot/breathline)
-- [timeline](https://github.com/invot/timeline)
-- [glitchline](https://github.com/invot/glitchline)
-- [pitchline](https://github.com/invot/pitchline)
+| | Plugin | What it does |
+|:--:|---|---|
+| <img src="img/icons/voxline.svg" width="30" height="30" alt=""> | [voxline](https://github.com/invot/voxline) | A whole vocal chain on one page: pitch correction, EQ, de-essing, two compressors, drive, chorus, delay, reverb, stereo width and a limiter. |
+| <img src="img/icons/humline.svg" width="30" height="30" alt=""> | [humline](https://github.com/invot/humline) | Turns singing and beatboxing into MIDI: voice to notes in your key, beatbox to drums, played through whatever synth sits after it. |
+| <img src="img/icons/sightline.svg" width="30" height="30" alt=""> | [sightline](https://github.com/invot/sightline) | Plays MIDI with hand gestures: move a hand onto a target beside your webcam picture and the instrument on your track plays that note. |
+| <img src="img/icons/breathline.svg" width="30" height="30" alt=""> | [breathline](https://github.com/invot/breathline) | Inhale control plus a de-esser: finds breaths and rides them down, and softens harsh S sounds with two independently switchable stages. |
+| <img src="img/icons/timeline.svg" width="30" height="30" alt=""> | [timeline](https://github.com/invot/timeline) | Warps audio timing along a curve you draw: slow it down, hold a moment in place, reverse it or tape-stop it, all locked to your host's tempo. |
+| <img src="img/icons/glitchline.svg" width="30" height="30" alt=""> | [glitchline](https://github.com/invot/glitchline) | Breaks a sound on purpose with four circuits: drive, bitcrush, wavefold and digital corruption, with a live output trace. |
+| <img src="img/icons/pitchline.svg" width="30" height="30" alt=""> | [pitchline](https://github.com/invot/pitchline) | Edits pitch in recorded audio: draw a pitch curve cycle by cycle, or detect and tune an imported vocal note by note, or transpose a whole clip. |
 
-Plain HTML, CSS and JS, with no build step. Cloudflare Pages serves the repository root as is:
-
-- **Build command:** none
-- **Build output directory:** `/`
 
 ## Bundle installers
 

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Encode+Sans+Expanded:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261128-pitchline">
+  <link rel="stylesheet" href="css/site.css?v=20261128-rainbow45c">
   <script src="js/site.js?v=20261128-pitchline" defer></script>
 </head>
 <body>
@@ -21,12 +21,23 @@
 <!-- Approved suite marks. Standalone SVGs live in img/icons/. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <!-- The suite rainbow: the six app accents in hue order, pitchline's silver left out.
+         It drifts slowly, back and forth, inside each mark that paints with it. -->
+    <linearGradient id="rainbow-mark" gradientUnits="userSpaceOnUse" x1="-3" y1="0" x2="33" y2="0">
+      <stop offset="0" stop-color="#ff5c5c"/>
+      <stop offset=".2" stop-color="#ffa452"/>
+      <stop offset=".4" stop-color="#5bdd83"/>
+      <stop offset=".6" stop-color="#12d6c5"/>
+      <stop offset=".8" stop-color="#6cb6ff"/>
+      <stop offset="1" stop-color="#a99bff"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -6 0; 0 0" dur="28s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+    </linearGradient>
     <symbol id="mark-ioline" viewBox="0 0 30 30">
-      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".85" stroke-width="1.2"/>
+      <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="url(#rainbow-mark)" stroke-opacity=".85" stroke-width="1.2"/>
       <circle cx="10.5" cy="9.2" r="1.35" fill="#e8e8ec"/>
       <path d="M10.5 13v8" stroke="#e8e8ec" stroke-width="2" stroke-linecap="round"/>
       <circle cx="18.6" cy="17" r="4" fill="none" stroke="#e8e8ec" stroke-width="2"/>
-      <path d="M6 17h18.5" stroke="#4fd8c8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6 17h18.5" stroke="url(#rainbow-mark)" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="mark-voxline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><g transform="translate(0 30) scale(1 -1)"><path d="M7.00 15.00 L7.57 16.09 L8.14 17.23 L8.71 18.25 L9.29 19.00 L9.86 19.31 L10.43 19.12 L11.00 18.38 L11.57 17.15 L12.14 15.57 L12.71 13.83 L13.29 12.15 L13.86 10.75 L14.43 9.82 L15.00 9.50 L15.57 9.82 L16.14 10.75 L16.71 12.15 L17.29 13.83 L17.86 15.57 L18.43 17.15 L19.00 18.38 L19.57 19.12 L20.14 19.31 L20.71 19.00 L21.29 18.25 L21.86 17.23 L22.43 16.09 L23.00 15.00" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
     <symbol id="mark-humline" viewBox="0 0 30 30"><rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="currentColor" stroke-opacity=".85" stroke-width="1.2"/><path d="M10 7v16M20 7v16" stroke="#e8e8ec" stroke-width="2" stroke-linecap="round"/><path d="M5 15h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -66,7 +77,7 @@
       <h1 id="hero-title">Free, open-source,<br><span>powerful.</span></h1>
       <p class="lede">ioline is a suite of free, open-source plugins for music production, compatible with every major DAW. Currently supported on Windows x64 with VST3 and standalone formats, plus experimental macOS builds you compile yourself.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#suite"><img class="button-suite-mark" src="img/suite.svg" alt="">Download the suite</a>
+        <a class="btn primary rainbow" href="#suite"><svg class="button-suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>Download the suite</a>
         <a class="btn ghost" href="#plugins">Explore the plugins</a>
       </div>
       </div>
@@ -94,9 +105,9 @@
       </div>
     </section>
 
-    <aside class="beta-note" aria-label="Plugin release status">
-      <span class="beta-badge">BETA / IN TESTING</span>
-      <p>All ioline plugins are in beta and still in the testing phase. Try them out, explore, and <a href="#faq">let us know how it goes <span aria-hidden="true"></span></a>.</p>
+    <aside class="beta-note" role="note" aria-label="Beta warning: plugins under development">
+      <span class="beta-badge">BETA · UNDER DEVELOPMENT</span>
+      <p><strong>Warning:</strong> every ioline plugin is unfinished and still in active development. Their functionality is incomplete, may behave unpredictably, and can change or break between updates. Treat each plugin as a <strong>proof of concept</strong> — not stable, production-ready software. Do not depend on them for client work, live shows, or any session you cannot afford to lose, and keep backups. <a href="#faq">Read the FAQ before installing <span aria-hidden="true"></span></a>.</p>
     </aside>
 
     <!-- The chain: one tile per plugin. Picking a tile opens it below, like a voxline stage. -->
@@ -516,14 +527,14 @@
     <section class="suite panel" id="suite" aria-labelledby="suite-title">
       <div class="suite-main">
         <div class="suite-heading">
-          <img class="suite-mark" src="img/suite.svg" alt="" width="76" height="76">
+          <svg class="suite-mark" aria-hidden="true"><use href="#mark-ioline"/></svg>
           <div><p class="label">ioline suite</p><span class="suite-format">Seven plugins · Windows x64 · VST3</span></div>
         </div>
         <h2 id="suite-title">Every line.<br>One download.</h2>
         <p>Get breathline, glitchline, humline, pitchline, sightline, timeline and voxline together.
           One installer puts all seven VST3 plugins in your DAW’s plugin folder, or grab the combined ZIP to install them yourself.</p>
         <div class="actions suite-downloads">
-          <a class="btn primary suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
+          <a class="btn primary suite-btn rainbow" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-Setup-Windows.exe" data-download="suite"><svg aria-hidden="true"><use href="#i-down"/></svg>Install ioline suite</a>
           <a class="btn suite-btn" href="https://github.com/invot/ioline/releases/download/latest/ioline-suite-VST3-Windows.zip" data-download="suite">All VST3 plugins (.zip)</a>
         </div>
         <p class="suite-note">Free · Beta / in testing · VST3 only, no standalone apps.<br>Close your DAW before installing, then rescan plugins.</p>
@@ -620,7 +631,7 @@
         <p>If the free plugins earn a place in your sessions, please chip in: $2 for a plugin, $10 for ioline suite,
           and you can change the amount before you pay.</p>
         <div class="actions">
-          <a class="btn primary future-btn" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $10</a>
+          <a class="btn primary future-btn rainbow" data-donate="suite" href="#" hidden><svg aria-hidden="true"><use href="#i-heart"/></svg>Chip in $10</a>
           <a class="btn ghost" href="#suite">Back to the suite</a>
         </div>
       </aside>

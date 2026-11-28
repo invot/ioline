@@ -1,7 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
-  <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="#4fd8c8" stroke-opacity=".85" stroke-width="1.2"/>
+  <defs>
+    <!-- The suite rainbow: the app accents in hue order, pitchline's silver left out. -->
+    <linearGradient id="rainbow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="30" y2="0">
+      <stop offset="0" stop-color="#ff5c5c"/>
+      <stop offset=".2" stop-color="#ffa452"/>
+      <stop offset=".4" stop-color="#5bdd83"/>
+      <stop offset=".6" stop-color="#12d6c5"/>
+      <stop offset=".8" stop-color="#6cb6ff"/>
+      <stop offset="1" stop-color="#a99bff"/>
+    </linearGradient>
+  </defs>
+  <rect x=".6" y=".6" width="28.8" height="28.8" rx="8" fill="#26262a" stroke="url(#rainbow)" stroke-opacity=".85" stroke-width="1.2"/>
   <circle cx="10.5" cy="9.2" r="1.35" fill="#e8e8ec"/>
   <path d="M10.5 13v8" stroke="#e8e8ec" stroke-width="2" stroke-linecap="round"/>
   <circle cx="18.6" cy="17" r="4" fill="none" stroke="#e8e8ec" stroke-width="2"/>
-  <path d="M6 17h18.5" stroke="#4fd8c8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M6 17h18.5" stroke="url(#rainbow)" stroke-width="1.8" stroke-linecap="round"/>
 </svg>

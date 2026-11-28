@@ -18,6 +18,13 @@
   --pitchline: #bfc3cb;
   --yellow: #f3e3a6;
   --amber: #e9b06a;
+  /* The suite rainbow for buttons: the six app hues, lightened and pulled to full
+     saturation, one wide band each and in spectrum order. The stops sit inside the part
+     of the gradient the drift never uncovers, so red is always at one end and violet at
+     the other. pitchline's silver stays out. */
+  --rainbow: linear-gradient(45deg,
+    #ff6b6b 0%, #ff6b6b 7.4%, #ffa64d 24.7%, #6ce88c 42.1%,
+    #2fe0c8 59.5%, #66aaff 76.9%, #b78bff 92.6%, #b78bff 100%);
 
   --radius: 16px;
   --radius-sm: 6px;
@@ -202,10 +209,12 @@ h1 span { color: var(--suite); }
   88% { opacity: 1; }
   100% { transform: translateX(486px); opacity: 0; }
 }
-.beta-note { display: flex; align-items: center; gap: 20px; margin-bottom: 48px; padding: 16px 20px; background: #f3e3a605; border: 1px solid #f3e3a61f; border-radius: 10px; }
-.beta-badge { color: var(--yellow); font: 500 12px var(--headline); letter-spacing: .06em; white-space: nowrap; }
-.beta-note p { margin: 0; font-size: 14px; line-height: 1.8; color: #c3c8bb; }
-.beta-note a { color: var(--yellow); }
+.beta-note { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 48px; padding: 16px 20px; background: #ff5c5c12; border: 1px solid #ff5c5c59; border-left: 3px solid #ff5c5c; border-radius: 10px; }
+.beta-badge { color: #ff8080; font: 600 12px var(--headline); letter-spacing: .06em; white-space: nowrap; text-transform: uppercase; }
+.beta-note p { margin: 0; font-size: 14px; line-height: 1.8; color: #e8d2d2; }
+.beta-note p strong { color: #ffb3b3; font-weight: 600; }
+.beta-note a { color: #ff9b9b; }
+.beta-note a:hover { color: #ffc4c4; }
 .beta-inline { color: var(--yellow); font: 400 10px var(--font); text-transform: none; letter-spacing: 0; margin-left: 10px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .section-heading h2 { margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -.025em; }
@@ -330,6 +339,21 @@ h1 span { color: var(--suite); }
 .btn.primary { background: var(--c, var(--suite)); border-color: transparent; color: #141416; }
 .btn.primary:hover { filter: brightness(1.08); color: #141416; }
 .btn.primary { box-shadow: inset 0 1px 0 #fff3, 0 3px 8px #0002; }
+/* Suite buttons wear the rainbow: the whole spectrum, red to violet, sits across the
+   button in one wide band per app. The gradient is just over the button's size, so the
+   slow drift carries every colour a little without any of them leaving the frame. */
+.btn.rainbow {
+  background: var(--rainbow);
+  background-repeat: no-repeat;
+  background-size: 108% 108%;
+  background-position: 0% 50%;
+  animation: rainbow-drift 34s ease-in-out infinite alternate;
+}
+@keyframes rainbow-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn.rainbow { animation: none; } }
 .btn.donate { color: var(--c, var(--suite)); border-color: color-mix(in srgb, var(--c, var(--suite)) 40%, var(--stroke)); background: transparent; }
 .btn.donate:hover { background: color-mix(in srgb, var(--c, var(--suite)) 12%, transparent); }
 .btn.is-disabled { opacity: .45; cursor: default; }
