@@ -97,16 +97,29 @@ const DONATE = {
   /* ---------- tiles select a stage, like voxline's chain ---------- */
   const tabs = [...document.querySelectorAll('.tile[role="tab"]')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  // Clear the fade once it finishes, so the next swap can replay it.
+  panels.forEach((p) => p.addEventListener("animationend", (e) => {
+    if (e.target === p) p.classList.remove("entering");
+  }));
 
   function select(id, { focus = false, push = true } = {}) {
     const i = tabs.findIndex((t) => t.dataset.plugin === id);
     if (i < 0) return false;
+    const swapped = panels[i].hidden;
     tabs.forEach((t, j) => {
       const on = j === i;
       t.setAttribute("aria-selected", String(on));
       t.tabIndex = on ? 0 : -1;
       panels[j].hidden = !on;
     });
+    // Fade and slide the stage in whenever another tile is picked. Reading the
+    // width restarts the animation, which page load would otherwise skip.
+    if (swapped && !still) {
+      const panel = panels[i];
+      panel.classList.remove("entering");
+      void panel.offsetWidth;
+      panel.classList.add("entering");
+    }
     if (focus) tabs[i].focus();
     if (push) history.replaceState(null, "", "#" + id);
     return true;
