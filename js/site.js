@@ -190,22 +190,4 @@ const DONATE = {
   document.querySelectorAll("a[data-donate]").forEach((a) => wireDonate(a, a.dataset.donate));
   const hasCard = Boolean(DONATE.plugin || DONATE.suite);
   document.querySelectorAll('[data-when="card"]').forEach((el) => (el.hidden = !hasCard));
-
-  /* ---------- after a download: a gentle nudge, never a gate ---------- */
-  const toast = document.querySelector(".toast");
-  let toastTimer;
-  function showToast(key) {
-    if (!wireDonate(toast.querySelector(".donate"), key)) return;
-    const color = getComputedStyle(document.getElementById(key) || document.body).getPropertyValue("--c");
-    toast.style.setProperty("--c", color || "var(--suite)");
-    toast.querySelector(".toast-msg").textContent =
-      `Downloading ${NAMES[key]}. If it earns a spot in your sessions, a $${amountFor(key)} donation keeps the next one coming.`;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (toast.hidden = true), 14000);
-  }
-  toast.querySelector("[data-dismiss]").addEventListener("click", () => (toast.hidden = true));
-  toast.querySelector(".donate").addEventListener("click", () => (toast.hidden = true));
-  document.querySelectorAll("[data-download]").forEach((a) =>
-    a.addEventListener("click", () => showToast(a.dataset.download)));
 })();
