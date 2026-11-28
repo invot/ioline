@@ -1,15 +1,18 @@
-# Builds the VST3-only ioline suite installer and combined ZIP, and publishes
-# them as the single rolling release "latest" that the website links to.
+# Builds the VST3-only ioline suite installer and combined ZIP, and the macOS
+# AU + VST3 suite installer and ZIP, then publishes them as the single rolling
+# release "latest" that the website links to.
 #
 # Nothing runs on a push: start this by hand from Actions -> Build ioline suite
 # -> Run workflow, because every run downloads the eight plugins' newest builds and
-# publishes an unsigned installer. The release sits on one tag, also called
+# publishes unsigned installers. The release sits on one tag, also called
 # "latest", which is moved to the newest commit each run, so no version tags
 # pile up.
 #
 # The stable asset filenames are what the site's suite buttons use:
 #   .../releases/latest/download/ioline-suite-Setup-Windows.exe
 #   .../releases/latest/download/ioline-suite-VST3-Windows.zip
+#   .../releases/latest/download/ioline-suite-Setup-macOS.pkg
+#   .../releases/latest/download/ioline-suite-AU-VST3-macOS.zip
 
 name: Build ioline suite
 
@@ -85,3 +88,29 @@ jobs:
           $ErrorActionPreference = 'Stop'
           gh release create latest @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "ioline suite $env:SUITE_VERSION (beta)" --notes-file scripts/bundle-notice.txt --latest
           if ($LASTEXITCODE -ne 0) { throw 'Suite release publication failed.' }
+
+  # Runs after the Windows job so the "latest" release above already exists;
+  # this job then adds the macOS packages to it. A failure here leaves the
+  # Windows downloads published and the job marked failed, so re-run it.
+  bundle-macos:
+    needs: bundle
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build all eight macOS plugins into installer and ZIP
+        run: python3 scripts/build-macos-bundle.py --version "$SUITE_VERSION"
+      # The .pkg is unsigned, so this stays a review-only artifact like Windows.
+      - name: Save packages for review
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ioline-suite-macOS-${{ inputs.version }}
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 7
+      - name: Add the macOS packages to the "latest" release
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload latest artifacts/* --clobber --repo "$GITHUB_REPOSITORY"

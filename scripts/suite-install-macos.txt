@@ -1,0 +1,40 @@
+ioline suite - all eight macOS Audio Unit + VST3 plugins
+
+Includes voxline, humline, sightline, breathline, timeline, glitchline,
+pitchline and verline, for Apple Silicon and Intel Macs.
+All plugins are beta. Standalone applications are not included.
+
+INSTALL
+1. Close your DAW and other audio applications.
+2. Extract this entire ZIP before copying anything.
+3. Copy the plugin bundles into the matching folder in your home directory:
+
+   ioline/VST3/*.vst3          ->  ~/Library/Audio/Plug-Ins/VST3/
+   ioline/Components/*.component
+                               ->  ~/Library/Audio/Plug-Ins/Components/
+
+   To install for every user on this Mac, use /Library/Audio/Plug-Ins/
+   instead; that needs an administrator password.
+4. Reopen your DAW and rescan plugins.
+
+Keep each .vst3 and .component bundle intact, including its Contents folder.
+The final paths should look like:
+   ~/Library/Audio/Plug-Ins/VST3/voxline.vst3
+   ~/Library/Audio/Plug-Ins/Components/voxline.component
+
+Choose AU for Logic Pro or GarageBand, and VST3 for a compatible DAW. Both are
+included, so install either or both.
+
+The same release has an installer that copies both formats for you:
+ioline-suite-Setup-macOS.pkg
+
+If you installed a plugin individually, remove that separate copy first to
+avoid duplicates.
+
+UPDATE / REMOVE
+Close audio applications before replacing or removing these bundles.
+To uninstall this ZIP, remove only the bundles you copied above. Copies made by
+the installer live in /Library/Audio/Plug-Ins/VST3/ioline and
+/Library/Audio/Plug-Ins/Components.
+
+bundle-manifest.json records this suite version, sources and SHA-256 hashes.

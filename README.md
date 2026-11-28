@@ -22,15 +22,16 @@ The site covers eight plugins, and each one lives in its own repository:
 
 ## Bundle installers
 
-See [scripts/README.md](scripts/README.md) to build a combined ZIP of all eight
-Windows VST3 plugins, a single Windows suite installer, and a macOS `.pkg` from
-locally compiled macOS builds. `build-bundle.ps1 -ZipOnly` needs only PowerShell;
-the default build also creates the installer using Inno Setup 6.3+.
+See [scripts/README.md](scripts/README.md) to build one combined ZIP and one suite
+installer per platform: all eight Windows VST3 plugins, and all eight macOS AU +
+VST3 plugins. Both scripts download the plugins' published archives by default.
+`build-bundle.ps1 -ZipOnly` needs only PowerShell; the macOS `.pkg` needs a Mac
+with Apple's packaging tools.
 
-The two suite download buttons use stable assets on this repository's latest GitHub release.
+The four suite download buttons use stable assets on this repository's latest GitHub release.
 Nothing is built on a push: start the **Build ioline suite** workflow by hand
-(**Actions → Build ioline suite → Run workflow**) to build both packages and
-republish the rolling `latest` release that makes those buttons live.
+(**Actions → Build ioline suite → Run workflow**) to build the Windows and macOS
+packages and republish the rolling `latest` release that makes those buttons live.
 
 ## Building a bundled installer yourself
 
@@ -42,7 +43,7 @@ own combined package of the whole suite on Windows, Linux or macOS.
 | Target | Tooling in this repository | Result |
 |---|---|---|
 | Windows | `scripts/build-bundle.ps1` plus Inno Setup 6.3+ | `.exe` installer, combined ZIP |
-| macOS | `scripts/build-macos-bundle.py` plus Apple `pkgbuild`/`productbuild` | `.pkg` installer |
+| macOS | `scripts/build-macos-bundle.py` plus Apple `pkgbuild`/`productbuild` | `.pkg` installer, combined ZIP |
 | Linux | none shipped; compile the plugins and package them by hand | `.tar.gz`, or a `.deb` built with `dpkg-deb` |
 
 ### Before you start (all platforms)
@@ -58,14 +59,13 @@ own combined package of the whole suite on Windows, Linux or macOS.
    `0.1.0-beta`; the macOS script needs the **numeric** part only for `--version`
    and adds the beta suffix itself.
 
-3. Decide where the plugins come from. Windows packages can reuse the published
-   VST3 ZIPs and need no compiler; macOS and Linux packages need the plugin sources
-   compiled on that platform first, as their sections describe.
+3. Decide where the plugins come from. Windows and macOS packages reuse the
+   published archives, so neither needs a compiler; Linux packages need the plugin
+   sources compiled on that platform first, as their section describes.
 
-4. Read the plugin list in `scripts/plugins.json`. It holds one entry per plugin
-   (`id` plus, on Windows, the ZIP it downloads, and `macos: false` for glitchline,
-   which has a Windows build only). Remove an entry there to leave that plugin out
-   of a package; both scripts follow the file.
+4. Read the plugin list in `scripts/plugins.json`. It holds one entry per plugin:
+   its `id` and the Windows and macOS archives it downloads. Remove an entry there
+   to leave that plugin out of a package; both scripts follow the file.
 
 Every plugin is **beta and still in testing**. Keep that wording in anything you
 redistribute, and test the packages on a clean machine before you publish them.
@@ -161,7 +161,7 @@ dependencies (these are the Debian/Ubuntu package names):
    On Fedora, Arch and others install the equivalents (`alsa-lib-devel`,
    `freetype-devel`, `libcurl-devel`, `webkit2gtk4.1-devel`, and so on).
 
-2. Build each plugin you want to include. glitchline is Windows-only; the other
+2. Build each plugin you want to include. glitchline has no Linux build yet; the other
    seven build the same way — clone, put JUCE 8.0.6 in the ignored `.tools` folder
    the projects already look for, then configure and build:
 
@@ -251,47 +251,64 @@ dependencies (these are the Debian/Ubuntu package names):
    manual copy into `~/.vst3`, then check that a DAW lists the plugins and loads
    audio. Uninstall and confirm nothing is left in the VST3 folder.
 
-### macOS: signed and notarized `.pkg`
+### macOS: `.pkg` installer and combined ZIP
 
 You need a Mac with macOS 11 or newer and the Xcode command-line tools
-(`xcode-select --install`); `pkgbuild` and `productbuild` are part of them. The
-plugins themselves also need to be compiled on the Mac first — Windows builds
-cannot be repackaged. glitchline has no macOS build, so the package holds seven
-plugins.
+(`xcode-select --install`); `pkgbuild` and `productbuild` are part of them. Nothing
+has to be compiled: as on Windows, the script downloads each plugin's published
+macOS archive. glitchline now ships a macOS build too, so the package holds all
+eight plugins.
 
-1. Build the plugins. voxline, timeline, pitchline and verline ship `build-macos.sh`; follow each
-   repository's macOS section to get a `.vst3` per plugin.
-
-   ```bash
-   git clone https://github.com/invot/voxline && cd voxline
-   git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git .tools/JUCE-8.0.6
-   bash build-macos.sh          # universal arm64 + x86_64
-   ```
-
-   Collect the compiled bundles into one folder and pass that folder to the
-   packaging script. Bundles may sit in subfolders; the script looks recursively
-   and requires **exactly one** `<plugin>.vst3` per plugin, with a valid
-   `Contents/Info.plist` and a Mach-O executable in `Contents/MacOS/`.
-
-2. Optionally validate only, without Apple's tools or a staging package:
+1. From the repository root, build from the published plugins:
 
    ```bash
-   python3 scripts/build-macos-bundle.py /path/to/mac-builds --version 0.1.0 --prepare-only
+   python3 scripts/build-macos-bundle.py --version 0.1.0-beta
    ```
 
-3. Build the installer:
+   The script downloads each `macosArchive` URL from `plugins.json`, extracts it,
+   and finds exactly one `<plugin>.vst3` and one `<plugin>.component` (the Audio
+   Unit) per plugin. Each bundle is checked for a valid `Contents/Info.plist` and a
+   Mach-O executable in `Contents/MacOS/`; the standalone `.app` in those archives
+   is left out. Files are staged into a fresh `.bundle-build/macos-<random>`
+   directory, kept for inspection, with a `bundle-manifest.json` recording source
+   URLs and SHA-256 hashes.
 
-   ```bash
-   python3 scripts/build-macos-bundle.py /path/to/mac-builds --version 0.1.0
+2. Collect the outputs from `artifacts/`:
+
+   ```text
+   ioline-bundle-0.1.0-beta-macOS.pkg            the productbuild installer
+   ioline-bundle-0.1.0-beta-macOS.pkg.sha256
+   ioline-bundle-0.1.0-beta-macOS.pkg.manifest.json
+   ioline-suite-Setup-macOS.pkg                  same installer, stable name
+   ioline-suite-Setup-macOS.pkg.sha256
+   ioline-suite-AU-VST3-macOS.zip                combined ZIP, manual install
+   ioline-suite-AU-VST3-macOS.zip.sha256
    ```
 
-   Output in `artifacts/`: `ioline-bundle-0.1.0-beta-macOS.pkg`, the same name with
-   `.pkg.sha256`, and a `.manifest.json`. Plugins install into
-   `/Library/Audio/Plug-Ins/VST3/ioline`, a beta notice is shown in the installer
-   and saved in `/Library/Application Support/ioline bundle/README.txt`, and
-   installing needs an administrator password. `--output` changes the destination,
-   and a non-numeric `--version` is rejected because Apple's package identifiers
-   need `x.y.z`.
+   The two stable filenames are what the website's suite buttons point at.
+
+3. The installer copies the VST3 bundles to
+   `/Library/Audio/Plug-Ins/VST3/ioline` and the AU components to
+   `/Library/Audio/Plug-Ins/Components`, which is not nested because Audio Unit
+   hosts only scan the top level of that folder. A beta notice is shown in the
+   installer and saved in `/Library/Application Support/ioline bundle/README.txt`,
+   and installing needs an administrator password. The ZIP holds the same bundles
+   under `ioline/VST3` and `ioline/Components` with `INSTALL.txt` for a per-user
+   install into `~/Library/Audio/Plug-Ins`. To uninstall either one, delete those
+   bundles. `--output` changes the destination.
+
+**Use builds you compiled yourself.** Compile each plugin on the Mac as its
+repository describes, then point the script at a folder containing the results:
+
+```bash
+python3 scripts/build-macos-bundle.py /path/to/mac-builds --version 0.1.0-beta
+```
+
+That folder must hold exactly one `<plugin>.vst3` and one `<plugin>.component` per
+plugin, directly or in subfolders. `--zip-only` builds just the combined ZIP and
+runs on any platform, without Apple's tools; `--prepare-only` only validates and
+stages. `--version` takes `0.1.0` or `0.1.0-beta`; Apple's package identifiers need
+`x.y.z`, so the numeric part is used there and the suffix defaults to `beta`.
 
 4. For distribution outside your own machine, sign **before** packaging: sign each
    plugin with a Developer ID Application certificate, then hand the installer
@@ -299,13 +316,13 @@ plugins.
    signatures:
 
    ```bash
-   python3 scripts/build-macos-bundle.py /path/to/signed-mac-builds --version 0.1.0 \
+   python3 scripts/build-macos-bundle.py /path/to/signed-mac-builds --version 0.1.0-beta \
      --installer-identity "Developer ID Installer: Your Name (TEAMID)"
    ```
 
    Installer signing does not sign the plugins inside, which is why the plugins are
-   signed first. Then notarize and staple, and regenerate the checksum afterwards
-   because stapling rewrites the package:
+   signed first. Then notarize and staple, and regenerate the checksums and the
+   stable-name copy afterwards because stapling rewrites the package:
 
    ```bash
    xcrun notarytool submit artifacts/ioline-bundle-0.1.0-beta-macOS.pkg \
@@ -313,13 +330,17 @@ plugins.
    xcrun stapler staple artifacts/ioline-bundle-0.1.0-beta-macOS.pkg
    shasum -a 256 artifacts/ioline-bundle-0.1.0-beta-macOS.pkg \
      > artifacts/ioline-bundle-0.1.0-beta-macOS.pkg.sha256
+   cp artifacts/ioline-bundle-0.1.0-beta-macOS.pkg artifacts/ioline-suite-Setup-macOS.pkg
+   shasum -a 256 artifacts/ioline-suite-Setup-macOS.pkg \
+     > artifacts/ioline-suite-Setup-macOS.pkg.sha256
    ```
 
    The keychain profile comes from `xcrun notarytool store-credentials`. Confirm the
    result with `pkgutil --check-signature` and `spctl -a -vv -t install` on the
    `.pkg`, then install it on a clean Mac, load the plugins in a DAW and remove
-   them by deleting the seven bundles from
-   `/Library/Audio/Plug-Ins/VST3/ioline`.
+   them by deleting the eight bundles from `/Library/Audio/Plug-Ins/VST3/ioline`
+   and the eight `.component` bundles from
+   `/Library/Audio/Plug-Ins/Components`.
 
 ### Common checks before you publish anything
 
@@ -331,8 +352,9 @@ plugins.
   was built; they do not authenticate you as the publisher.
 - Someone who installed a plugin individually first must remove that copy, or the
   DAW will list the plugin twice.
-- Leave glitchline out on macOS, and say so in your release notes if you also leave
-  it out on Linux.
+- Leave a plugin out only when it has no build for that platform, and say so in
+  your release notes. All eight ship on Windows and macOS; glitchline has no Linux
+  build yet.
 - `plugins.json` points at rolling `latest` URLs, so two Windows builds a week
   apart can contain different code. Pin URLs or use local versioned builds when you
   need a reproducible package.

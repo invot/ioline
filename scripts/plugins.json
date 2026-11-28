@@ -1,10 +1,42 @@
 [
-  { "id": "voxline", "windowsArchive": "https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip" },
-  { "id": "humline", "windowsArchive": "https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip" },
-  { "id": "sightline", "windowsArchive": "https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip" },
-  { "id": "breathline", "windowsArchive": "https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip" },
-  { "id": "timeline", "windowsArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip" },
-  { "id": "glitchline", "windowsArchive": "https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip", "macos": false },
-  { "id": "pitchline", "windowsArchive": "https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip" },
-  { "id": "verline", "windowsArchive": "https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip" }
+  {
+    "id": "voxline",
+    "windowsArchive": "https://github.com/invot/voxline/releases/download/latest/voxline-VST3-Windows.zip",
+    "macosArchive": "https://github.com/invot/voxline/releases/download/latest/voxline-macOS.zip"
+  },
+  {
+    "id": "humline",
+    "windowsArchive": "https://github.com/invot/humline/releases/download/latest/Humline-VST3-Windows.zip",
+    "macosArchive": "https://github.com/invot/humline/releases/download/latest/humline-macOS.zip"
+  },
+  {
+    "id": "sightline",
+    "windowsArchive": "https://github.com/invot/sightline/releases/download/latest/sightline-VST3-Windows.zip",
+    "macosArchive": "https://github.com/invot/Sightline/releases/download/latest/sightline-macOS.zip"
+  },
+  {
+    "id": "breathline",
+    "windowsArchive": "https://github.com/invot/breathline/releases/download/latest/breathline-VST3-Windows.zip",
+    "macosArchive": "https://github.com/invot/breathline/releases/download/latest/breathline-macOS.zip"
+  },
+  {
+    "id": "timeline",
+    "windowsArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-1.0.0-vst3-windows-x64.zip",
+    "macosArchive": "https://github.com/invot/timeline/releases/download/latest/timeline-macOS.zip"
+  },
+  {
+    "id": "glitchline",
+    "windowsArchive": "https://github.com/invot/glitchline/releases/download/latest/glitchline-1.0.0-vst3-windows-x64.zip",
+    "macosArchive": "https://github.com/invot/glitchline/releases/download/latest/glitchline-macOS.zip"
+  },
+  {
+    "id": "pitchline",
+    "windowsArchive": "https://github.com/invot/pitchline/releases/download/latest/pitchline-0.1.0-vst3-windows-x64.zip",
+    "macosArchive": "https://github.com/invot/pitchline/releases/download/latest/pitchline-macOS.zip"
+  },
+  {
+    "id": "verline",
+    "windowsArchive": "https://github.com/invot/verline/releases/download/latest/verline-1.0.0-vst3-windows-x64.zip",
+    "macosArchive": "https://github.com/invot/verline/releases/download/latest/verline-macOS.zip"
+  }
 ]
